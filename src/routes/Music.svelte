@@ -22,6 +22,11 @@
     karaoke = { song: null, currentLine: 0, currentWord: -1, isPlaying: false, currentTime: 0, showTranslation: true, speed: 1 };
   }
 
+  function goToHub(): void {
+    goBack();
+    app.setScreen('games');
+  }
+
   function togglePlay(): void {
     if (!karaoke.song) return;
     if (karaoke.isPlaying) {
@@ -161,7 +166,7 @@
   {:else}
     <!-- Lecteur Karaoké -->
     <header class="head">
-      <button class="x" onclick={goBack} aria-label="Retour">✕</button>
+      <button class="x" onclick={goToHub} aria-label="Retour au hub">↩</button>
       <div class="song-title">
         <h3>{selectedSong.title}</h3>
         <p class="small muted">{selectedSong.artist} · {selectedSong.level}</p>
@@ -281,7 +286,8 @@
     display: grid; place-items: center; cursor: pointer; flex: none;
   }
   .hub-return:hover { border-color: var(--orange); color: var(--ink); }
-  .x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink-soft); font-size: 18px; cursor: pointer; flex: none; }
+  .x { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; display: grid; place-items: center; cursor: pointer; flex: none; }
+  .x:hover { border-color: var(--orange); color: var(--ink); }
   .song-title { flex: 1; text-align: center; }
   .song-title h3 { margin: 0; font-size: 17px; }
   .header-actions { display: flex; gap: 8px; flex: none; }

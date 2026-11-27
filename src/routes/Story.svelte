@@ -1,5 +1,6 @@
 <script lang="ts">
   import { app } from '../lib/store.svelte';
+  import { goBack } from '../lib/navigation';
   import {
     generateStory,
     newVocab,
@@ -96,11 +97,14 @@
 
 <div class="story rise">
   <header class="head">
-    <p class="eyebrow">Conte du Baobab</p>
-    <h1>{story?.title ?? 'Histoire du jour'}</h1>
-    <p class="small muted">
-      {story?.words.length ?? 0} mots de votre vocabulaire intégrés
-    </p>
+    <button class="back" onclick={() => app.setScreen(goBack(app.screen))} aria-label="Retour">←</button>
+    <div>
+      <p class="eyebrow">Conte du Baobab</p>
+      <h1>{story?.title ?? 'Histoire du jour'}</h1>
+      <p class="small muted">
+        {story?.words.length ?? 0} mots de votre vocabulaire intégrés
+      </p>
+    </div>
   </header>
 
   {#if story && story.text}
@@ -198,10 +202,28 @@
   }
   .head {
     padding: 20px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .head h1 {
     margin: 2px 0 4px;
   }
+  .back {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+  }
+  .back:hover { border-color: var(--orange); color: var(--ink); }
   .story-text {
     margin-top: 6px;
     padding: 26px 20px;

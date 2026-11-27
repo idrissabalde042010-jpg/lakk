@@ -11,6 +11,34 @@
   let selected = $state<number | null>(null);
   let phase = $state<'answer' | 'feedback'>('answer');
   let ok = $state(false);
+  let confirmQuit = $state(false);
+
+  // Touche Échap = demander confirmation avant de quitter une séance en cours.
+  $effect(() => {
+    if (app.expressDone) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') confirmQuit = true;
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  function quitExpress(): void {
+    if (app.expressDone) {
+      app.setScreen('games');
+      return;
+    }
+    confirmQuit = true;
+  }
+
+  function confirmQuitYes(): void {
+    confirmQuit = false;
+    app.setScreen('games');
+  }
+
+  function confirmQuitNo(): void {
+    confirmQuit = false;
+  }
 
   const shuffledChoiceIndices = $derived(
     ex?.choices && ex.choices.length > 1
@@ -65,7 +93,7 @@
         <p class="eyebrow">⚡ Séance Express</p>
         <h1>Exercice {app.expressIndex + 1} / 3</h1>
       </div>
-      <button class="btn ghost" onclick={() => app.setScreen('games')} aria-label="Retour au hub">
+      <button class="btn ghost" onclick={quitExpress} aria-label="Retour au hub">
         ← Retour au hub
       </button>
     </div>
@@ -133,6 +161,19 @@
     </div>
   {/if}
 </div>
+
+{#if confirmQuit}
+  <div class="confirm-overlay" onclick={confirmQuitNo} role="dialog" aria-modal="true" aria-label="Confirmer la sortie">
+    <div class="confirm-card" onclick={(e) => e.stopPropagation()}>
+      <p class="confirm-title">Quitter la séance ?</p>
+      <p class="confirm-text">Ta progression ne sera pas sauvegardée.</p>
+      <div class="confirm-actions">
+        <button class="btn ghost block" onclick={confirmQuitNo}>Non, rester</button>
+        <button class="btn orange block" onclick={confirmQuitYes}>Oui, quitter</button>
+      </div>
+    </div>
+  </div>
+{/if}
 
 <style>
   .express {
@@ -290,5 +331,39 @@
   }
   .success .small {
     margin-bottom: 16px;
+  }
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+  }
+  .confirm-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.3);
+  }
+  .confirm-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .confirm-text {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .confirm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 </style>

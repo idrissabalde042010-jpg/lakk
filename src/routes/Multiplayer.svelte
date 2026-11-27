@@ -4,6 +4,7 @@
   import { getSupabase, joinMatchmaking, leaveMatchmaking, findMatch, subscribeToMatch, subscribeToRounds, submitRoundAnswer, finishMatch, type MatchmakingQueueEntry, type MultiplayerMatch } from '../lib/supabase';
   import { BotMatch, BOT_DIFFICULTIES, type BotMatchState, type RoundResult } from '../lib/bot';
   import { sfx, speak } from '../lib/audio';
+  import { goBack } from '../lib/navigation';
   import { locale, _ } from 'svelte-i18n';
 
   // Profil du joueur actuel
@@ -380,14 +381,14 @@
 </script>
 
 <div class="multiplayer rise">
+  <button class="mh-return" onclick={() => app.setScreen(goBack(app.screen))} aria-label="Retour au hub">
+    ← {$_('playhub.return')}
+  </button>
   {#if state === 'idle'}
     <div>
       <header class="head">
         <h1>⚔️ {$_('multiplayer.title')}</h1>
         <p class="small muted">{$_('multiplayer.subtitle')}</p>
-        <button class="mh-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">
-          {$_('playhub.return')}
-        </button>
       </header>
       
       {#if !getSupabase()}
@@ -566,7 +567,7 @@
   .head { padding: 20px 0 16px; text-align: center; }
   .head h1 { margin: 0; font-size: 22px; }
   .mh-return {
-    margin-top: 10px;
+    margin-bottom: 12px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;

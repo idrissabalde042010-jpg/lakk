@@ -412,3 +412,35 @@ with open('content/fr-en-a1.json', 'w') as f:
 
 ### Git
 - Commits sur `main` : étape 1 (fix express), étape 2 (nav 4 onglets), étape 3 (hub Jouer), étape 4 (docs).
+
+---
+## Phase 7 — Sortie de secours sur tous les écrans (2026-11-27)
+
+### Audit de navigation ✅
+Tous les écrans du type `Screen` passés en revue (home, lesson, review, games, music, profile, multiplayer, story, express) ainsi que leurs sous-écrans (fin de leçon, fin de séance Express, lecture + quiz Conte, lecteur Musique, états Multijoueur, sections Profil).
+
+### Étape 1 — Fonction de retour centralisée `goBack(screen)` ✅
+- `src/lib/navigation.ts` : fonction pure qui retourne l'écran de destination logique pour chaque écran secondaire (lesson→home, express→games, review→home, story→games, music→games, multiplayer→games, profile→home, home/games→inchangé).
+- `src/lib/navigation.test.ts` : 5 tests Vitest couvrant tous les cas.
+
+### Étape 2 — Bouton retour « ← » sur tout écran sans sortie ✅
+- **Lesson.svelte** : bouton retour ← (44px, aria-label "Retour") remplace le ✕ de 34px. Confirmation « Quitter la leçon ? » si la séance est en cours (pas de perte de progression). Touche Échap ouvre la confirmation.
+- **Review.svelte** : bouton retour ← dans le header (44px, aria-label "Retour").
+- **Story.svelte** : bouton retour ← dans le header (lecture + quiz, 44px, aria-label "Retour").
+- **Music.svelte** : le bouton du lecteur karaoké retourne maintenant au hub (réinitialise le karaoké + setScreen('games')). Bouton ≥ 44px.
+- **Multiplayer.svelte** : bouton retour fixe en haut du composant, visible dans tous les états (idle, searching, matched, playing, round_result, match_end).
+- **Express.svelte** : confirmation « Quitter la séance ? » si la séance est en cours. Touche Échap ouvre la confirmation.
+- Chaque bouton retour : zone tactile ≥ 44 px, états hover/focus visibles, aria-label.
+
+### Étape 3 — Touche Échap = retour global ✅
+- `App.svelte` : écouteur global `keydown` Échap sur tous les écrans secondaires (sauf home, games, lesson, express qui gèrent leur propre confirmation).
+
+### Étape 4 — Vérifications ✅
+- `cargo check` : OK.
+- `pnpm exec svelte-check` : 0 erreurs (warnings CSS non bloquants, dont faux-positifs sur les blocs conditionnels confirm).
+- `pnpm exec vitest run` : 221/221 passés.
+- `pnpm build` : SUCCESS.
+- `git status` : propre (`.env` non suivi).
+
+### Git
+- Commits sur `main` : étapes 1-4 (navigation/hub), étape 5 (sortie de secours goBack + confirmations + Échap).

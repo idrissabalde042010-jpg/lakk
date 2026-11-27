@@ -23,6 +23,17 @@
   let earnedXp = $state(0);
   let accuracy = $state(0);
   let showHint = $state(false);
+  let confirmQuit = $state(false);
+
+  // Touche Échap = demander confirmation avant de quitter une séance en cours.
+  $effect(() => {
+    if (done) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') confirmQuit = true;
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   // État pour le mélange des choix (stable pendant l'exercice, remélangé à chaque tentative)
   let shuffledChoiceIndices = $state<number[] | null>(null);
@@ -168,13 +179,26 @@
     speak(ex.vocab?.en ?? ex.answer);
   }
   function quit(): void {
+    if (done) {
+      app.setScreen('home');
+      return;
+    }
+    confirmQuit = true;
+  }
+
+  function confirmQuitYes(): void {
+    confirmQuit = false;
     app.setScreen('home');
+  }
+
+  function confirmQuitNo(): void {
+    confirmQuit = false;
   }
 </script>
 
 <div class="lesson">
   <header class="lh">
-    <button class="x" onclick={quit} aria-label="Quitter la leçon">✕</button>
+    <button class="back" onclick={quit} aria-label="Retour">←</button>
     <div class="bar">
       <span style={`width:${progress}%`}></span>
     </div>
@@ -344,6 +368,19 @@
   </div>
 {/if}
 
+{#if confirmQuit}
+  <div class="confirm-overlay" onclick={confirmQuitNo} role="dialog" aria-modal="true" aria-label="Confirmer la sortie">
+    <div class="confirm-card" onclick={(e) => e.stopPropagation()}>
+      <p class="confirm-title">Quitter la leçon ?</p>
+      <p class="confirm-text">Ta progression ne sera pas sauvegardée.</p>
+      <div class="confirm-actions">
+        <button class="btn ghost block" onclick={confirmQuitNo}>Non, rester</button>
+        <button class="btn orange block" onclick={confirmQuitYes}>Oui, quitter</button>
+      </div>
+    </div>
+  </div>
+{/if}
+
 <style>
   .lesson {
     display: flex;
@@ -357,17 +394,20 @@
     gap: 12px;
     padding: 16px 0 10px;
   }
-  .x {
-    width: 34px;
-    height: 34px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--line);
-    color: var(--ink-soft);
-    font-size: 15px;
+  .back {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 20px;
+    display: grid;
+    place-items: center;
     cursor: pointer;
     flex: none;
   }
+  .back:hover { border-color: var(--orange); color: var(--ink); }
   .bar {
     flex: 1;
     height: 12px;
@@ -682,5 +722,39 @@
   @keyframes fall {
     from { transform: translateY(-20px) rotate(0); opacity: 1; }
     to { transform: translateY(320px) rotate(400deg); opacity: 0; }
+  }
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+  }
+  .confirm-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.3);
+  }
+  .confirm-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .confirm-text {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .confirm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 </style>

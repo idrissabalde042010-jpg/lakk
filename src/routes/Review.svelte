@@ -1,5 +1,6 @@
 <script lang="ts">
   import { app } from '../lib/store.svelte';
+  import { goBack } from '../lib/navigation';
   import type { Card, Grade } from '../lib/engine';
   import { mastery, weakCards as computeWeakCards } from '../lib/engine';
   import { speak, isSpeechAvailable } from '../lib/audio';
@@ -189,22 +190,25 @@
 
 <div class="review rise">
   <header class="head">
-    <p class="eyebrow">Mémoire FSRS</p>
-    <h1>Réviser</h1>
-    <p class="small muted">
-      {#if weakMode}
-        {remaining} mot{remaining > 1 ? 's' : ''} faible{remaining > 1 ? 's' : ''} à réviser · {total} en mémoire
-      {:else if remaining > 0}
-        {remaining} carte{remaining > 1 ? 's' : ''} à revoir · {total} en mémoire
-      {:else}
-        {total} mot{total > 1 ? 's' : ''} en mémoire
+    <button class="back" onclick={() => app.setScreen(goBack(app.screen))} aria-label="Retour">←</button>
+    <div>
+      <p class="eyebrow">Mémoire FSRS</p>
+      <h1>Réviser</h1>
+      <p class="small muted">
+        {#if weakMode}
+          {remaining} mot{remaining > 1 ? 's' : ''} faible{remaining > 1 ? 's' : ''} à réviser · {total} en mémoire
+        {:else if remaining > 0}
+          {remaining} carte{remaining > 1 ? 's' : ''} à revoir · {total} en mémoire
+        {:else}
+          {total} mot{total > 1 ? 's' : ''} en mémoire
+        {/if}
+      </p>
+      {#if weakCards.length > 0}
+        <button class="mini-btn" class:on={weakMode} onclick={toggleWeakMode} aria-label={weakMode ? 'Quitter le mode mots faibles' : 'Activer le mode mots faibles'}>
+          {weakMode ? '🔙 Tous les mots' : `🎯 ${weakCards.length} mots faibles`}
+        </button>
       {/if}
-    </p>
-    {#if weakCards.length > 0}
-      <button class="mini-btn" class:on={weakMode} onclick={toggleWeakMode} aria-label={weakMode ? 'Quitter le mode mots faibles' : 'Activer le mode mots faibles'}>
-        {weakMode ? '🔙 Tous les mots' : `🎯 ${weakCards.length} mots faibles`}
-      </button>
-    {/if}
+    </div>
   </header>
 
   {#if !current}
@@ -465,10 +469,28 @@
   }
   .head {
     padding: 20px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .head h1 {
     margin: 2px 0 4px;
   }
+  .back {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+  }
+  .back:hover { border-color: var(--orange); color: var(--ink); }
   .flip {
     margin-top: 6px;
     text-align: center;

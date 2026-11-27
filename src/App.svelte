@@ -16,6 +16,7 @@
   import LanguageSelect from './components/LanguageSelect.svelte';
   import Onboarding from './components/Onboarding.svelte';
   import { onAuthStateChange, getSession, type AuthUser } from './lib/auth';
+  import { goBack } from './lib/navigation';
   import { maybeStartTour } from './lib/guidedTour';
   import { introSeen, markIntroSeen } from './lib/intro';
   import { _ } from 'svelte-i18n';
@@ -47,6 +48,22 @@
     app.screen; // subscribe to screen changes
     const screen = document.querySelector('.screen');
     if (screen) screen.scrollTo(0, 0);
+  });
+
+  // Touche Échap = retour sur tous les écrans secondaires (sauf lesson/express
+  // qui gèrent leur propre confirmation avant de quitter une séance en cours).
+  $effect(() => {
+    const screen = app.screen;
+    const isSecondary =
+      screen !== 'home' && screen !== 'games' && screen !== 'lesson' && screen !== 'express';
+    if (!isSecondary) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        app.setScreen(goBack(screen));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   });
 
   // Visite guidée : au premier lancement, ou juste après l'histoire.
