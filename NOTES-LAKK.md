@@ -372,3 +372,43 @@ with open('content/fr-en-a1.json', 'w') as f:
 
 ### Git
 - 7 commits sur `main` (setup, étape 1, étape 2, étape 3, étape 4, étape 5, correctifs âge/erreur).
+
+---
+## Phase 6 — Réorganisation de la navigation & Hub « Jouer » (2026-11-27)
+
+### Étape 1 — Carte « Séance Express » corrigée (Home.svelte) ✅
+- Carte passée sur une seule colonne (`flex-direction: column`), texte sur toute la largeur, bouton « Commencer » dessous en pleine largeur.
+- Sections Série vivante, Mission du jour et Objectif déjà en `flex-direction: column` pleine largeur ; `.hero-row` passe en `flex-wrap: wrap` pour éviter tout écrasement à 360 px / 400 px.
+- Commit : `fix(home): carte Séance Express sur une colonne, texte pleine largeur, bouton dessous`.
+
+### Étape 2 — Barre du bas à 4 onglets ✅
+- Onglets : Parcours (home), Réviser (review, badge révisions conservé), Jouer (games), Profil (profile).
+- Conte, Musique et Multijoueur retirés de la barre ; leur code et leurs routes sont conservés, désormais accessibles depuis le hub.
+- Libellés via i18n (`nav.*`, fr/en). Type `Screen` conserve tous les écrans atteignables (nécessaire aux retours depuis le hub).
+- Commit : `feat(nav): barre du bas à 4 onglets (Parcours, Réviser, Jouer, Profil), libellés i18n`.
+
+### Étape 3 — Hub « Jouer » (src/routes/PlayHub.svelte) ✅
+- Titre « Jouer » + accroche motivante (ton bienveillant).
+- Carte « Recommandé pour toi » en haut, choisie par la fonction pure `pickRecommended()` (src/lib/playHub.ts) :
+  - mission du jour non faite → mission (priorité) ;
+  - mots faibles → Séance Express ;
+  - leçons complétées → Leçon aléatoire ;
+  - sinon → Mini-jeux.
+- Grille de cartes (2 colonnes, 1 colonne sous 340 px) : Séance Express, Leçon aléatoire, Mini-jeux, Conte du Baobab, Musique, Multijoueur.
+- Chaque carte : émoticône, titre, description d'une ligne, badge (« 2 min », « Aléatoire », « Nouveau », « Conté », « Audio », « À plusieurs »), zone tactile ≥ 110 px, états hover/focus visibles, `aria-label`.
+- Bouton retour vers le hub sur chaque écran ouvert depuis le hub (Express, Story, Music, Multiplayer, mini-jeux embarqué).
+- Mini-jeux (Games.svelte) embarqué dans le hub avec bouton « Retour au hub ».
+- Textes fr/en dans `src/lib/locales/{fr,en}.json` (section `playhub`).
+- `pickRecommended()` couverte par 4 tests Vitest (src/lib/playHub.test.ts).
+- Commit : `feat(hub): onglet Jouer → PlayHub, barre à 4 onglets, pickRecommended pur + tests, retours vers le hub`.
+
+### Étape 4 — Vérifications ✅
+- `cargo check` : OK (warning `authors` pré-existant, non bloquant).
+- `pnpm exec svelte-check` : 0 erreurs (12 warnings CSS non bloquants sur Profile.svelte, pré-existants).
+- `pnpm exec vitest run` : 212/212 passés (dont 4 nouveaux tests playHub).
+- `pnpm build` : SUCCESS (~29 s, service worker régénéré).
+- `git status` : propre (`.env` non suivi).
+- Navigation : chaque carte du hub ouvre son écran et propose un retour au hub ; aucun écran n'est devenu inaccessible (Conte/Musique/Multijoueur via hub, Express/Leçon aléatoire depuis l'accueil et le hub).
+
+### Git
+- Commits sur `main` : étape 1 (fix express), étape 2 (nav 4 onglets), étape 3 (hub Jouer), étape 4 (docs).
