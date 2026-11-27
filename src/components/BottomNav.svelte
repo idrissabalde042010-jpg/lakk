@@ -1,14 +1,12 @@
 <script lang="ts">
   import { app } from '../lib/store.svelte';
+  import { _ } from 'svelte-i18n';
 
   const tabs = [
-    { id: 'home', label: 'Parcours' },
-    { id: 'review', label: 'Réviser' },
-    { id: 'games', label: 'Jouer' },
-    { id: 'story', label: 'Conte' },
-    { id: 'music', label: 'Musique' },
-    { id: 'multiplayer', label: 'Multijoueur' },
-    { id: 'profile', label: 'Profil' },
+    { id: 'home', labelKey: 'nav.home' },
+    { id: 'review', labelKey: 'nav.review' },
+    { id: 'games', labelKey: 'nav.games' },
+    { id: 'profile', labelKey: 'nav.profile' },
   ] as const;
 
   const due = $derived(app.dueCards().length);
@@ -68,7 +66,7 @@
           </svg>
         {/if}
       </span>
-      <span class="lbl">{t.label}</span>
+      <span class="lbl">{$_(t.labelKey)}</span>
       {#if t.id === 'review' && due > 0}
         <span class="badge">{due}</span>
       {/if}
