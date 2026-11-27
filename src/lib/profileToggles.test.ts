@@ -2,16 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { toggleBgm, toggleDailyReminder, toggleErrorMessage } from './profileToggles';
 
 describe('toggleBgm — bascule musique d\'ambiance (pure)', () => {
-  it('passe de coupé à activé (unmute)', () => {
+  it('passe de active à coupé (disable)', () => {
     const result = toggleBgm(true);
     expect(result.next).toBe(false);
-    expect(result.action).toBe('unmute');
+    expect(result.action).toBe('disable');
   });
 
-  it('passe de activé à coupé (mute)', () => {
+  it('passe de coupé à active (enable)', () => {
     const result = toggleBgm(false);
     expect(result.next).toBe(true);
-    expect(result.action).toBe('mute');
+    expect(result.action).toBe('enable');
   });
 });
 

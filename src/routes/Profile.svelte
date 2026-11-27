@@ -14,7 +14,7 @@
   import { resetTour } from '../lib/tour';
   import { startTour } from '../lib/guidedTour';
   import { resetIntro } from '../lib/intro';
-  import { isBgmMuted, setBgmMuted, startBgm } from '../lib/bgm.svelte';
+  import { isBgmEnabled, setBgmEnabled } from '../lib/bgm.svelte';
   import { setLocale, SUPPORTED_LOCALES, LEARN_LANGUAGES } from '../lib/i18n';
   import { locale, _ } from 'svelte-i18n';
   import {
@@ -61,32 +61,26 @@
 
   // Interrupteurs avec état local réactif (évite la réactivité inter-modules
   // insuffisante avec $state définis dans bgm.svelte / notification.ts).
-  let bgmMuted = $state(isBgmMuted());
+  let bgmEnabled = $state(isBgmEnabled());
   let bgmError = $state<string | null>(null);
   let dailyReminderEnabled = $state(isDailyReminderEnabled());
   let dailyReminderError = $state<string | null>(null);
 
   /** Bascule la musique d'ambiance : état visuel immédiat, message si échec. */
   async function toggleBgm(): Promise<void> {
-    const { next, action } = computeToggleBgm(bgmMuted);
-    bgmMuted = next;
+    const { next, action } = computeToggleBgm(bgmEnabled);
+    bgmEnabled = next;
     bgmError = null;
     try {
-      if (next) {
-        // Réactiver la musique (démarre si nécessaire).
-        setBgmMuted(false);
-        startBgm();
-      } else {
-        setBgmMuted(true);
-      }
+      setBgmEnabled(next);
       try {
-        localStorage.setItem('lakk.bgm.muted', next ? '1' : '0');
+        localStorage.setItem('lakk.bgm.enabled', next ? '1' : '0');
       } catch {
         /* ignore */
       }
-      console.log(`[bgm] Musique d'ambiance ${action === 'unmute' ? 'activée' : 'coupée'}`);
+      console.log(`[bgm] Musique d'ambiance ${action === 'enable' ? 'activée' : 'coupée'}`);
     } catch (e) {
-      bgmMuted = !next;
+      bgmEnabled = !next;
       bgmError = toggleErrorMessage('bgm', e);
       console.warn('[bgm] Revenu à l\'état précédent après échec :', e);
     }
@@ -571,15 +565,15 @@
     </div>
 
     <div class="set-row">
-      <span>Musique d'ambiance<small class="muted">{bgmMuted ? 'coupée' : 'douce · 30 %'}</small></span>
+      <span>Musique d'ambiance<small class="muted">{bgmEnabled ? 'douce · 30 %' : 'coupée'}</small></span>
       {#if bgmError}
         <p class="small" style="color: var(--rose);">{bgmError}</p>
       {/if}
       <button
         class="switch"
-        class:on={!bgmMuted}
+        class:on={bgmEnabled}
         onclick={toggleBgm}
-        aria-pressed={!bgmMuted}
+        aria-pressed={bgmEnabled}
         aria-label="Musique d'ambiance"
       >
         <span></span>

@@ -10,11 +10,11 @@ export interface ToggleResult<Action extends ToggleAction> {
 }
 
 /** Bascule l'état musique d'ambiance. Pure. */
-export function toggleBgm(currentMuted: boolean): ToggleResult<'mute' | 'unmute'> {
-  const next = !currentMuted;
+export function toggleBgm(currentEnabled: boolean): ToggleResult<'enable' | 'disable'> {
+  const next = !currentEnabled;
   return {
     next,
-    action: next ? 'mute' : 'unmute',
+    action: next ? 'enable' : 'disable',
   };
 }
 

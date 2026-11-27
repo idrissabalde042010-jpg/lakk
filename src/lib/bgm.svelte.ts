@@ -2,34 +2,52 @@
 // - démarrage uniquement après un geste utilisateur (règle d'autoplay)
 // - fondu d'entrée de 2 s jusqu'à 30 % du volume
 // - coupure / reprise depuis le profil, état conservé entre les lancements
+//
+// Source de vérité unique : `enabled` (true = la musique doit jouer).
+// Toute modification passe par `setBgmEnabled()` qui pilote le singleton Audio.
 
 const TRACK = '/audio/bgm.mp3';
 const VOLUME = 0.3;
 const FADE_IN_MS = 2000;
 const FADE_OUT_MS = 350;
-const MUTE_KEY = 'lakk.bgm.muted';
+const ENABLED_KEY = 'lakk.bgm.enabled';
 const FADE_STEP_MS = 40;
 
-function readMuted(): boolean {
+function readEnabled(): boolean {
   try {
-    return localStorage.getItem(MUTE_KEY) === '1';
+    return localStorage.getItem(ENABLED_KEY) !== '0'; // défaut : activé
   } catch {
-    return false;
+    return true;
   }
 }
 
-let muted = $state(readMuted());
-let started = $state(false);
+let enabled = $state(readEnabled());
 let audio: HTMLAudioElement | null = null;
 let fadeTimer: ReturnType<typeof setInterval> | null = null;
 
-export function isBgmMuted(): boolean {
-  return muted;
+export function isBgmEnabled(): boolean {
+  return enabled;
 }
 
-/** La musique a-t-elle déjà été lancée au moins une fois ? */
-export function isBgmStarted(): boolean {
-  return started;
+function stopFade(): void {
+  if (fadeTimer !== null) {
+    clearInterval(fadeTimer);
+    fadeTimer = null;
+  }
+}
+
+/** Libère l'instance Audio existante (pause + currentTime = 0). */
+function releaseAudio(): void {
+  if (audio) {
+    try {
+      audio.pause();
+    } catch {
+      /* ignore */
+    }
+    audio.currentTime = 0;
+    audio.src = '';
+    audio = null;
+  }
 }
 
 function element(): HTMLAudioElement | null {
@@ -41,13 +59,6 @@ function element(): HTMLAudioElement | null {
     audio.volume = 0;
   }
   return audio;
-}
-
-function stopFade(): void {
-  if (fadeTimer !== null) {
-    clearInterval(fadeTimer);
-    fadeTimer = null;
-  }
 }
 
 /** Ramène progressivement le volume vers `target`. */
@@ -75,31 +86,34 @@ function playSafely(a: HTMLAudioElement): void {
   const result = a.play();
   if (result && typeof result.catch === 'function') {
     void result.catch(() => {
-      /* lecture refusée : on réessaiera au prochain geste */
+      /* lecture refusée par le navigateur : on réessaiera au prochain geste */
     });
   }
 }
 
-/** Démarre la musique avec un fondu de 2 secondes (à appeler depuis un clic). */
+/** Démarre (ou reprend) la musique avec un fondu d'entrée. À appeler depuis un clic. */
 export function startBgm(): void {
   const a = element();
   if (!a) return;
-  started = true;
-  if (a.paused) playSafely(a);
-  if (muted) {
-    a.volume = 0;
-    return;
+  enabled = true;
+  try {
+    localStorage.setItem(ENABLED_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+  if (a.paused) {
+    playSafely(a);
   }
   a.volume = 0;
   fadeTo(VOLUME, FADE_IN_MS);
 }
 
-/** Coupe (fondu court puis pause) ou relance la musique. */
-export function setBgmMuted(next: boolean): void {
-  if (next === muted) return;
-  muted = next;
+/** Active ou désactive la musique. Une seule instance Audio est jamais créée en double. */
+export function setBgmEnabled(next: boolean): void {
+  if (next === enabled) return;
+  enabled = next;
   try {
-    localStorage.setItem(MUTE_KEY, next ? '1' : '0');
+    localStorage.setItem(ENABLED_KEY, next ? '1' : '0');
   } catch {
     /* ignore */
   }
@@ -108,14 +122,40 @@ export function setBgmMuted(next: boolean): void {
   if (!a) return;
 
   if (next) {
-    fadeTo(0, FADE_OUT_MS, () => a.pause());
-  } else {
-    started = true;
+    // Relancer la musique après une coupure.
     if (a.paused) playSafely(a);
     fadeTo(VOLUME, 800);
+  } else {
+    // Couper : fondu court puis pause. On garde l'instance pour une reprise rapide.
+    fadeTo(0, FADE_OUT_MS, () => a.pause());
   }
 }
 
-export function toggleBgmMuted(): void {
-  setBgmMuted(!muted);
+/** Bascule l'état de la musique. */
+export function toggleBgmEnabled(): void {
+  setBgmEnabled(!enabled);
+}
+
+/** Arrête totalement la musique et libère l'instance Audio (fermeture de l'écran, etc.). */
+export function stopBgm(): void {
+  enabled = false;
+  try {
+    localStorage.setItem(ENABLED_KEY, '0');
+  } catch {
+    /* ignore */
+  }
+  stopFade();
+  releaseAudio();
+}
+
+/** Réinitialise l'état à la valeur par défaut (uniquement pour les tests). */
+export function __resetBgmForTest(): void {
+  enabled = true;
+  try {
+    localStorage.setItem(ENABLED_KEY, '1');
+  } catch {
+    /* ignore */
+  }
+  stopFade();
+  releaseAudio();
 }
