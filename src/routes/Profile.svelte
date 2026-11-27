@@ -95,8 +95,19 @@
       setDailyReminderEnabled(next);
       if (next) {
         await scheduleDailyReminder();
-        app.notify($_('profile.daily_reminder_on'));
-        console.log('[reminder] Rappel quotidien activé');
+        // scheduleDailyReminder() peut désactiver silencieusement si la
+        // permission de notification est refusée : on recharge l'état reel.
+        dailyReminderEnabled = isDailyReminderEnabled();
+        if (dailyReminderEnabled) {
+          app.notify($_('profile.daily_reminder_on'));
+          console.log('[reminder] Rappel quotidien active');
+        } else {
+          dailyReminderError = toggleErrorMessage(
+            'reminder',
+            new Error('permission de notification refusee'),
+          );
+          console.warn('[reminder] Permission refusee, rappel desactive');
+        }
       } else {
         await cancelDailyReminder();
         app.notify($_('profile.daily_reminder_off'));
