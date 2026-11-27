@@ -463,11 +463,9 @@
   <!-- Séance Express -->
   <section class="card express-card">
     <div class="express-row">
-      <div class="grow">
-        <p class="eyebrow">Séance rapide</p>
-        <p class="express-title">⚡ Séance Express (2 min)</p>
-        <p class="small muted">3 exercices ciblés pour avancer sans pression.</p>
-      </div>
+      <p class="eyebrow">Séance rapide</p>
+      <p class="express-title">⚡ Séance Express (2 min)</p>
+      <p class="small muted">3 exercices ciblés pour avancer sans pression.</p>
       <button class="btn orange block" onclick={startExpress}>
         Commencer
       </button>
@@ -730,6 +728,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
   }
 
   /* Série Vivante */
@@ -884,14 +883,10 @@
   }
   .express-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
     padding: 16px;
-  }
-  .express-row .grow {
-    flex: 1;
-    min-width: 0;
   }
   .express-title {
     font-family: var(--font-display);
@@ -901,8 +896,7 @@
     color: var(--ink);
   }
   .express-card .btn {
-    flex: none;
-    min-width: 110px;
+    width: 100%;
   }
 
   /* Onglets quêtes */
