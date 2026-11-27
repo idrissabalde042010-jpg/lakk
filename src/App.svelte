@@ -11,6 +11,7 @@
   import Multiplayer from './routes/Multiplayer.svelte';
   import Story from './routes/Story.svelte';
   import Express from './routes/Express.svelte';
+  import Minigames from './routes/Minigames.svelte';
   import BottomNav from './components/BottomNav.svelte';
   import IntroStory from './components/IntroStory.svelte';
   import LanguageSelect from './components/LanguageSelect.svelte';
@@ -177,6 +178,8 @@
         <Review />
       {:else if app.screen === 'games'}
         <PlayHub />
+      {:else if app.screen === 'minigames'}
+        <Minigames />
       {:else if app.screen === 'music'}
         <Music />
       {:else if app.screen === 'multiplayer'}
@@ -190,7 +193,7 @@
       {/if}
     </main>
 
-    {#if app.screen !== 'lesson' && app.screen !== 'express' && app.screen !== 'music' && app.screen !== 'story' && app.screen !== 'multiplayer'}
+    {#if app.screen !== 'lesson' && app.screen !== 'express' && app.screen !== 'music' && app.screen !== 'story' && app.screen !== 'multiplayer' && app.screen !== 'minigames'}
       <BottomNav />
     {/if}
 

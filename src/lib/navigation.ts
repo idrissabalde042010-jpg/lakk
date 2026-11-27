@@ -19,6 +19,8 @@ export function goBack(screen: Screen): Screen {
       return 'games';
     case 'multiplayer':
       return 'games';
+    case 'minigames':
+      return 'games';
     case 'profile':
       return 'home';
     case 'home':

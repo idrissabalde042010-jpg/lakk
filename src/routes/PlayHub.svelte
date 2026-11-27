@@ -1,10 +1,11 @@
 <script lang="ts">
   import { app } from '../lib/store.svelte';
+  import type { Screen } from '../lib/store.svelte';
   import { pickRecommended, type HubPick } from '../lib/playHub';
   import { weakCards, dayKey } from '../lib/engine';
   import { dailyMission, loadMissionLog } from '../lib/missions';
   import { _ } from 'svelte-i18n';
-  import Games from './Games.svelte';
+  import { HUB_CARDS } from '../lib/hubCards';
 
   const cards = $derived(Object.values(app.data.cards));
   const weak = $derived(weakCards(cards));
@@ -50,8 +51,6 @@
     },
   }[recommended]);
 
-  let showMinigames = $state(false);
-
   function goExpress(): void {
     app.startExpress();
   }
@@ -68,7 +67,7 @@
   }
 
   function goMinigames(): void {
-    showMinigames = true;
+    app.setScreen('minigames');
   }
 
   function goStory(): void {
@@ -81,10 +80,6 @@
 
   function goMultiplayer(): void {
     app.setScreen('multiplayer');
-  }
-
-  function backToHub(): void {
-    showMinigames = false;
   }
 
   function pickAction(): void {
@@ -104,56 +99,37 @@
     }
   }
 
-  const hubCards = $derived([
-    {
-      id: 'express',
-      title: $_('playhub.express'),
-      desc: $_('playhub.express_desc'),
-      badge: $_('playhub.badge_express'),
-      emoji: '⚡',
-      onClick: goExpress,
-    },
-    {
-      id: 'random',
-      title: $_('playhub.random'),
-      desc: $_('playhub.random_desc'),
-      badge: $_('playhub.badge_random'),
-      emoji: '🎲',
-      onClick: goRandomLesson,
-    },
-    {
-      id: 'minigames',
-      title: $_('playhub.minigames'),
-      desc: $_('playhub.minigames_desc'),
-      badge: $_('playhub.badge_minigames'),
-      emoji: '🎮',
-      onClick: goMinigames,
-    },
-    {
-      id: 'story',
-      title: $_('playhub.story'),
-      desc: $_('playhub.story_desc'),
-      badge: $_('playhub.badge_story'),
-      emoji: '📖',
-      onClick: goStory,
-    },
-    {
-      id: 'music',
-      title: $_('playhub.music'),
-      desc: $_('playhub.music_desc'),
-      badge: $_('playhub.badge_music'),
-      emoji: '🎵',
-      onClick: goMusic,
-    },
-    {
-      id: 'multiplayer',
-      title: $_('playhub.multiplayer'),
-      desc: $_('playhub.multiplayer_desc'),
-      badge: $_('playhub.badge_multiplayer'),
-      emoji: '👥',
-      onClick: goMultiplayer,
-    },
-  ]);
+  function hubCardOnClick(id: string): () => void {
+    switch (id) {
+      case 'express':
+        return goExpress;
+      case 'random':
+        return goRandomLesson;
+      case 'minigames':
+        return goMinigames;
+      case 'story':
+        return goStory;
+      case 'music':
+        return goMusic;
+      case 'multiplayer':
+        return goMultiplayer;
+      default:
+        return goMinigames;
+    }
+  }
+
+  const hubCards = $derived(
+    HUB_CARDS.map((c) => ({
+      ...c,
+      title: $_(c.titleKey),
+      desc: $_(c.descKey),
+      badge: $_(c.badgeKey),
+      onClick: hubCardOnClick(c.id),
+    })),
+  );
+
+  /** Cibles d'écran de chaque carte du hub (pour les tests de non-boucle). */
+  export const HUB_CARD_TARGETS: Screen[] = HUB_CARDS.map((c) => c.target);
 </script>
 
 <div class="playhub">
@@ -196,16 +172,6 @@
       </button>
     {/each}
   </section>
-
-  <!-- Mini-jeux embarqué depuis le hub -->
-  {#if showMinigames}
-    <div class="minigames-wrap">
-      <button class="btn ghost block" onclick={backToHub}>
-        {$_('playhub.return')}
-      </button>
-      <Games />
-    </div>
-  {/if}
 </div>
 
 <style>

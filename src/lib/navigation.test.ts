@@ -10,6 +10,7 @@ describe('goBack — destination du bouton Retour', () => {
     ['story', 'games'],
     ['music', 'games'],
     ['multiplayer', 'games'],
+    ['minigames', 'games'],
     ['profile', 'home'],
     ['home', 'home'],
     ['games', 'games'],

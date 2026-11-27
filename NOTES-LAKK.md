@@ -444,3 +444,34 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 
 ### Git
 - Commits sur `main` : étapes 1-4 (navigation/hub), étape 5 (sortie de secours goBack + confirmations + Échap).
+
+---
+## Phase 7 (suite) — Écran dédié « Mini-jeux » (2026-11-27)
+
+### Diagnostic ✅
+- La carte « Mini-jeux » du hub appelait `setScreen('games')`, mais `'games'` est désormais l'écran du hub (`PlayHub`) → boucle vide, rien ne se passait.
+- Les mini-jeux (Phrase Mix, Memory, Rapido, etc.) dans `Games.svelte` étaient devenus inaccessibles depuis le hub.
+- Confirmé par la lecture de `PlayHub.svelte`, `App.svelte`, le type `Screen` et `store.svelte.ts`.
+
+### Correction ✅
+- **`store.svelte.ts`** : ajout de `'minigames'` au type `Screen`.
+- **`src/routes/Minigames.svelte`** (nouveau) : écran dédié affichant `Games.svelte` avec un bouton retour « ← » en haut à gauche (44 px, `aria-label="Retour"`) qui ramène au hub `'games'`. Les sous-écrans de Games (sélection de jeu, jeu en cours, résultat) restent accessibles ; le bouton « Quitter » d'un jeu en cours revient à la sélection de mini-jeux.
+- **`App.svelte`** : routage `app.screen === 'minigames'` → `<Minigames />` ; `'minigames'` ajouté aux écrans sans barre du bas (`no-nav`).
+- **`PlayHub.svelte`** : la carte « Mini-jeux » (et la recommandation `games`) navigue vers `app.setScreen('minigames')` au lieu d'un état local. Suppression de l'état embarqué `showMinigames`. Export de `HUB_CARD_TARGETS` (cibles de toutes les cartes).
+- **`src/lib/hubCards.ts`** (nouveau) : `HUB_CARDS` liste toutes les cartes du hub avec leur cible `target` ; `assertNoCardTargetsHub()` vérifie qu'aucune ne cible `'games'`.
+- **`navigation.ts`** : `goBack('minigames')` retourne `'games'`. Touche Échap déjà couverte globalement par `App.svelte` pour les écrans secondaires.
+
+### Tests ✅
+- `src/lib/navigation.test.ts` : ajout du cas `['minigames', 'games']` (6 cas au total).
+- `src/lib/hubCards.test.ts` (nouveau) : 5 tests vérifiant que chaque carte a une cible définie, qu'aucune ne cible `'games'`, et que les cibles attendues sont correctes.
+
+### Vérifications ✅
+- `cargo check` : OK.
+- `pnpm exec svelte-check` : 0 erreurs.
+- `pnpm exec vitest run` : 227/227 passés.
+- `pnpm build` : SUCCESS.
+- Parcours de navigation : depuis le hub, chaque carte (Séance Express → 'express', Leçon aléatoire → 'lesson', Mini-jeux → 'minigames', Conte → 'story', Musique → 'music', Multijoueur → 'multiplayer') s'ouvre et revient au hub via le bouton retour ou Échap. La carte « Recommandé pour toi » ouvre l'écran logique selon `pickRecommended()`.
+- `git status` : propre (`.env` non suivi).
+
+### Git
+- Commit : `fix(hub): écran dédié 'minigames' pour les mini-jeux, retour vers le hub, tests de non-boucle`.

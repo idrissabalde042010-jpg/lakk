@@ -75,7 +75,7 @@ function loadState(): Persist {
   }
 }
 
-export type Screen = 'home' | 'lesson' | 'review' | 'games' | 'music' | 'profile' | 'multiplayer' | 'story' | 'express';
+export type Screen = 'home' | 'lesson' | 'review' | 'games' | 'minigames' | 'music' | 'profile' | 'multiplayer' | 'story' | 'express';
 
 /** Moteur qui fait autorité pour le contenu et la planification. */
 export type Engine = 'rust' | 'typescript';
