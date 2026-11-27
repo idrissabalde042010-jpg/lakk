@@ -14,10 +14,20 @@
   import { resetTour } from '../lib/tour';
   import { startTour } from '../lib/guidedTour';
   import { resetIntro } from '../lib/intro';
-  import { isBgmMuted, toggleBgmMuted } from '../lib/bgm.svelte';
+  import { isBgmMuted, setBgmMuted, startBgm } from '../lib/bgm.svelte';
   import { setLocale, SUPPORTED_LOCALES, LEARN_LANGUAGES } from '../lib/i18n';
   import { locale, _ } from 'svelte-i18n';
-  import { isDailyReminderEnabled, setDailyReminderEnabled, scheduleDailyReminder, cancelDailyReminder } from '../lib/notification';
+  import {
+    isDailyReminderEnabled,
+    setDailyReminderEnabled,
+    scheduleDailyReminder,
+    cancelDailyReminder,
+  } from '../lib/notification';
+  import {
+    toggleBgm as computeToggleBgm,
+    toggleDailyReminder as computeToggleDailyReminder,
+    toggleErrorMessage,
+  } from '../lib/profileToggles';
   import { updaterState, checkForUpdates, getCurrentVersion } from '../lib/updater';
 
   const p = $derived(app.profile);
@@ -46,6 +56,62 @@
       localStorage.setItem('lakk.theme', dark ? 'dark' : 'light');
     } catch {
       /* ignore */
+    }
+  }
+
+  // Interrupteurs avec état local réactif (évite la réactivité inter-modules
+  // insuffisante avec $state définis dans bgm.svelte / notification.ts).
+  let bgmMuted = $state(isBgmMuted());
+  let bgmError = $state<string | null>(null);
+  let dailyReminderEnabled = $state(isDailyReminderEnabled());
+  let dailyReminderError = $state<string | null>(null);
+
+  /** Bascule la musique d'ambiance : état visuel immédiat, message si échec. */
+  async function toggleBgm(): Promise<void> {
+    const { next, action } = computeToggleBgm(bgmMuted);
+    bgmMuted = next;
+    bgmError = null;
+    try {
+      if (next) {
+        // Réactiver la musique (démarre si nécessaire).
+        setBgmMuted(false);
+        startBgm();
+      } else {
+        setBgmMuted(true);
+      }
+      try {
+        localStorage.setItem('lakk.bgm.muted', next ? '1' : '0');
+      } catch {
+        /* ignore */
+      }
+      console.log(`[bgm] Musique d'ambiance ${action === 'unmute' ? 'activée' : 'coupée'}`);
+    } catch (e) {
+      bgmMuted = !next;
+      bgmError = toggleErrorMessage('bgm', e);
+      console.warn('[bgm] Revenu à l\'état précédent après échec :', e);
+    }
+  }
+
+  /** Bascule le rappel quotidien : état visuel immédiat, message si échec. */
+  async function toggleDailyReminder(): Promise<void> {
+    const { next, action } = computeToggleDailyReminder(dailyReminderEnabled);
+    dailyReminderEnabled = next;
+    dailyReminderError = null;
+    try {
+      setDailyReminderEnabled(next);
+      if (next) {
+        await scheduleDailyReminder();
+        app.notify($_('profile.daily_reminder_on'));
+        console.log('[reminder] Rappel quotidien activé');
+      } else {
+        await cancelDailyReminder();
+        app.notify($_('profile.daily_reminder_off'));
+        console.log('[reminder] Rappel quotidien désactivé');
+      }
+    } catch (e) {
+      dailyReminderEnabled = !next;
+      dailyReminderError = toggleErrorMessage('reminder', e);
+      console.warn('[reminder] Revenu à l\'état précédent après échec :', e);
     }
   }
 
@@ -192,18 +258,6 @@
   function resumeFromPause(): void {
     app.cancelPause();
     app.notify('Pause annulée. On reprend !');
-  }
-
-  async function toggleDailyReminder(): Promise<void> {
-    const enabled = !isDailyReminderEnabled();
-    setDailyReminderEnabled(enabled);
-    if (enabled) {
-      await scheduleDailyReminder();
-      app.notify($_( 'profile.daily_reminder_on' ));
-    } else {
-      await cancelDailyReminder();
-      app.notify($_( 'profile.daily_reminder_off' ));
-    }
   }
 
   async function handleAuth(): Promise<void> {
@@ -517,12 +571,15 @@
     </div>
 
     <div class="set-row">
-      <span>Musique d'ambiance<small class="muted">{isBgmMuted() ? 'coupée' : 'douce · 30 %'}</small></span>
+      <span>Musique d'ambiance<small class="muted">{bgmMuted ? 'coupée' : 'douce · 30 %'}</small></span>
+      {#if bgmError}
+        <p class="small" style="color: var(--rose);">{bgmError}</p>
+      {/if}
       <button
         class="switch"
-        class:on={!isBgmMuted()}
-        onclick={toggleBgmMuted}
-        aria-pressed={!isBgmMuted()}
+        class:on={!bgmMuted}
+        onclick={toggleBgm}
+        aria-pressed={!bgmMuted}
         aria-label="Musique d'ambiance"
       >
         <span></span>
@@ -535,11 +592,14 @@
 
     <div class="set-row">
       <span>{$_( 'profile.daily_reminder' )}<small class="muted">{$_( 'profile.daily_reminder_hint' )}</small></span>
+      {#if dailyReminderError}
+        <p class="small" style="color: var(--rose);">{dailyReminderError}</p>
+      {/if}
       <button
         class="switch"
-        class:on={isDailyReminderEnabled()}
+        class:on={dailyReminderEnabled}
         onclick={toggleDailyReminder}
-        aria-pressed={isDailyReminderEnabled()}
+        aria-pressed={dailyReminderEnabled}
         aria-label={$_( 'profile.daily_reminder' )}
       >
         <span></span>
