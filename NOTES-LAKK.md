@@ -519,3 +519,36 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 
 ### Git
 - Commits : `feat(logo)...`, `feat(tauri)...`, `feat(pwa)...`, `feat(ui)...`.
+
+---
+## Phase 9 — Interrupteurs du profil et mascotte transparente (2026-11-27)
+
+### Sujet 1 — Interrupteurs du profil (Réglages) ✅
+
+**Diagnostic** : « Thème sombre » et « Énergie illimitée » fonctionnent car leur état est un `$state` local dans `Profile.svelte`. « Musique d'ambiance » (`isBgmMuted()`) et « Rappel quotidien » (`isDailyReminderEnabled()`) lisent un `$state` défini dans d'autres modules (`bgm.svelte.ts`, `notification.ts`) : Profile.svelte ne se re-rendait pas au changement d'état, et les échecs étaient silencieux.
+
+**Correction** :
+- **`src/lib/profileToggles.ts`** (nouveau) : fonctions pures `toggleBgm()` et `toggleDailyReminder()` retournant `{ next, action }`, plus `toggleErrorMessage()` pour les messages lisibles sans données techniques brutes. Aucun effet de bord.
+- **`Profile.svelte`** : états locaux réactifs `bgmMuted`, `dailyReminderEnabled` initialisés depuis localStorage. Les handlers basculent l'état visuel immédiatement, puis appellent les side-effects (BGM, notification). En cas d'échec, l'état est remis à off et un message clair s'affiche (« La musique n'a pas pu démarrer » / « Autorise les notifications dans les réglages du système »). Logs console utiles (`console.log`/`console.warn` sans données personnelles).
+- Template : `class:on={!bgmMuted}`, `class:on={dailyReminderEnabled}`, messages d'erreur en rouge sous chaque interrupteur.
+- **`src/lib/profileToggles.test.ts`** (nouveau) : 7 tests Vitest (bascules pures + messages d'erreur, sans donnée personnelle).
+
+### Sujet 2 — Mascotte transparente (WebP alpha) ✅
+
+**Vérification de `assets/mascot.png`** : RGBA 500×500, canal alpha bien utilisé (38 % transparent, 61 % opaque), 4 coins entièrement transparents, pas de carré orange, pas de liseré. Traitement validé.
+
+**Correction** :
+- **`scripts/prepare_mascot.py`** (nouveau) : recadrage au bounding box de l'alpha (400×405), recentrage sur canevas 1024×1024 transparent, marge 6 %, redimensionnement LANCZOS. Résultat : `assets/mascot-1024.png`.
+- **`public/static/logo.webp`** : remplacé par la mascotte (WebP avec alpha, 256×256, 10,4 Ko, < 80 Ko).
+- **`Onboarding.svelte`** : mascotte affichée sur bienvenue, connexion et inscription, au-dessus de chaque titre. `alt="Lakk, le baobab"`, dimensions fixes 120×120, ombre portée CSS (`drop-shadow`) pour la lisibilité sur thème sombre et clair.
+- Les icônes de l'application (src-tauri/icons, favicon, manifest) sont inchangées : elles gardent le carré orange.
+
+### Vérifications finales ✅
+- `cargo check` : OK.
+- `pnpm exec svelte-check` : 0 erreurs.
+- `pnpm exec vitest run` : 234/234 passés.
+- `pnpm build` : SUCCESS.
+- `git status` : propre (`.env` non suivi).
+
+### Git
+- Commits : `fix(profile)...` (sujet 1), `feat(logo)...` mascotte (sujet 2).
