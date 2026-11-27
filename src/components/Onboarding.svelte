@@ -477,6 +477,7 @@
     height: 120px;
     display: block;
     margin: 0 auto 16px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
     animation: logo-pulse 4s ease-in-out infinite;
   }
   @keyframes logo-pulse {
