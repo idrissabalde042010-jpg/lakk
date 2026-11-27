@@ -552,3 +552,55 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 
 ### Git
 - Commits : `fix(profile)...` (sujet 1), `feat(logo)...` mascotte (sujet 2).
+
+---
+## Phase 10 — Corrections des défauts (sujets 1 à 3) (2026-11-27)
+
+### Sujet 1 — Musique d'ambiance inversée et superposée ✅
+
+**Diagnostic** : `toggleBgm()` dans `profileToggles.ts` avait l'action inversée (retournait `mute` quand on active et `unmute` quand on désactive). De plus, il y avait deux sources de vérité (`bgmMuted` local dans Profile.svelte et `muted` dans bgm.svelte.ts), et `startBgm()` était appelé à chaque clic sans vérifier si la lecture était déjà en cours, créant des lectures superposées.
+
+**Correction** :
+- **`src/lib/bgm.svelte.ts`** (réécriture) : source de vérité unique `enabled` (true = musique joue = interrupteur vert). Singleton Audio : une seule instance, `releaseAudio()` pause et libère (currentTime = 0) avant recréation. `setBgmEnabled(next)` pilote lecture/pause avec fondu. `stopBgm()` libère totalement. `startBgm()` ne relance pas si déjà en cours.
+- **`src/lib/profileToggles.ts`** : `toggleBgm(currentEnabled)` retourne `{ next, action: 'enable'|'disable' }` (action corrigée, plus d'inversion).
+- **`Profile.svelte`** : état local réactif `bgmEnabled = $state(isBgmEnabled())`. `toggleBgm()` appelle `setBgmEnabled(next)` uniquement. Template : `class:on={bgmEnabled}`, texte « douce · 30 % » / « coupée » cohérent.
+- **`src/lib/bgm.test.ts`** (nouveau) : 6 tests Vitest (défaut activé, bascule, toggle, deux `startBgm()` = une seule instance Audio + un seul play, pas de re-play si déjà en cours, `stopBgm()` libère l'instance).
+- **`src/lib/profileToggles.test.ts`** : noms d'action mis à jour (`enable`/`disable`).
+
+### Sujet 2 — Notification / rappel quotidien disparu ✅
+
+**Diagnostic** : le rappel quotidien n'avait pas été supprimé du template, mais `scheduleDailyReminder()` peut désactiver silencieusement le rappel si la permission de notification est refusée (`setDailyReminderEnabled(false)` dans notification.ts). L'état local `dailyReminderEnabled` de Profile.svelte restait alors à `true` : l'interrupteur affichait « on » alors que le rappel était désactivé.
+
+**Correction** :
+- **`Profile.svelte`** : après `await scheduleDailyReminder()`, l'état est rechargé via `isDailyReminderEnabled()`. Si la permission est refusée, `dailyReminderEnabled` repasse à `false` et un message d'erreur s'affiche (« Autorise les notifications dans les réglages du système ») sans masquer le reste du réglage. Logs console utiles.
+- Le titre de section « Notifications », le libellé « Rappel quotidien à 19h00 » (`profile.daily_reminder_hint`) et l'interrupteur étaient bien présents et sont restés en place.
+
+### Sujet 3 — Mascotte transparente partout ✅
+
+**Vérification de `assets/mascot.png`** : RGBA 500×500, alpha bien utilisé (38 % transparent, 61 % opaque, 4 coins entièrement transparents, pas de carré orange, pas de liseré). Traitement validé.
+
+**Correction** :
+- **`assets/mascot-1024.png`** : recadrage bounding box alpha (400×405), recentrage 1024×1024 transparent, marge 6 %, LANCZOS.
+- **`public/static/logo-v2.webp`** (nouveau) : mascotte WebP avec alpha, 256×256, 8,6 Ko (< 80 Ko). L'ancien `public/static/logo.webp` a été supprimé.
+- **`src/components/Onboarding.svelte`** : 3 références changées de `/static/logo.webp` vers `/static/logo-v2.webp` (bienvenue, connexion, inscription). `alt="Lakk, le baobab"`, dimensions fixes 120×120, `drop-shadow` CSS pour la lisibilité sur thème sombre et clair.
+- **Icônes web / PWA** (`public/static/`) : `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png` régénérées à partir de la mascotte (mascotte transparente pour favicon/touch/manifest, fond orange plein #ff6a2b avec marge 10 % pour maskable).
+- **`src-tauri/icons/`** : régénérées avec `pnpm tauri icon assets/mascot-1024.png` (50+ fichiers : PNG, ICNS, ICO, Android mipmap, iOS, Windows).
+- **Cache SW** : le changement de nom de fichier (`logo.webp` → `logo-v2.webp`) + régénération du SW au build forcent le rechargement (nouvelle version de cache `lakk-adb378a218`). L'ancien `logo.webp` n'est plus référencé ni présent dans `dist/`.
+
+**Fichiers qui référencent le logo/mascotte** :
+- `src/components/Onboarding.svelte` : `src="/static/logo-v2.webp"` (×3 : bienvenue, connexion, inscription)
+- `index.html` : `<link rel="icon" href="/static/favicon-32x32.png">`, `<link rel="apple-touch-icon" href="/static/apple-touch-icon-180x180.png">`
+- `public/manifest.webmanifest` : `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png`
+- `public/static/favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png`, `logo-v2.webp`
+- `src-tauri/icons/` : toutes les icônes de l'application (regénérées par `pnpm tauri icon`)
+- Les icônes de l'application (favicon, manifest, Tauri) utilisent désormais la mascotte transparente (plus le carré orange).
+
+### Vérifications finales ✅
+- `cargo check` : OK.
+- `pnpm exec svelte-check` : 0 erreurs.
+- `pnpm exec vitest run` : 240/240 passés.
+- `pnpm build` : SUCCESS.
+- `git status` : propre (`.env` non suivi).
+
+### Git
+- Commits : `fix(bgm)...` (sujet 1), `fix(profile)...` (sujet 2), `feat(logo)...` mascotte partout (sujet 3).
