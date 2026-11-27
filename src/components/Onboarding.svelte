@@ -150,7 +150,7 @@
   {#if mode === 'welcome'}
     <div class="onboarding-card">
       <div class="onboarding-header">
-        <img class="app-logo" src="/static/logo.webp" alt="Lakk, le baobab" width="120" height="120" />
+        <img class="app-logo" src="/static/logo-v2.webp" alt="Lakk, le baobab" width="120" height="120" />
         <h1>🌿 Lakk</h1>
         <p class="subtitle">Apprends l'anglais depuis le français.</p>
       </div>
@@ -176,7 +176,7 @@
     <div class="onboarding-card">
       <div class="onboarding-header">
         <button class="back-btn" onclick={goWelcome} aria-label="Retour">←</button>
-        <img class="app-logo" src="/static/logo.webp" alt="Lakk, le baobab" width="120" height="120" />
+        <img class="app-logo" src="/static/logo-v2.webp" alt="Lakk, le baobab" width="120" height="120" />
         <h1>Créer un compte</h1>
       </div>
       {#if error}
@@ -231,7 +231,7 @@
     <div class="onboarding-card">
       <div class="onboarding-header">
         <button class="back-btn" onclick={goWelcome} aria-label="Retour">←</button>
-        <img class="app-logo" src="/static/logo.webp" alt="Lakk, le baobab" width="120" height="120" />
+        <img class="app-logo" src="/static/logo-v2.webp" alt="Lakk, le baobab" width="120" height="120" />
         <h1>Se connecter</h1>
       </div>
       {#if error}
