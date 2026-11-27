@@ -575,25 +575,30 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 - **`Profile.svelte`** : après `await scheduleDailyReminder()`, l'état est rechargé via `isDailyReminderEnabled()`. Si la permission est refusée, `dailyReminderEnabled` repasse à `false` et un message d'erreur s'affiche (« Autorise les notifications dans les réglages du système ») sans masquer le reste du réglage. Logs console utiles.
 - Le titre de section « Notifications », le libellé « Rappel quotidien à 19h00 » (`profile.daily_reminder_hint`) et l'interrupteur étaient bien présents et sont restés en place.
 
-### Sujet 3 — Mascotte transparente partout ✅
+### Sujet 3 — Retour au logo carré orange partout ✅
 
-**Vérification de `assets/mascot.png`** : RGBA 500×500, alpha bien utilisé (38 % transparent, 61 % opaque, 4 coins entièrement transparents, pas de carré orange, pas de liseré). Traitement validé.
+**Décision** : l'utilisateur veut le MÊME logo partout, celui avec le carré orange arrondi (`assets/logo-1024.png`, PNG 1024×1024 transparent). La mascotte (assets/mascot*.png) est gardée comme archive mais n'est plus utilisée par l'application. L'écran de bienvenue reste visuellement identique.
+
+**Vérification de `assets/logo-1024.png`** : RGBA 1024×1024, carré orange arrondi avec ombre douce, 4 coins entièrement transparents, 78,5% opaque, pas de liseré noir. C'est la source officielle unique. Non modifiée.
 
 **Correction** :
-- **`assets/mascot-1024.png`** : recadrage bounding box alpha (400×405), recentrage 1024×1024 transparent, marge 6 %, LANCZOS.
-- **`public/static/logo-v2.webp`** (nouveau) : mascotte WebP avec alpha, 256×256, 8,6 Ko (< 80 Ko). L'ancien `public/static/logo.webp` a été supprimé.
-- **`src/components/Onboarding.svelte`** : 3 références changées de `/static/logo.webp` vers `/static/logo-v2.webp` (bienvenue, connexion, inscription). `alt="Lakk, le baobab"`, dimensions fixes 120×120, `drop-shadow` CSS pour la lisibilité sur thème sombre et clair.
-- **Icônes web / PWA** (`public/static/`) : `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png` régénérées à partir de la mascotte (mascotte transparente pour favicon/touch/manifest, fond orange plein #ff6a2b avec marge 10 % pour maskable).
-- **`src-tauri/icons/`** : régénérées avec `pnpm tauri icon assets/mascot-1024.png` (50+ fichiers : PNG, ICNS, ICO, Android mipmap, iOS, Windows).
-- **Cache SW** : le changement de nom de fichier (`logo.webp` → `logo-v2.webp`) + régénération du SW au build forcent le rechargement (nouvelle version de cache `lakk-adb378a218`). L'ancien `logo.webp` n'est plus référencé ni présent dans `dist/`.
+- **`public/static/logo-v3.webp`** (nouveau) : logo carré orange regénéré depuis `assets/logo-1024.png`, 256×256, WebP avec alpha, 8,9 Ko (< 80 Ko). L'ancien `public/static/logo-v2.webp` (mascotte) a été supprimé. Nouveau nom de fichier pour contourner le cache du service worker.
+- **`src/components/Onboarding.svelte`** : 3 références changées de `/static/logo-v2.webp` vers `/static/logo-v3.webp` (bienvenue, connexion, inscription). Mise en page identique : taille 120×120, animation douce `logo-pulse`, `drop-shadow` CSS.
+- **Icônes web / PWA** (`public/static/`) : `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png` régénérées à partir de `assets/logo-1024.png` (logo carré orange transparent pour favicon/touch/manifest, fond orange plein #ff6a2b avec marge de sécurité 10 % pour maskable).
+- **`src-tauri/icons/`** : régénérées avec `pnpm tauri icon assets/logo-1024.png` (50+ fichiers : PNG, ICNS, ICO, Android mipmap, iOS, Windows).
+- **`tauri.conf.json`** : `bundle.icon` pointe sur `icons/32x32.png`, `icons/128x128.png`, `icons/128x128@2x.png`, `icons/icon.icns`, `icons/icon.ico` (inchangé, icônes régénérées).
+- **Icône de fenêtre** : `src-tauri/icons/icon.png` (512×512) est le logo carré orange, utilisé par Tauri en développement.
+- **`.desktop` du .deb** : utilise `Icon=lakk-app` (fournie par le bundle Tauri).
+- **Cache SW** : nouveau fichier `logo-v3.webp` + régénération du SW au build forcent le rechargement (nouvelle version de cache `lakk-b167e4fa53`). L'ancien `logo-v2.webp` n'est plus référencé ni présent dans `dist/`.
 
-**Fichiers qui référencent le logo/mascotte** :
-- `src/components/Onboarding.svelte` : `src="/static/logo-v2.webp"` (×3 : bienvenue, connexion, inscription)
+**Fichiers qui référencent le logo (carré orange)** :
+- `src/components/Onboarding.svelte` : `src="/static/logo-v3.webp"` (×3 : bienvenue, connexion, inscription)
 - `index.html` : `<link rel="icon" href="/static/favicon-32x32.png">`, `<link rel="apple-touch-icon" href="/static/apple-touch-icon-180x180.png">`
 - `public/manifest.webmanifest` : `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png`
-- `public/static/favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png`, `logo-v2.webp`
-- `src-tauri/icons/` : toutes les icônes de l'application (regénérées par `pnpm tauri icon`)
-- Les icônes de l'application (favicon, manifest, Tauri) utilisent désormais la mascotte transparente (plus le carré orange).
+- `public/static/` : `logo-v3.webp`, `favicon-32x32.png`, `apple-touch-icon-180x180.png`, `icon-192x192.png`, `icon-512x512.png`, `maskable-icon-512x512.png`
+- `src-tauri/tauri.conf.json` : `bundle.icon`
+- `src-tauri/icons/` : toutes les icônes de l'application (regénérées par `pnpm tauri icon assets/logo-1024.png`)
+- Toutes les icônes de l'application utilisent désormais le logo carré orange (plus la mascotte).
 
 ### Vérifications finales ✅
 - `cargo check` : OK.
@@ -603,4 +608,4 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 - `git status` : propre (`.env` non suivi).
 
 ### Git
-- Commits : `fix(bgm)...` (sujet 1), `fix(profile)...` (sujet 2), `feat(logo)...` mascotte partout (sujet 3).
+- Commits : `fix(bgm)...` (sujet 1), `fix(profile)...` (sujet 2), `feat(logo)...` logo carré orange partout (sujet 3).
