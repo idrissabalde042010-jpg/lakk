@@ -475,3 +475,47 @@ Tous les écrans du type `Screen` passés en revue (home, lesson, review, games,
 
 ### Git
 - Commit : `fix(hub): écran dédié 'minigames' pour les mini-jeux, retour vers le hub, tests de non-boucle`.
+
+---
+## Phase 8 — Icône d'application et logo (2026-11-27)
+
+### Étape 1 — Préparation du logo ✅
+- Source : `assets/logo-source.jpeg` (1024×1024 JPEG, fond noir autour du carré orange arrondi).
+- Traitement avec Pillow (`scripts/prepare_logo.py`, non commité) :
+  - Flood fill depuis les 4 coins pour détecter le fond noir connecté aux bords.
+  - Rendu transparent du fond, carré orange préservé (y compris l'ombre douce).
+  - Flou gaussien 1,5 px sur le masque alpha pour adoucir les bords.
+  - Décontamination des pixels de bord (tirage vers la couleur orange moyenne du carré) → aucun liseré noir.
+  - Recadrage au carré orange (769×769), recentrage sur canevas 1024×1024 transparent, marge 4%.
+- Résultat : `assets/logo-1024.png` (transparent, 661 Ko).
+- Vérification : 0 pixel de bord sombre sur fond blanc et gris (décontamination validée).
+
+### Étape 2 — Icônes Tauri (Linux, .deb, fenêtre) ✅
+- `pnpm tauri icon assets/logo-1024.png` a régénéré `src-tauri/icons/` (32×32, 64×64, 128×128, 128×128@2x, icon.icns, icon.ico, icon.png, Android mipmap, iOS, Windows StoreLogo).
+- `tauri.conf.json` : `bundle.icon` référence déjà ces icônes.
+- Le `.desktop` du .deb utilise `Icon=lakk-app` (icône de fenêtre fournie par le bundle Tauri par défaut).
+
+### Étape 3 — Icônes web / PWA ✅
+- Générées dans `public/static/` depuis `assets/logo-1024.png` :
+  - `favicon-32x32.png` (2,6 Ko), `apple-touch-icon-180x180.png` (44,6 Ko)
+  - `icon-192x192.png` (49,7 Ko), `icon-512x512.png` (241 Ko)
+  - `maskable-icon-512x512.png` (166 Ko, fond orange plein #ff6a2b, marge de sécurité 10%)
+- `index.html` : `<link rel="icon" href="/static/favicon-32x32.png">` et apple-touch-icon mis à jour.
+- `public/manifest.webmanifest` : icônes 192, 512 et maskable référencées.
+- Le service worker (`scripts/build-sw.mjs`) précache automatiquement tous les fichiers de `public/static/` via le build Vite (21 fichiers après build).
+
+### Étape 4 — Logo dans l'application ✅
+- Version WebP optimisée : `public/static/logo.webp` (256×256, 10 Ko, < 80 Ko).
+- Affichée en haut de l'écran de bienvenue, de connexion et d'inscription (`Onboarding.svelte`), au-dessus de chaque titre.
+- `alt="Lakk, le baobab"`, dimensions fixes 120×120 pour éviter les sauts d'affichage.
+- Petite animation CSS douce (`logo-pulse` : légère pulsation 4 s).
+
+### Vérifications finales ✅
+- `cargo check` : OK.
+- `pnpm exec svelte-check` : 0 erreurs.
+- `pnpm exec vitest run` : 227/227 passés.
+- `pnpm build` : SUCCESS.
+- `git status` : propre (`.env` non suivi ; `logo-source.jpeg` et scripts de préparation non suivis).
+
+### Git
+- Commits : `feat(logo)...`, `feat(tauri)...`, `feat(pwa)...`, `feat(ui)...`.
