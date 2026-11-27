@@ -363,5 +363,12 @@ with open('content/fr-en-a1.json', 'w') as f:
 - `pnpm exec vitest run` : 208/208 passed (dont 13 age + 13 auth)
 - `git status` : propre (`.env` non suivi)
 
+### Vérification correction Onboarding « Créer le compte » (2026-11-27)
+- Bug `regAge.trim()` sur `<input type="number">` confirmé corrigé : `parseAge(regAge)` sans `.trim()` sur le nombre (Onboarding.svelte + Profile.svelte), conversion `Number(...)` dans `src/lib/age.ts`, jamais `.trim()` sur un nombre
+- Autres champs vérifiés (prénom, email, mot de passe ×2, case confidentialité, accord parental 13-17 ans, bornes 5-120)
+- `handleRegister` entouré d'un try/catch affichant un message d'erreur lisible
+- État de chargement sur le bouton : `loading` → `disabled` + libellé "Création…"
+- Message réinitialisation mot de passe affiché via `setInfo()` → `.info-msg` en vert (`--teal`, `#0e9f7e`), non rouge
+
 ### Git
 - 7 commits sur `main` (setup, étape 1, étape 2, étape 3, étape 4, étape 5, correctifs âge/erreur).
