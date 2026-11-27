@@ -385,6 +385,9 @@
       <header class="head">
         <h1>⚔️ {$_('multiplayer.title')}</h1>
         <p class="small muted">{$_('multiplayer.subtitle')}</p>
+        <button class="mh-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">
+          {$_('playhub.return')}
+        </button>
       </header>
       
       {#if !getSupabase()}
@@ -562,6 +565,21 @@
   .multiplayer { padding: 0 16px 24px; }
   .head { padding: 20px 0 16px; text-align: center; }
   .head h1 { margin: 0; font-size: 22px; }
+  .mh-return {
+    margin-top: 10px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .mh-return:hover { border-color: var(--orange); color: var(--ink); }
   .small { font-size: 13px; }
   .muted { color: var(--muted); }
 

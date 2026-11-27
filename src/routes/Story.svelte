@@ -187,7 +187,7 @@
   {:else}
     <div class="empty card">
       <p class="small muted">Aucun vocabulaire disponible pour générer une histoire. Faites d’abord quelques leçons.</p>
-      <button class="btn block" onclick={() => app.setScreen('home')}>Retour au parcours</button>
+      <button class="btn block" onclick={() => app.setScreen('games')}>Retour au hub</button>
     </div>
   {/if}
 </div>

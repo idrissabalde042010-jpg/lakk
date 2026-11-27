@@ -5,7 +5,7 @@
   import Home from './routes/Home.svelte';
   import Lesson from './routes/Lesson.svelte';
   import Review from './routes/Review.svelte';
-  import Games from './routes/Games.svelte';
+  import PlayHub from './routes/PlayHub.svelte';
   import Music from './routes/Music.svelte';
   import Profile from './routes/Profile.svelte';
   import Multiplayer from './routes/Multiplayer.svelte';
@@ -159,7 +159,7 @@
       {:else if app.screen === 'review'}
         <Review />
       {:else if app.screen === 'games'}
-        <Games />
+        <PlayHub />
       {:else if app.screen === 'music'}
         <Music />
       {:else if app.screen === 'multiplayer'}
@@ -173,7 +173,7 @@
       {/if}
     </main>
 
-    {#if app.screen !== 'lesson' && app.screen !== 'express'}
+    {#if app.screen !== 'lesson' && app.screen !== 'express' && app.screen !== 'music' && app.screen !== 'story' && app.screen !== 'multiplayer'}
       <BottomNav />
     {/if}
 

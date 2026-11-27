@@ -129,8 +129,11 @@
   {#if !selectedSong}
     <!-- Bibliothèque de chansons -->
     <header class="head">
-      <h1>🎵 Musique</h1>
-      <p class="small muted">Apprends l'anglais en chantant — karaoké interactif</p>
+      <button class="hub-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">↩</button>
+      <div>
+        <h1>🎵 Musique</h1>
+        <p class="small muted">Apprends l'anglais en chantant — karaoké interactif</p>
+      </div>
     </header>
 
     <div class="songs-list">
@@ -272,6 +275,12 @@
   .music { padding: 0 16px 20px; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 0 12px; }
   .head h1 { margin: 0; }
+  .hub-return {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink-soft); font-size: 20px;
+    display: grid; place-items: center; cursor: pointer; flex: none;
+  }
+  .hub-return:hover { border-color: var(--orange); color: var(--ink); }
   .x { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink-soft); font-size: 18px; cursor: pointer; flex: none; }
   .song-title { flex: 1; text-align: center; }
   .song-title h3 { margin: 0; font-size: 17px; }

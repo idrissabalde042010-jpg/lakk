@@ -60,8 +60,15 @@
 
 <div class="express rise">
   <header class="head">
-    <p class="eyebrow">⚡ Séance Express</p>
-    <h1>Exercice {app.expressIndex + 1} / 3</h1>
+    <div class="head-top">
+      <div>
+        <p class="eyebrow">⚡ Séance Express</p>
+        <h1>Exercice {app.expressIndex + 1} / 3</h1>
+      </div>
+      <button class="btn ghost" onclick={() => app.setScreen('games')} aria-label="Retour au hub">
+        ← Retour au hub
+      </button>
+    </div>
     <div class="bar">
       <span style={`width:${progress}%`}></span>
     </div>
@@ -139,6 +146,12 @@
     flex-direction: column;
     gap: 8px;
     padding: 16px 0 10px;
+  }
+  .head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .head h1 {
     margin: 0;
