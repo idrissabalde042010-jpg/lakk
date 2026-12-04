@@ -1,6 +1,6 @@
 # Lakk — Apprends l'anglais
 
-**Gratuit • Sans pub • Sans compte • Hors ligne**
+**Gratuit aujourd'hui • Sans pub aujourd'hui • Compte gratuit • Mode hors ligne**
 
 Application d'apprentissage de l'anglais pour francophones, pensée pour Idrissa (Rufisque, Sénégal). Inspirée par la boucle d'habitude de Duolingo, mais avec une identité propre : **wax & baobab**.
 
@@ -8,11 +8,11 @@ Application d'apprentissage de l'anglais pour francophones, pensée pour Idrissa
 
 ## 🎯 Objectifs
 
-- **Gratuit à vie** : pas d'abonnement, pas de publicité, pas de compte obligatoire.
-- **100 % hors ligne** : une fois chargée, l'application fonctionne sans connexion.
-- **Multiplateforme** : bureau (Linux, macOS, Windows), mobile (Android, iOS), web.
+- **Gratuit aujourd'hui** : la version actuelle est gratuite, sans abonnement ni publicité. Un compte gratuit est demandé à la première ouverture pour la synchronisation. Une offre payante peut arriver plus tard, sans retirer ce qui existe déjà.
+- **Mode hors ligne disponible** : après la première connexion, les leçons et l'audio fonctionnent sans réseau. La création de compte, la synchronisation et le multijoueur nécessitent internet.
+- **Multiplateforme** : Linux disponible aujourd'hui (AppImage, .deb) ; cibles Windows, macOS, Android et iOS dans le dépôt, binaires au fur et à mesure ; version web en PWA.
 - **Pédagogie éprouvée** : répétition espacée FSRS (même algorithme qu'Anki), leçons courtes, XP, série (streak), énergie illimitée par défaut.
-- **Contenu A1 complet** : 4 unités, 12 leçons, 60 exercices, 60 mots de vocabulaire.
+- **Contenu A1** : 12 unités, 50 leçons, 344 exercices, 12 phrases « défi du jour ».
 
 ---
 
@@ -166,11 +166,10 @@ lakk/
 
 Le fichier **unique** `content/fr-en-a1.json` contient :
 
-- 4 unités : *Les bases*, *Au quotidien*, *Actions & Verbes*, *Questions & Réponses*
-- 12 leçons (3 par unité)
-- 5 exercices par leçon = **60 exercices**
-- 60 entrées vocabulaire distinctes
-- 7 phrases « défi du jour » (une par jour, cycle hebdomadaire)
+- 12 unités : *Les bases*, *Au quotidien*, *Actions & Verbes*, *Questions & Réponses*, et plus
+- 50 leçons
+- 344 exercices corrigés
+- 12 phrases « défi du jour »
 
 ### Types d'exercices
 
