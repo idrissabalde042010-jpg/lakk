@@ -142,19 +142,10 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "Lakk $TAG" --notes "Build Android (pré-version)." || true
+            gh release create "$TAG" --title "Lakk $TAG" --notes "Build Android." || true
           fi
           for i in $(seq 1 30); do
             gh release view "$TAG" > /dev/null 2>&1 && break
             sleep 10
           done
           gh release upload "$TAG" lakk.apk --clobber
-
-      - name: Marquer la Release en pré-version
-        if: github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          gh release edit "$TAG" --prerelease
-          echo "Release $TAG marquée en pre-release (bouton site inactif jusqu'à validation manuelle)"
