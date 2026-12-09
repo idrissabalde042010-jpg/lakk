@@ -14,6 +14,11 @@ build/
 src-tauri/target/
 src-tauri/gen/
 
+# Android signing — ne jamais committer ces fichiers
+*.jks
+*.keystore
+keystore.properties
+
 # IDE
 .vscode/
 .idea/
