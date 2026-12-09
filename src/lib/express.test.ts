@@ -47,7 +47,7 @@ describe('Séance Express', () => {
     const course = makeCourse();
     course.units.forEach((unit, u) => {
       unit.lessons.forEach((_lesson, l) => {
-        completed[`${u}-${l}`] = true;
+        completed[app.key(u, l)] = true;
       });
     });
     app.data.completed = completed;

@@ -3,11 +3,15 @@
 
 import { getSupabase, isSupabaseAvailable } from './supabase';
 
+export type LearnLangCode = 'en' | 'es' | 'wo';
+
 export interface AuthUser {
   id: string;
   email: string | null;
   first_name: string | null;
   age: number | null;
+  /** Langue d'apprentissage choisie à la création du compte (sync Supabase). */
+  learnLang: LearnLangCode | null;
 }
 
 export interface ProfileUpdates {
@@ -125,6 +129,7 @@ export async function signUp(params: {
   password: string;
   firstName: string;
   age: number;
+  learnLang?: LearnLangCode | null;
 }): Promise<SignUpResult> {
   const supabase = client();
   const { data, error } = await supabase.auth.signUp({
@@ -134,6 +139,7 @@ export async function signUp(params: {
       data: {
         first_name: params.firstName.trim(),
         age: params.age,
+        ...(params.learnLang ? { learn_lang: params.learnLang } : {}),
       },
     },
   });
@@ -143,11 +149,18 @@ export async function signUp(params: {
   // Si pas de session, la confirmation d'email est requise (email confirmations activé côté Supabase).
   const emailConfirmationRequired = !data.session;
 
+  const meta = (data.user.user_metadata ?? {}) as {
+    first_name?: string;
+    age?: number;
+    learn_lang?: LearnLangCode;
+  };
+
   const user: AuthUser = {
     id: data.user.id,
     email: data.user.email ?? null,
-    first_name: (data.user.user_metadata as { first_name?: string })?.first_name ?? null,
-    age: (data.user.user_metadata as { age?: number })?.age ?? null,
+    first_name: meta.first_name ?? null,
+    age: meta.age ?? null,
+    learnLang: meta.learn_lang ?? null,
   };
 
   return { user, emailConfirmationRequired };
@@ -167,11 +180,17 @@ export async function signIn(params: {
   if (error) throw mapAuthError(error);
   if (!data.user) throw mapAuthError(new Error('Aucun utilisateur connecté.'));
 
+  const meta = (data.user.user_metadata ?? {}) as {
+    first_name?: string;
+    age?: number;
+    learn_lang?: LearnLangCode;
+  };
   return {
     id: data.user.id,
     email: data.user.email ?? null,
-    first_name: (data.user.user_metadata as { first_name?: string })?.first_name ?? null,
-    age: (data.user.user_metadata as { age?: number })?.age ?? null,
+    first_name: meta.first_name ?? null,
+    age: meta.age ?? null,
+    learnLang: meta.learn_lang ?? null,
   };
 }
 
@@ -202,11 +221,17 @@ export async function getSession(): Promise<AuthUser | null> {
   const session = data.session;
   if (!session?.user) return null;
 
+  const meta = (session.user.user_metadata ?? {}) as {
+    first_name?: string;
+    age?: number;
+    learn_lang?: LearnLangCode;
+  };
   return {
     id: session.user.id,
     email: session.user.email ?? null,
-    first_name: (session.user.user_metadata as { first_name?: string })?.first_name ?? null,
-    age: (session.user.user_metadata as { age?: number })?.age ?? null,
+    first_name: meta.first_name ?? null,
+    age: meta.age ?? null,
+    learnLang: meta.learn_lang ?? null,
   };
 }
 
@@ -223,13 +248,35 @@ export function onAuthStateChange(callback: (user: AuthUser | null) => void) {
       callback(null);
       return;
     }
+    const meta = (session.user.user_metadata ?? {}) as {
+      first_name?: string;
+      age?: number;
+      learn_lang?: LearnLangCode;
+    };
     callback({
       id: session.user.id,
       email: session.user.email ?? null,
-      first_name: (session.user.user_metadata as { first_name?: string })?.first_name ?? null,
-      age: (session.user.user_metadata as { age?: number })?.age ?? null,
+      first_name: meta.first_name ?? null,
+      age: meta.age ?? null,
+      learnLang: meta.learn_lang ?? null,
     });
   });
+}
+
+/*──────────────────────────── updateLearnLang ──────────────────────────────*/
+
+/**
+ * Enregistre la langue d'apprentissage dans les métadonnées Supabase.
+ * Best-effort : une erreur réseau ne doit pas bloquer l'application.
+ */
+export async function updateLearnLang(lang: LearnLangCode): Promise<void> {
+  if (!isSupabaseAvailable()) return;
+  try {
+    const supabase = client();
+    await supabase.auth.updateUser({ data: { learn_lang: lang } });
+  } catch {
+    // La progression locale reste utilisable hors ligne.
+  }
 }
 
 /*──────────────────────────────── getProfile ──────────────────────────────*/

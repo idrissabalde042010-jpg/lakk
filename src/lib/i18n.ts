@@ -43,7 +43,7 @@ export const LEARN_LANGUAGES = [
   { code: 'nl', name: 'Néerlandais', native: 'Nederlands', available: false },
   { code: 'pl', name: 'Polonais', native: 'Polski', available: false },
   { code: 'vi', name: 'Vietnamien', native: 'Tiếng Việt', available: false },
-  { code: 'wo', name: 'Wolof', native: 'Wolof', available: false },
+  { code: 'wo', name: 'Wolof', native: 'Wolof', available: true },
   { code: 'sw', name: 'Swahili', native: 'Kiswahili', available: false },
   { code: 'ha', name: 'Haoussa', native: 'Hausa', available: false },
   { code: 'am', name: 'Amharique', native: 'አማርኛ', available: false },

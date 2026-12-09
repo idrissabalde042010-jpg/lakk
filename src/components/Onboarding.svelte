@@ -68,7 +68,10 @@
         setInfo('Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.');
         mode = 'login';
       } else {
-        // Session créée : on laisse App.svelte gérer la suite (intro ou home).
+        // Session créée : on demande tout de suite la langue d'apprentissage.
+        // App.svelte affiche l'écran LanguageSelect existant dès que la
+        // session est active.
+        app.requestLanguageChoice();
         mode = 'welcome';
       }
     } catch (e) {
@@ -152,7 +155,7 @@
       <div class="onboarding-header">
         <img class="app-logo" src="/static/logo-v3.webp" alt="Lakk, le baobab" width="120" height="120" />
         <h1>🌿 Lakk</h1>
-        <p class="subtitle">Apprends l'anglais depuis le français.</p>
+        <p class="subtitle">Apprends l'anglais ou le wolof.</p>
       </div>
       <p class="welcome-text">
         Lakk passe en mode en ligne. Crée un compte pour synchroniser ta progression

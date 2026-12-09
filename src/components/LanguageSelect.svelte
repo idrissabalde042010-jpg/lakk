@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { app } from '../lib/store.svelte';
   import { setLocale, LEARN_LANGUAGES, type LearnLanguage } from '../lib/i18n';
+  import { updateLearnLang, type LearnLangCode } from '../lib/auth';
+  import { markLanguageChosen } from '../lib/langPref';
   import { locale, _ } from 'svelte-i18n';
 
   let { onDone }: { onDone: () => void } = $props();
@@ -30,9 +32,13 @@
   });
 
   async function continueSetup(): Promise<void> {
-    // Sauvegarde les choix dans le profil
+    // Sauvegarde les choix dans le profil local (et recharge le bon cours)
     app.setUILang(selectedUiLang);
     app.setLearnLang(selectedLearnLang);
+    // Synchronise le choix côté Supabase (best-effort, hors ligne toléré)
+    await updateLearnLang(selectedLearnLang as LearnLangCode);
+    markLanguageChosen();
+    app.clearLanguageChoice();
     onDone();
   }
 </script>

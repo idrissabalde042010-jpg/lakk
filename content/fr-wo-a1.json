@@ -1,0 +1,5249 @@
+{
+  "course": {
+    "source": "fr",
+    "target": "wo",
+    "title": "Lakk — Wolof A1 Complet (Niveau Débutant)"
+  },
+  "phrases": [
+    {
+      "en": "Salam aleekum !",
+      "fr": "Bonjour !",
+      "tip": "Réponse : Maleekum salam."
+    },
+    {
+      "en": "Naka nga def ?",
+      "fr": "Comment vas-tu ?"
+    },
+    {
+      "en": "Maa ngi fi rekk, jërëjëf.",
+      "fr": "Je vais bien, merci."
+    },
+    {
+      "en": "Naka nga tudd ?",
+      "fr": "Comment t'appelles-tu ?"
+    },
+    {
+      "en": "Maa ngi tudd Idrissa.",
+      "fr": "Je m'appelle Idrissa."
+    },
+    {
+      "en": "Bëgg naa jënd mburu.",
+      "fr": "Je veux acheter du pain."
+    },
+    {
+      "en": "Ñaata la ?",
+      "fr": "Combien ça coûte ?"
+    },
+    {
+      "en": "Maa ngi dem marse.",
+      "fr": "Je vais au marché."
+    },
+    {
+      "en": "Dégg naa tuuti Wolof.",
+      "fr": "Je comprends un peu le wolof."
+    },
+    {
+      "en": "Baal ma, dégguma.",
+      "fr": "Pardon, je ne comprends pas."
+    },
+    {
+      "en": "Waxtu ñaata la ?",
+      "fr": "Quelle heure est-il ?"
+    },
+    {
+      "en": "Ba beneen yoon !",
+      "fr": "Au revoir !"
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "slug": "bases",
+      "title": "Les bases",
+      "color": "#ff6a2b",
+      "lessons": [
+        {
+          "id": "u1-l1",
+          "slug": "saluer",
+          "title": "Saluer",
+          "exercises": [
+            {
+              "id": "u1-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « bonjour » en wolof ?",
+              "choices": [
+                "mag",
+                "déedéet",
+                "salam aleekum",
+                "ndey"
+              ],
+              "answer": "salam aleekum",
+              "vocab": {
+                "en": "salam aleekum",
+                "fr": "bonjour"
+              }
+            },
+            {
+              "id": "u1-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « comment vas-tu » en wolof ?",
+              "choices": [
+                "ndey",
+                "kayit",
+                "mag",
+                "naka nga def"
+              ],
+              "answer": "naka nga def",
+              "vocab": {
+                "en": "naka nga def",
+                "fr": "comment vas-tu"
+              }
+            },
+            {
+              "id": "u1-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « je vais bien » en wolof ?",
+              "choices": [
+                "baay",
+                "jamm rekk",
+                "maa ngi fi rekk",
+                "salam aleekum"
+              ],
+              "answer": "maa ngi fi rekk",
+              "vocab": {
+                "en": "maa ngi fi rekk",
+                "fr": "je vais bien"
+              }
+            },
+            {
+              "id": "u1-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « merci » en wolof ?",
+              "choices": [
+                "ndongo",
+                "maa ngi tudd",
+                "salam aleekum",
+                "jërëjëf"
+              ],
+              "answer": "jërëjëf",
+              "vocab": {
+                "en": "jërëjëf",
+                "fr": "merci"
+              }
+            },
+            {
+              "id": "u1-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « au revoir » en wolof ?",
+              "choices": [
+                "baay",
+                "ba beneen yoon",
+                "waaw",
+                "xarit"
+              ],
+              "answer": "ba beneen yoon",
+              "vocab": {
+                "en": "ba beneen yoon",
+                "fr": "au revoir"
+              }
+            },
+            {
+              "id": "u1-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Bonjour ! »",
+              "word_bank": [
+                "Salam",
+                "maa ngi fi rekk",
+                "baal ma",
+                "aleekum"
+              ],
+              "answer": "Salam aleekum !",
+              "vocab": {
+                "en": "Salam aleekum !",
+                "fr": "Bonjour !"
+              }
+            },
+            {
+              "id": "u1-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Comment vas-tu ? »",
+              "word_bank": [
+                "def",
+                "xarit",
+                "waaw",
+                "Naka",
+                "nga"
+              ],
+              "answer": "Naka nga def ?",
+              "vocab": {
+                "en": "Naka nga def ?",
+                "fr": "Comment vas-tu ?"
+              }
+            },
+            {
+              "id": "u1-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais bien, merci. »",
+              "word_bank": [
+                "rekk,",
+                "déedéet",
+                "jërëjëf",
+                "ngi",
+                "Maa",
+                "fi",
+                "xaalis"
+              ],
+              "answer": "Maa ngi fi rekk, jërëjëf.",
+              "vocab": {
+                "en": "Maa ngi fi rekk, jërëjëf.",
+                "fr": "Je vais bien, merci."
+              }
+            },
+            {
+              "id": "u1-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Au revoir ! »",
+              "word_bank": [
+                "Ba",
+                "bik",
+                "beneen",
+                "yoon",
+                "déedéet"
+              ],
+              "answer": "Ba beneen yoon !",
+              "vocab": {
+                "en": "Ba beneen yoon !",
+                "fr": "Au revoir !"
+              }
+            },
+            {
+              "id": "u1-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Salam ___",
+              "word_bank": [
+                "jërëjëf",
+                "aleekum",
+                "baal ma",
+                "rakk"
+              ],
+              "answer": "aleekum"
+            }
+          ]
+        },
+        {
+          "id": "u1-l2",
+          "slug": "se-presenter",
+          "title": "Se présenter",
+          "exercises": [
+            {
+              "id": "u1-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « comment t'appelles-tu » en wolof ?",
+              "choices": [
+                "salam aleekum",
+                "lal",
+                "waaw",
+                "naka nga tudd"
+              ],
+              "answer": "naka nga tudd",
+              "vocab": {
+                "en": "naka nga tudd",
+                "fr": "comment t'appelles-tu"
+              }
+            },
+            {
+              "id": "u1-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « je m'appelle » en wolof ?",
+              "choices": [
+                "kayit",
+                "maa ngi tudd",
+                "bik",
+                "jërëjëf"
+              ],
+              "answer": "maa ngi tudd",
+              "vocab": {
+                "en": "maa ngi tudd",
+                "fr": "je m'appelle"
+              }
+            },
+            {
+              "id": "u1-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ami » en wolof ?",
+              "choices": [
+                "bik",
+                "xarit",
+                "xaalis",
+                "téere"
+              ],
+              "answer": "xarit",
+              "vocab": {
+                "en": "xarit",
+                "fr": "ami"
+              }
+            },
+            {
+              "id": "u1-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « élève » en wolof ?",
+              "choices": [
+                "salam aleekum",
+                "ndongo",
+                "palanteer",
+                "téere"
+              ],
+              "answer": "ndongo",
+              "vocab": {
+                "en": "ndongo",
+                "fr": "élève"
+              }
+            },
+            {
+              "id": "u1-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « apprenant » en wolof ?",
+              "choices": [
+                "bunt",
+                "jamm rekk",
+                "xaalis",
+                "jàngkat"
+              ],
+              "answer": "jàngkat",
+              "vocab": {
+                "en": "jàngkat",
+                "fr": "apprenant"
+              }
+            },
+            {
+              "id": "u1-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Comment t'appelles-tu ? »",
+              "word_bank": [
+                "téere",
+                "nga",
+                "jamm rekk",
+                "tudd",
+                "Naka"
+              ],
+              "answer": "Naka nga tudd ?",
+              "vocab": {
+                "en": "Naka nga tudd ?",
+                "fr": "Comment t'appelles-tu ?"
+              }
+            },
+            {
+              "id": "u1-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je m'appelle Awa. »",
+              "word_bank": [
+                "kër",
+                "ngi",
+                "Awa",
+                "tudd",
+                "Maa",
+                "ndey"
+              ],
+              "answer": "Maa ngi tudd Awa.",
+              "vocab": {
+                "en": "Maa ngi tudd Awa.",
+                "fr": "Je m'appelle Awa."
+              }
+            },
+            {
+              "id": "u1-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « C'est mon ami. »",
+              "word_bank": [
+                "jërëjëf bu baax",
+                "la",
+                "Sama",
+                "xale",
+                "xarit"
+              ],
+              "answer": "Sama xarit la.",
+              "vocab": {
+                "en": "Sama xarit la.",
+                "fr": "C'est mon ami."
+              }
+            },
+            {
+              "id": "u1-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je suis élève. »",
+              "word_bank": [
+                "salam aleekum",
+                "ndongo",
+                "lal",
+                "la",
+                "Man"
+              ],
+              "answer": "Man ndongo la.",
+              "vocab": {
+                "en": "Man ndongo la.",
+                "fr": "Je suis élève."
+              }
+            },
+            {
+              "id": "u1-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ tudd Awa",
+              "word_bank": [
+                "palanteer",
+                "ngi",
+                "naka nga def",
+                "naka nga tudd"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u1-l3",
+          "slug": "politesse",
+          "title": "La politesse",
+          "exercises": [
+            {
+              "id": "u1-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « oui » en wolof ?",
+              "choices": [
+                "waaw",
+                "kër",
+                "rakk",
+                "kayit"
+              ],
+              "answer": "waaw",
+              "vocab": {
+                "en": "waaw",
+                "fr": "oui"
+              }
+            },
+            {
+              "id": "u1-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « non » en wolof ?",
+              "choices": [
+                "déedéet",
+                "naka nga tudd",
+                "ba beneen yoon",
+                "xale"
+              ],
+              "answer": "déedéet",
+              "vocab": {
+                "en": "déedéet",
+                "fr": "non"
+              }
+            },
+            {
+              "id": "u1-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « pardon » en wolof ?",
+              "choices": [
+                "baal ma",
+                "ndongo",
+                "maa ngi fi rekk",
+                "waaw"
+              ],
+              "answer": "baal ma",
+              "vocab": {
+                "en": "baal ma",
+                "fr": "pardon"
+              }
+            },
+            {
+              "id": "u1-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « merci beaucoup » en wolof ?",
+              "choices": [
+                "naka nga def",
+                "palanteer",
+                "naka nga tudd",
+                "jërëjëf bu baax"
+              ],
+              "answer": "jërëjëf bu baax",
+              "vocab": {
+                "en": "jërëjëf bu baax",
+                "fr": "merci beaucoup"
+              }
+            },
+            {
+              "id": "u1-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « la paix seulement » en wolof ?",
+              "choices": [
+                "xale",
+                "jamm rekk",
+                "jërëjëf",
+                "maa ngi fi rekk"
+              ],
+              "answer": "jamm rekk",
+              "vocab": {
+                "en": "jamm rekk",
+                "fr": "la paix seulement"
+              }
+            },
+            {
+              "id": "u1-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Oui, merci. »",
+              "word_bank": [
+                "jërëjëf",
+                "téere",
+                "déedéet",
+                "Waaw,"
+              ],
+              "answer": "Waaw, jërëjëf.",
+              "vocab": {
+                "en": "Waaw, jërëjëf.",
+                "fr": "Oui, merci."
+              }
+            },
+            {
+              "id": "u1-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Non, pardon. »",
+              "word_bank": [
+                "baal",
+                "Déedéet,",
+                "néeg",
+                "ma",
+                "déedéet"
+              ],
+              "answer": "Déedéet, baal ma.",
+              "vocab": {
+                "en": "Déedéet, baal ma.",
+                "fr": "Non, pardon."
+              }
+            },
+            {
+              "id": "u1-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Merci beaucoup ! »",
+              "word_bank": [
+                "bu",
+                "telefòn",
+                "baax",
+                "xale",
+                "Jërëjëf"
+              ],
+              "answer": "Jërëjëf bu baax !",
+              "vocab": {
+                "en": "Jërëjëf bu baax !",
+                "fr": "Merci beaucoup !"
+              }
+            },
+            {
+              "id": "u1-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « La paix seulement. »",
+              "word_bank": [
+                "rekk",
+                "ndey",
+                "Jamm",
+                "naka nga tudd"
+              ],
+              "answer": "Jamm rekk.",
+              "vocab": {
+                "en": "Jamm rekk.",
+                "fr": "La paix seulement."
+              }
+            },
+            {
+              "id": "u1-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Jërëjëf ___ baax",
+              "word_bank": [
+                "bu",
+                "baay",
+                "bik",
+                "telefòn"
+              ],
+              "answer": "bu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "slug": "quotidien",
+      "title": "Au quotidien",
+      "color": "#3d6bff",
+      "lessons": [
+        {
+          "id": "u2-l1",
+          "slug": "famille",
+          "title": "La famille",
+          "exercises": [
+            {
+              "id": "u2-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « mère » en wolof ?",
+              "choices": [
+                "ndey",
+                "àttaya",
+                "palanteer",
+                "néeg"
+              ],
+              "answer": "ndey",
+              "vocab": {
+                "en": "ndey",
+                "fr": "mère"
+              }
+            },
+            {
+              "id": "u2-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « père » en wolof ?",
+              "choices": [
+                "ndox",
+                "yàpp",
+                "baay",
+                "bunt"
+              ],
+              "answer": "baay",
+              "vocab": {
+                "en": "baay",
+                "fr": "père"
+              }
+            },
+            {
+              "id": "u2-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « enfant » en wolof ?",
+              "choices": [
+                "suukar",
+                "néeg",
+                "xaalis",
+                "xale"
+              ],
+              "answer": "xale",
+              "vocab": {
+                "en": "xale",
+                "fr": "enfant"
+              }
+            },
+            {
+              "id": "u2-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « cadet » en wolof ?",
+              "choices": [
+                "néeg",
+                "waxaale",
+                "rakk",
+                "kayit"
+              ],
+              "answer": "rakk",
+              "vocab": {
+                "en": "rakk",
+                "fr": "cadet"
+              }
+            },
+            {
+              "id": "u2-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « aîné » en wolof ?",
+              "choices": [
+                "telefòn",
+                "rakk",
+                "jaay",
+                "mag"
+              ],
+              "answer": "mag",
+              "vocab": {
+                "en": "mag",
+                "fr": "aîné"
+              }
+            },
+            {
+              "id": "u2-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Ma mère est gentille. »",
+              "word_bank": [
+                "dafa",
+                "telefòn",
+                "ndey",
+                "àttaya",
+                "Sama",
+                "baax"
+              ],
+              "answer": "Sama ndey dafa baax.",
+              "vocab": {
+                "en": "Sama ndey dafa baax.",
+                "fr": "Ma mère est gentille."
+              }
+            },
+            {
+              "id": "u2-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Mon père est là. »",
+              "word_bank": [
+                "fi",
+                "Sama",
+                "jënd",
+                "ganaar",
+                "mu",
+                "ngi",
+                "baay"
+              ],
+              "answer": "Sama baay mu ngi fi.",
+              "vocab": {
+                "en": "Sama baay mu ngi fi.",
+                "fr": "Mon père est là."
+              }
+            },
+            {
+              "id": "u2-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai deux enfants. »",
+              "word_bank": [
+                "naa",
+                "ndey",
+                "jën",
+                "ñaari",
+                "xale",
+                "Am"
+              ],
+              "answer": "Am naa ñaari xale.",
+              "vocab": {
+                "en": "Am naa ñaari xale.",
+                "fr": "J'ai deux enfants."
+              }
+            },
+            {
+              "id": "u2-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « C'est mon frère aîné. »",
+              "word_bank": [
+                "Sama",
+                "mag",
+                "ceeb",
+                "la",
+                "téere"
+              ],
+              "answer": "Sama mag la.",
+              "vocab": {
+                "en": "Sama mag la.",
+                "fr": "C'est mon frère aîné."
+              }
+            },
+            {
+              "id": "u2-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Sama ___ dafa baax",
+              "word_bank": [
+                "jaaykat",
+                "kafe",
+                "marse",
+                "ndey"
+              ],
+              "answer": "ndey",
+              "vocab": {
+                "en": "ndey",
+                "fr": "mère"
+              }
+            }
+          ]
+        },
+        {
+          "id": "u2-l2",
+          "slug": "maison",
+          "title": "La maison",
+          "exercises": [
+            {
+              "id": "u2-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « maison » en wolof ?",
+              "choices": [
+                "mburu",
+                "kër",
+                "jaaykat",
+                "kayit"
+              ],
+              "answer": "kër",
+              "vocab": {
+                "en": "kër",
+                "fr": "maison"
+              }
+            },
+            {
+              "id": "u2-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « chambre » en wolof ?",
+              "choices": [
+                "ganaar",
+                "kayit",
+                "xale",
+                "néeg"
+              ],
+              "answer": "néeg",
+              "vocab": {
+                "en": "néeg",
+                "fr": "chambre"
+              }
+            },
+            {
+              "id": "u2-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « porte » en wolof ?",
+              "choices": [
+                "kafe",
+                "telefòn",
+                "bunt",
+                "rakk"
+              ],
+              "answer": "bunt",
+              "vocab": {
+                "en": "bunt",
+                "fr": "porte"
+              }
+            },
+            {
+              "id": "u2-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « fenêtre » en wolof ?",
+              "choices": [
+                "jaay",
+                "àttaya",
+                "kayit",
+                "palanteer"
+              ],
+              "answer": "palanteer",
+              "vocab": {
+                "en": "palanteer",
+                "fr": "fenêtre"
+              }
+            },
+            {
+              "id": "u2-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « lit » en wolof ?",
+              "choices": [
+                "suukar",
+                "lal",
+                "ndey",
+                "kafe"
+              ],
+              "answer": "lal",
+              "vocab": {
+                "en": "lal",
+                "fr": "lit"
+              }
+            },
+            {
+              "id": "u2-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Ma maison est belle. »",
+              "word_bank": [
+                "bunt",
+                "kër",
+                "rafet",
+                "dafa",
+                "Sama",
+                "ceeb"
+              ],
+              "answer": "Sama kër dafa rafet.",
+              "vocab": {
+                "en": "Sama kër dafa rafet.",
+                "fr": "Ma maison est belle."
+              }
+            },
+            {
+              "id": "u2-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « La porte est ouverte. »",
+              "word_bank": [
+                "ubbeeku",
+                "Bunt",
+                "bi",
+                "jënd",
+                "dafa",
+                "baay"
+              ],
+              "answer": "Bunt bi dafa ubbeeku.",
+              "vocab": {
+                "en": "Bunt bi dafa ubbeeku.",
+                "fr": "La porte est ouverte."
+              }
+            },
+            {
+              "id": "u2-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Ouvre la fenêtre. »",
+              "word_bank": [
+                "Ubbi",
+                "palanteer",
+                "rakk",
+                "telefòn",
+                "bi"
+              ],
+              "answer": "Ubbi palanteer bi.",
+              "vocab": {
+                "en": "Ubbi palanteer bi.",
+                "fr": "Ouvre la fenêtre."
+              }
+            },
+            {
+              "id": "u2-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais dans ma chambre. »",
+              "word_bank": [
+                "dem",
+                "sama",
+                "meew",
+                "ngi",
+                "marse",
+                "néeg",
+                "ci",
+                "Maa"
+              ],
+              "answer": "Maa ngi dem ci sama néeg.",
+              "vocab": {
+                "en": "Maa ngi dem ci sama néeg.",
+                "fr": "Je vais dans ma chambre."
+              }
+            },
+            {
+              "id": "u2-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Bunt ___ dafa ubbeeku",
+              "word_bank": [
+                "palanteer",
+                "kër",
+                "bi",
+                "suukar"
+              ],
+              "answer": "bi"
+            }
+          ]
+        },
+        {
+          "id": "u2-l3",
+          "slug": "objets",
+          "title": "Les objets",
+          "exercises": [
+            {
+              "id": "u2-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « téléphone » en wolof ?",
+              "choices": [
+                "ndox",
+                "ndey",
+                "telefòn",
+                "néeg"
+              ],
+              "answer": "telefòn",
+              "vocab": {
+                "en": "telefòn",
+                "fr": "téléphone"
+              }
+            },
+            {
+              "id": "u2-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « livre » en wolof ?",
+              "choices": [
+                "rakk",
+                "kafe",
+                "kayit",
+                "téere"
+              ],
+              "answer": "téere",
+              "vocab": {
+                "en": "téere",
+                "fr": "livre"
+              }
+            },
+            {
+              "id": "u2-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « stylo » en wolof ?",
+              "choices": [
+                "xaalis",
+                "mag",
+                "bik",
+                "àttaya"
+              ],
+              "answer": "bik",
+              "vocab": {
+                "en": "bik",
+                "fr": "stylo"
+              }
+            },
+            {
+              "id": "u2-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « papier » en wolof ?",
+              "choices": [
+                "kayit",
+                "ndey",
+                "rakk",
+                "suukar"
+              ],
+              "answer": "kayit",
+              "vocab": {
+                "en": "kayit",
+                "fr": "papier"
+              }
+            },
+            {
+              "id": "u2-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « argent » en wolof ?",
+              "choices": [
+                "waxaale",
+                "bunt",
+                "xaalis",
+                "téere"
+              ],
+              "answer": "xaalis",
+              "vocab": {
+                "en": "xaalis",
+                "fr": "argent"
+              }
+            },
+            {
+              "id": "u2-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai un livre. »",
+              "word_bank": [
+                "palanteer",
+                "Am",
+                "benn",
+                "naa",
+                "téere",
+                "kafe"
+              ],
+              "answer": "Am naa benn téere.",
+              "vocab": {
+                "en": "Am naa benn téere.",
+                "fr": "J'ai un livre."
+              }
+            },
+            {
+              "id": "u2-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Où est mon téléphone ? »",
+              "word_bank": [
+                "ganaar",
+                "sama",
+                "baay",
+                "Ana",
+                "telefòn"
+              ],
+              "answer": "Ana sama telefòn ?",
+              "vocab": {
+                "en": "Ana sama telefòn ?",
+                "fr": "Où est mon téléphone ?"
+              }
+            },
+            {
+              "id": "u2-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « J'écris avec un stylo. »",
+              "word_bank": [
+                "jënd",
+                "Maa",
+                "bik",
+                "telefòn",
+                "ngi",
+                "ak",
+                "bind"
+              ],
+              "answer": "Maa ngi bind ak bik.",
+              "vocab": {
+                "en": "Maa ngi bind ak bik.",
+                "fr": "J'écris avec un stylo."
+              }
+            },
+            {
+              "id": "u2-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je n'ai pas d'argent. »",
+              "word_bank": [
+                "Amuma",
+                "jaaykat",
+                "kër",
+                "xaalis"
+              ],
+              "answer": "Amuma xaalis.",
+              "vocab": {
+                "en": "Amuma xaalis.",
+                "fr": "Je n'ai pas d'argent."
+              }
+            },
+            {
+              "id": "u2-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ bind ak bik",
+              "word_bank": [
+                "baay",
+                "kayit",
+                "rakk",
+                "ngi"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "slug": "nourriture",
+      "title": "Nourriture et boissons",
+      "color": "#0e9f7e",
+      "lessons": [
+        {
+          "id": "u3-l1",
+          "slug": "aliments",
+          "title": "Les aliments",
+          "exercises": [
+            {
+              "id": "u3-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « riz » en wolof ?",
+              "choices": [
+                "ceeb",
+                "marse",
+                "laaj",
+                "lekk"
+              ],
+              "answer": "ceeb",
+              "vocab": {
+                "en": "ceeb",
+                "fr": "riz"
+              }
+            },
+            {
+              "id": "u3-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « poisson » en wolof ?",
+              "choices": [
+                "naan",
+                "ganaar",
+                "jën",
+                "dégg"
+              ],
+              "answer": "jën",
+              "vocab": {
+                "en": "jën",
+                "fr": "poisson"
+              }
+            },
+            {
+              "id": "u3-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « viande » en wolof ?",
+              "choices": [
+                "ganaar",
+                "suukar",
+                "mburu",
+                "yàpp"
+              ],
+              "answer": "yàpp",
+              "vocab": {
+                "en": "yàpp",
+                "fr": "viande"
+              }
+            },
+            {
+              "id": "u3-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « poulet » en wolof ?",
+              "choices": [
+                "ganaar",
+                "xam",
+                "jaaykat",
+                "mburu"
+              ],
+              "answer": "ganaar",
+              "vocab": {
+                "en": "ganaar",
+                "fr": "poulet"
+              }
+            },
+            {
+              "id": "u3-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « pain » en wolof ?",
+              "choices": [
+                "tontu",
+                "mburu",
+                "togg",
+                "lekk"
+              ],
+              "answer": "mburu",
+              "vocab": {
+                "en": "mburu",
+                "fr": "pain"
+              }
+            },
+            {
+              "id": "u3-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « J'aime le riz au poisson. »",
+              "word_bank": [
+                "waxaale",
+                "naa",
+                "ceeb",
+                "jën",
+                "ak",
+                "Bëgg",
+                "mburu"
+              ],
+              "answer": "Bëgg naa ceeb ak jën.",
+              "vocab": {
+                "en": "Bëgg naa ceeb ak jën.",
+                "fr": "J'aime le riz au poisson."
+              }
+            },
+            {
+              "id": "u3-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Le poulet est bon. »",
+              "word_bank": [
+                "marse",
+                "baax",
+                "suukar",
+                "Ganaar",
+                "dafa",
+                "bi"
+              ],
+              "answer": "Ganaar bi dafa baax.",
+              "vocab": {
+                "en": "Ganaar bi dafa baax.",
+                "fr": "Le poulet est bon."
+              }
+            },
+            {
+              "id": "u3-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je mange du pain. »",
+              "word_bank": [
+                "Maa",
+                "lekk",
+                "kafe",
+                "ñëw",
+                "ngi",
+                "mburu"
+              ],
+              "answer": "Maa ngi lekk mburu.",
+              "vocab": {
+                "en": "Maa ngi lekk mburu.",
+                "fr": "Je mange du pain."
+              }
+            },
+            {
+              "id": "u3-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Il y a de la viande. »",
+              "word_bank": [
+                "yàpp",
+                "nelaw",
+                "kafe",
+                "Am",
+                "na"
+              ],
+              "answer": "Am na yàpp.",
+              "vocab": {
+                "en": "Am na yàpp.",
+                "fr": "Il y a de la viande."
+              }
+            },
+            {
+              "id": "u3-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Bëgg ___ ceeb ak jën",
+              "word_bank": [
+                "naa",
+                "jaay",
+                "ubbi",
+                "ndox"
+              ],
+              "answer": "naa"
+            }
+          ]
+        },
+        {
+          "id": "u3-l2",
+          "slug": "boissons",
+          "title": "Les boissons",
+          "exercises": [
+            {
+              "id": "u3-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « eau » en wolof ?",
+              "choices": [
+                "ndox",
+                "yàpp",
+                "liggéey",
+                "dégg"
+              ],
+              "answer": "ndox",
+              "vocab": {
+                "en": "ndox",
+                "fr": "eau"
+              }
+            },
+            {
+              "id": "u3-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « lait » en wolof ?",
+              "choices": [
+                "meew",
+                "ceeb",
+                "ganaar",
+                "ndox"
+              ],
+              "answer": "meew",
+              "vocab": {
+                "en": "meew",
+                "fr": "lait"
+              }
+            },
+            {
+              "id": "u3-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « thé » en wolof ?",
+              "choices": [
+                "meew",
+                "suukar",
+                "yàpp",
+                "àttaya"
+              ],
+              "answer": "àttaya",
+              "vocab": {
+                "en": "àttaya",
+                "fr": "thé"
+              }
+            },
+            {
+              "id": "u3-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « café » en wolof ?",
+              "choices": [
+                "laaj",
+                "naan",
+                "kafe",
+                "marse"
+              ],
+              "answer": "kafe",
+              "vocab": {
+                "en": "kafe",
+                "fr": "café"
+              }
+            },
+            {
+              "id": "u3-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « sucre » en wolof ?",
+              "choices": [
+                "suukar",
+                "ganaar",
+                "dem",
+                "mburu"
+              ],
+              "answer": "suukar",
+              "vocab": {
+                "en": "suukar",
+                "fr": "sucre"
+              }
+            },
+            {
+              "id": "u3-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je veux de l'eau. »",
+              "word_bank": [
+                "togg",
+                "ndox",
+                "waxaale",
+                "naa",
+                "Bëgg"
+              ],
+              "answer": "Bëgg naa ndox.",
+              "vocab": {
+                "en": "Bëgg naa ndox.",
+                "fr": "Je veux de l'eau."
+              }
+            },
+            {
+              "id": "u3-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Le thé est chaud. »",
+              "word_bank": [
+                "dafa",
+                "ji",
+                "Àttaya",
+                "ubbi",
+                "ganaar",
+                "tàng"
+              ],
+              "answer": "Àttaya ji dafa tàng.",
+              "vocab": {
+                "en": "Àttaya ji dafa tàng.",
+                "fr": "Le thé est chaud."
+              }
+            },
+            {
+              "id": "u3-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je bois du café. »",
+              "word_bank": [
+                "naan",
+                "Maa",
+                "jën",
+                "kafe",
+                "àttaya",
+                "ngi"
+              ],
+              "answer": "Maa ngi naan kafe.",
+              "vocab": {
+                "en": "Maa ngi naan kafe.",
+                "fr": "Je bois du café."
+              }
+            },
+            {
+              "id": "u3-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je bois du lait. »",
+              "word_bank": [
+                "ngi",
+                "Maa",
+                "meew",
+                "wax",
+                "naan",
+                "xam"
+              ],
+              "answer": "Maa ngi naan meew.",
+              "vocab": {
+                "en": "Maa ngi naan meew.",
+                "fr": "Je bois du lait."
+              }
+            },
+            {
+              "id": "u3-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Àttaya ___ dafa tàng",
+              "word_bank": [
+                "ji",
+                "togg",
+                "tëj",
+                "ganaar"
+              ],
+              "answer": "ji"
+            }
+          ]
+        },
+        {
+          "id": "u3-l3",
+          "slug": "marche",
+          "title": "Au marché",
+          "exercises": [
+            {
+              "id": "u3-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « marché » en wolof ?",
+              "choices": [
+                "jaaykat",
+                "marse",
+                "tontu",
+                "tëj"
+              ],
+              "answer": "marse",
+              "vocab": {
+                "en": "marse",
+                "fr": "marché"
+              }
+            },
+            {
+              "id": "u3-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « vendeur » en wolof ?",
+              "choices": [
+                "ceeb",
+                "nelaw",
+                "tëj",
+                "jaaykat"
+              ],
+              "answer": "jaaykat",
+              "vocab": {
+                "en": "jaaykat",
+                "fr": "vendeur"
+              }
+            },
+            {
+              "id": "u3-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « acheter » en wolof ?",
+              "choices": [
+                "suukar",
+                "jënd",
+                "togg",
+                "yàpp"
+              ],
+              "answer": "jënd",
+              "vocab": {
+                "en": "jënd",
+                "fr": "acheter"
+              }
+            },
+            {
+              "id": "u3-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « vendre » en wolof ?",
+              "choices": [
+                "tontu",
+                "togg",
+                "jaay",
+                "waxaale"
+              ],
+              "answer": "jaay",
+              "vocab": {
+                "en": "jaay",
+                "fr": "vendre"
+              }
+            },
+            {
+              "id": "u3-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « marchander » en wolof ?",
+              "choices": [
+                "nelaw",
+                "tëj",
+                "waxaale",
+                "kafe"
+              ],
+              "answer": "waxaale",
+              "vocab": {
+                "en": "waxaale",
+                "fr": "marchander"
+              }
+            },
+            {
+              "id": "u3-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais au marché. »",
+              "word_bank": [
+                "ngi",
+                "dem",
+                "lekk",
+                "marse",
+                "Maa",
+                "mburu"
+              ],
+              "answer": "Maa ngi dem marse.",
+              "vocab": {
+                "en": "Maa ngi dem marse.",
+                "fr": "Je vais au marché."
+              }
+            },
+            {
+              "id": "u3-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je veux acheter du pain. »",
+              "word_bank": [
+                "dégg",
+                "ndox",
+                "naa",
+                "mburu",
+                "jënd",
+                "Bëgg"
+              ],
+              "answer": "Bëgg naa jënd mburu.",
+              "vocab": {
+                "en": "Bëgg naa jënd mburu.",
+                "fr": "Je veux acheter du pain."
+              }
+            },
+            {
+              "id": "u3-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Combien ça coûte ? »",
+              "word_bank": [
+                "jën",
+                "suukar",
+                "la",
+                "Ñaata"
+              ],
+              "answer": "Ñaata la ?",
+              "vocab": {
+                "en": "Ñaata la ?",
+                "fr": "Combien ça coûte ?"
+              }
+            },
+            {
+              "id": "u3-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je marchande le prix. »",
+              "word_bank": [
+                "naan",
+                "waxaale",
+                "ndox",
+                "ngi",
+                "Maa"
+              ],
+              "answer": "Maa ngi waxaale.",
+              "vocab": {
+                "en": "Maa ngi waxaale.",
+                "fr": "Je marchande le prix."
+              }
+            },
+            {
+              "id": "u3-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Ñaata ___",
+              "word_bank": [
+                "raxas",
+                "dem",
+                "la",
+                "tëj"
+              ],
+              "answer": "la"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "slug": "actions",
+      "title": "Actions et verbes",
+      "color": "#a855f7",
+      "lessons": [
+        {
+          "id": "u4-l1",
+          "slug": "verbes-base",
+          "title": "Verbes de base",
+          "exercises": [
+            {
+              "id": "u4-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « aller » en wolof ?",
+              "choices": [
+                "xam",
+                "waaw",
+                "dem",
+                "togg"
+              ],
+              "answer": "dem",
+              "vocab": {
+                "en": "dem",
+                "fr": "aller"
+              }
+            },
+            {
+              "id": "u4-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « venir » en wolof ?",
+              "choices": [
+                "ñëw",
+                "dégg naa",
+                "waaw",
+                "tëj"
+              ],
+              "answer": "ñëw",
+              "vocab": {
+                "en": "ñëw",
+                "fr": "venir"
+              }
+            },
+            {
+              "id": "u4-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « manger » en wolof ?",
+              "choices": [
+                "kan",
+                "ñëw",
+                "lekk",
+                "nelaw"
+              ],
+              "answer": "lekk",
+              "vocab": {
+                "en": "lekk",
+                "fr": "manger"
+              }
+            },
+            {
+              "id": "u4-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « boire » en wolof ?",
+              "choices": [
+                "naan",
+                "laaj",
+                "ñaata",
+                "waaw"
+              ],
+              "answer": "naan",
+              "vocab": {
+                "en": "naan",
+                "fr": "boire"
+              }
+            },
+            {
+              "id": "u4-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « dormir » en wolof ?",
+              "choices": [
+                "dégg",
+                "nelaw",
+                "naka",
+                "dégguma"
+              ],
+              "answer": "nelaw",
+              "vocab": {
+                "en": "nelaw",
+                "fr": "dormir"
+              }
+            },
+            {
+              "id": "u4-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je m'en vais. »",
+              "word_bank": [
+                "ngi",
+                "Maa",
+                "xam",
+                "dem",
+                "naka"
+              ],
+              "answer": "Maa ngi dem.",
+              "vocab": {
+                "en": "Maa ngi dem.",
+                "fr": "Je m'en vais."
+              }
+            },
+            {
+              "id": "u4-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Il est venu. »",
+              "word_bank": [
+                "na",
+                "dégg",
+                "Ñëw",
+                "tontu"
+              ],
+              "answer": "Ñëw na.",
+              "vocab": {
+                "en": "Ñëw na.",
+                "fr": "Il est venu."
+              }
+            },
+            {
+              "id": "u4-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je veux dormir. »",
+              "word_bank": [
+                "naa",
+                "liggéey",
+                "nelaw",
+                "wax tuuti",
+                "Bëgg"
+              ],
+              "answer": "Bëgg naa nelaw.",
+              "vocab": {
+                "en": "Bëgg naa nelaw.",
+                "fr": "Je veux dormir."
+              }
+            },
+            {
+              "id": "u4-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je mange du riz. »",
+              "word_bank": [
+                "ñaata",
+                "Maa",
+                "ngi",
+                "ceeb",
+                "dégg naa",
+                "lekk"
+              ],
+              "answer": "Maa ngi lekk ceeb.",
+              "vocab": {
+                "en": "Maa ngi lekk ceeb.",
+                "fr": "Je mange du riz."
+              }
+            },
+            {
+              "id": "u4-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem",
+              "word_bank": [
+                "ngi",
+                "wax tuuti",
+                "dégg",
+                "kañ"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u4-l2",
+          "slug": "verbes-quotidien",
+          "title": "Verbes du quotidien",
+          "exercises": [
+            {
+              "id": "u4-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « travailler » en wolof ?",
+              "choices": [
+                "raxas",
+                "dem",
+                "liggéey",
+                "ubbi"
+              ],
+              "answer": "liggéey",
+              "vocab": {
+                "en": "liggéey",
+                "fr": "travailler"
+              }
+            },
+            {
+              "id": "u4-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « cuisiner » en wolof ?",
+              "choices": [
+                "laaj",
+                "baax na",
+                "togg",
+                "déedéet"
+              ],
+              "answer": "togg",
+              "vocab": {
+                "en": "togg",
+                "fr": "cuisiner"
+              }
+            },
+            {
+              "id": "u4-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « laver » en wolof ?",
+              "choices": [
+                "xamuma",
+                "raxas",
+                "togg",
+                "lekk"
+              ],
+              "answer": "raxas",
+              "vocab": {
+                "en": "raxas",
+                "fr": "laver"
+              }
+            },
+            {
+              "id": "u4-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ouvrir » en wolof ?",
+              "choices": [
+                "ubbi",
+                "dégg naa",
+                "wax tuuti",
+                "dégg"
+              ],
+              "answer": "ubbi",
+              "vocab": {
+                "en": "ubbi",
+                "fr": "ouvrir"
+              }
+            },
+            {
+              "id": "u4-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « fermer » en wolof ?",
+              "choices": [
+                "tëj",
+                "waaw",
+                "ana",
+                "dem"
+              ],
+              "answer": "tëj",
+              "vocab": {
+                "en": "tëj",
+                "fr": "fermer"
+              }
+            },
+            {
+              "id": "u4-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je travaille à la maison. »",
+              "word_bank": [
+                "ngi",
+                "liggéey",
+                "kër",
+                "déedéet",
+                "ci",
+                "ban",
+                "Maa"
+              ],
+              "answer": "Maa ngi liggéey ci kër.",
+              "vocab": {
+                "en": "Maa ngi liggéey ci kër.",
+                "fr": "Je travaille à la maison."
+              }
+            },
+            {
+              "id": "u4-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je cuisine du riz. »",
+              "word_bank": [
+                "togg",
+                "ngi",
+                "ceeb",
+                "ubbi",
+                "Maa",
+                "baax na"
+              ],
+              "answer": "Maa ngi togg ceeb.",
+              "vocab": {
+                "en": "Maa ngi togg ceeb.",
+                "fr": "Je cuisine du riz."
+              }
+            },
+            {
+              "id": "u4-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Ferme la porte. »",
+              "word_bank": [
+                "bunt",
+                "fan",
+                "bi",
+                "déedéet",
+                "Tëj"
+              ],
+              "answer": "Tëj bunt bi.",
+              "vocab": {
+                "en": "Tëj bunt bi.",
+                "fr": "Ferme la porte."
+              }
+            },
+            {
+              "id": "u4-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Ouvre la fenêtre. »",
+              "word_bank": [
+                "palanteer",
+                "kan",
+                "raxas",
+                "bi",
+                "Ubbi"
+              ],
+              "answer": "Ubbi palanteer bi.",
+              "vocab": {
+                "en": "Ubbi palanteer bi.",
+                "fr": "Ouvre la fenêtre."
+              }
+            },
+            {
+              "id": "u4-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ togg ceeb",
+              "word_bank": [
+                "tëj",
+                "dégg naa",
+                "wax tuuti",
+                "ngi"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u4-l3",
+          "slug": "parler-comprendre",
+          "title": "Parler et comprendre",
+          "exercises": [
+            {
+              "id": "u4-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « parler » en wolof ?",
+              "choices": [
+                "togg",
+                "naka",
+                "wax",
+                "raxas"
+              ],
+              "answer": "wax",
+              "vocab": {
+                "en": "wax",
+                "fr": "parler"
+              }
+            },
+            {
+              "id": "u4-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « comprendre » en wolof ?",
+              "choices": [
+                "déedéet",
+                "dégg",
+                "waaw",
+                "togg"
+              ],
+              "answer": "dégg",
+              "vocab": {
+                "en": "dégg",
+                "fr": "comprendre"
+              }
+            },
+            {
+              "id": "u4-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « savoir » en wolof ?",
+              "choices": [
+                "ban",
+                "wax tuuti",
+                "xam",
+                "ñaata"
+              ],
+              "answer": "xam",
+              "vocab": {
+                "en": "xam",
+                "fr": "savoir"
+              }
+            },
+            {
+              "id": "u4-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « demander » en wolof ?",
+              "choices": [
+                "laaj",
+                "dégg",
+                "naka",
+                "togg"
+              ],
+              "answer": "laaj",
+              "vocab": {
+                "en": "laaj",
+                "fr": "demander"
+              }
+            },
+            {
+              "id": "u4-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « répondre » en wolof ?",
+              "choices": [
+                "déedéet",
+                "nelaw",
+                "tontu",
+                "liggéey"
+              ],
+              "answer": "tontu",
+              "vocab": {
+                "en": "tontu",
+                "fr": "répondre"
+              }
+            },
+            {
+              "id": "u4-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je comprends le wolof. »",
+              "word_bank": [
+                "Wolof",
+                "dégg",
+                "Dégg",
+                "naa",
+                "wax"
+              ],
+              "answer": "Dégg naa Wolof.",
+              "vocab": {
+                "en": "Dégg naa Wolof.",
+                "fr": "Je comprends le wolof."
+              }
+            },
+            {
+              "id": "u4-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Tu parles français ? »",
+              "word_bank": [
+                "Wax",
+                "français",
+                "laaj",
+                "lan",
+                "nga"
+              ],
+              "answer": "Wax nga français ?",
+              "vocab": {
+                "en": "Wax nga français ?",
+                "fr": "Tu parles français ?"
+              }
+            },
+            {
+              "id": "u4-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je ne sais pas. »",
+              "word_bank": [
+                "lan",
+                "xam",
+                "Xamuma"
+              ],
+              "answer": "Xamuma.",
+              "vocab": {
+                "en": "Xamuma.",
+                "fr": "Je ne sais pas."
+              }
+            },
+            {
+              "id": "u4-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je réponds à la question. »",
+              "word_bank": [
+                "tontu",
+                "ngi",
+                "Maa",
+                "bi",
+                "laaj",
+                "déedéet",
+                "naka"
+              ],
+              "answer": "Maa ngi tontu laaj bi.",
+              "vocab": {
+                "en": "Maa ngi tontu laaj bi.",
+                "fr": "Je réponds à la question."
+              }
+            },
+            {
+              "id": "u4-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ tontu laaj bi",
+              "word_bank": [
+                "ngi",
+                "déedéet",
+                "wax",
+                "lekk"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "slug": "questions",
+      "title": "Questions et réponses",
+      "color": "#ef4444",
+      "lessons": [
+        {
+          "id": "u5-l1",
+          "slug": "mots-interrogatifs",
+          "title": "Mots interrogatifs",
+          "exercises": [
+            {
+              "id": "u5-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « quoi » en wolof ?",
+              "choices": [
+                "kañ",
+                "lan",
+                "léegi",
+                "naka"
+              ],
+              "answer": "lan",
+              "vocab": {
+                "en": "lan",
+                "fr": "quoi"
+              }
+            },
+            {
+              "id": "u5-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « qui » en wolof ?",
+              "choices": [
+                "juróom",
+                "démb",
+                "kan",
+                "baax na"
+              ],
+              "answer": "kan",
+              "vocab": {
+                "en": "kan",
+                "fr": "qui"
+              }
+            },
+            {
+              "id": "u5-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « où » en wolof ?",
+              "choices": [
+                "fan",
+                "àjjuma",
+                "talaata",
+                "waaw"
+              ],
+              "answer": "fan",
+              "vocab": {
+                "en": "fan",
+                "fr": "où"
+              }
+            },
+            {
+              "id": "u5-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « quand » en wolof ?",
+              "choices": [
+                "déedéet",
+                "naka",
+                "kañ",
+                "benn"
+              ],
+              "answer": "kañ",
+              "vocab": {
+                "en": "kañ",
+                "fr": "quand"
+              }
+            },
+            {
+              "id": "u5-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « comment » en wolof ?",
+              "choices": [
+                "naka",
+                "démb",
+                "ñett",
+                "tey"
+              ],
+              "answer": "naka",
+              "vocab": {
+                "en": "naka",
+                "fr": "comment"
+              }
+            },
+            {
+              "id": "u5-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Qu'est-ce que c'est ? »",
+              "word_bank": [
+                "la",
+                "Lan",
+                "démb",
+                "dégguma"
+              ],
+              "answer": "Lan la ?",
+              "vocab": {
+                "en": "Lan la ?",
+                "fr": "Qu'est-ce que c'est ?"
+              }
+            },
+            {
+              "id": "u5-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Qui est-ce ? »",
+              "word_bank": [
+                "la",
+                "ñaar",
+                "Kan",
+                "tey"
+              ],
+              "answer": "Kan la ?",
+              "vocab": {
+                "en": "Kan la ?",
+                "fr": "Qui est-ce ?"
+              }
+            },
+            {
+              "id": "u5-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Où vas-tu ? »",
+              "word_bank": [
+                "dem",
+                "àllarba",
+                "suba",
+                "Fan",
+                "nga"
+              ],
+              "answer": "Fan nga dem ?",
+              "vocab": {
+                "en": "Fan nga dem ?",
+                "fr": "Où vas-tu ?"
+              }
+            },
+            {
+              "id": "u5-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Comment ça va ? »",
+              "word_bank": [
+                "def",
+                "dégg naa",
+                "tey",
+                "Naka",
+                "nga"
+              ],
+              "answer": "Naka nga def ?",
+              "vocab": {
+                "en": "Naka nga def ?",
+                "fr": "Comment ça va ?"
+              }
+            },
+            {
+              "id": "u5-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Lan ___",
+              "word_bank": [
+                "dégg naa",
+                "léegi",
+                "dégguma",
+                "la"
+              ],
+              "answer": "la"
+            }
+          ]
+        },
+        {
+          "id": "u5-l2",
+          "slug": "reponses-courtes",
+          "title": "Réponses courtes",
+          "exercises": [
+            {
+              "id": "u5-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « je comprends » en wolof ?",
+              "choices": [
+                "waaw",
+                "dégg naa",
+                "kañ",
+                "naka"
+              ],
+              "answer": "dégg naa",
+              "vocab": {
+                "en": "dégg naa",
+                "fr": "je comprends"
+              }
+            },
+            {
+              "id": "u5-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « je ne sais pas » en wolof ?",
+              "choices": [
+                "lan",
+                "àllarba",
+                "ñaata",
+                "xamuma"
+              ],
+              "answer": "xamuma",
+              "vocab": {
+                "en": "xamuma",
+                "fr": "je ne sais pas"
+              }
+            },
+            {
+              "id": "u5-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « c'est bien » en wolof ?",
+              "choices": [
+                "baax na",
+                "ban",
+                "ñaata",
+                "wax tuuti"
+              ],
+              "answer": "baax na",
+              "vocab": {
+                "en": "baax na",
+                "fr": "c'est bien"
+              }
+            },
+            {
+              "id": "u5-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « oui » en wolof ?",
+              "choices": [
+                "benn",
+                "àjjuma",
+                "tey",
+                "waaw"
+              ],
+              "answer": "waaw",
+              "vocab": {
+                "en": "waaw",
+                "fr": "oui"
+              }
+            },
+            {
+              "id": "u5-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « non » en wolof ?",
+              "choices": [
+                "baax na",
+                "kañ",
+                "déedéet",
+                "waxtu"
+              ],
+              "answer": "déedéet",
+              "vocab": {
+                "en": "déedéet",
+                "fr": "non"
+              }
+            },
+            {
+              "id": "u5-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Oui, je comprends. »",
+              "word_bank": [
+                "Waaw,",
+                "alxamis",
+                "suba",
+                "dégg",
+                "naa"
+              ],
+              "answer": "Waaw, dégg naa.",
+              "vocab": {
+                "en": "Waaw, dégg naa.",
+                "fr": "Oui, je comprends."
+              }
+            },
+            {
+              "id": "u5-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Non, je ne sais pas. »",
+              "word_bank": [
+                "lan",
+                "xamuma",
+                "Déedéet,",
+                "ñeent"
+              ],
+              "answer": "Déedéet, xamuma.",
+              "vocab": {
+                "en": "Déedéet, xamuma.",
+                "fr": "Non, je ne sais pas."
+              }
+            },
+            {
+              "id": "u5-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « C'est bien. »",
+              "word_bank": [
+                "wax tuuti",
+                "Baax",
+                "àllarba",
+                "na"
+              ],
+              "answer": "Baax na.",
+              "vocab": {
+                "en": "Baax na.",
+                "fr": "C'est bien."
+              }
+            },
+            {
+              "id": "u5-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je comprends un peu. »",
+              "word_bank": [
+                "Dégg",
+                "déedéet",
+                "tuuti",
+                "talaata",
+                "naa"
+              ],
+              "answer": "Dégg naa tuuti.",
+              "vocab": {
+                "en": "Dégg naa tuuti.",
+                "fr": "Je comprends un peu."
+              }
+            },
+            {
+              "id": "u5-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Déedéet, ___",
+              "word_bank": [
+                "ñeent",
+                "xamuma",
+                "ban",
+                "alxamis"
+              ],
+              "answer": "xamuma",
+              "vocab": {
+                "en": "xamuma",
+                "fr": "je ne sais pas"
+              }
+            }
+          ]
+        },
+        {
+          "id": "u5-l3",
+          "slug": "se-faire-comprendre",
+          "title": "Se faire comprendre",
+          "exercises": [
+            {
+              "id": "u5-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « parle un peu » en wolof ?",
+              "choices": [
+                "ñett",
+                "wax tuuti",
+                "tey",
+                "altine"
+              ],
+              "answer": "wax tuuti",
+              "vocab": {
+                "en": "wax tuuti",
+                "fr": "parle un peu"
+              }
+            },
+            {
+              "id": "u5-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « je ne comprends pas » en wolof ?",
+              "choices": [
+                "lan",
+                "léegi",
+                "dégguma",
+                "dégg naa"
+              ],
+              "answer": "dégguma",
+              "vocab": {
+                "en": "dégguma",
+                "fr": "je ne comprends pas"
+              }
+            },
+            {
+              "id": "u5-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « où est » en wolof ?",
+              "choices": [
+                "déedéet",
+                "dégg naa",
+                "waxtu",
+                "ana"
+              ],
+              "answer": "ana",
+              "vocab": {
+                "en": "ana",
+                "fr": "où est"
+              }
+            },
+            {
+              "id": "u5-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « combien » en wolof ?",
+              "choices": [
+                "suba",
+                "ñaata",
+                "juróom",
+                "baax na"
+              ],
+              "answer": "ñaata",
+              "vocab": {
+                "en": "ñaata",
+                "fr": "combien"
+              }
+            },
+            {
+              "id": "u5-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « quel » en wolof ?",
+              "choices": [
+                "alxamis",
+                "ñeent",
+                "ban",
+                "benn"
+              ],
+              "answer": "ban",
+              "vocab": {
+                "en": "ban",
+                "fr": "quel"
+              }
+            },
+            {
+              "id": "u5-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Parle un peu. »",
+              "word_bank": [
+                "Wax",
+                "dégg naa",
+                "benn",
+                "tuuti"
+              ],
+              "answer": "Wax tuuti.",
+              "vocab": {
+                "en": "Wax tuuti.",
+                "fr": "Parle un peu."
+              }
+            },
+            {
+              "id": "u5-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Pardon, je ne comprends pas. »",
+              "word_bank": [
+                "Baal",
+                "ñeent",
+                "dégguma",
+                "ma,",
+                "waaw"
+              ],
+              "answer": "Baal ma, dégguma.",
+              "vocab": {
+                "en": "Baal ma, dégguma.",
+                "fr": "Pardon, je ne comprends pas."
+              }
+            },
+            {
+              "id": "u5-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Où est le marché ? »",
+              "word_bank": [
+                "bi",
+                "waaw",
+                "marse",
+                "Ana",
+                "fan"
+              ],
+              "answer": "Ana marse bi ?",
+              "vocab": {
+                "en": "Ana marse bi ?",
+                "fr": "Où est le marché ?"
+              }
+            },
+            {
+              "id": "u5-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Quelle heure est-il ? »",
+              "word_bank": [
+                "àjjuma",
+                "Waxtu",
+                "la",
+                "ñaata",
+                "talaata"
+              ],
+              "answer": "Waxtu ñaata la ?",
+              "vocab": {
+                "en": "Waxtu ñaata la ?",
+                "fr": "Quelle heure est-il ?"
+              }
+            },
+            {
+              "id": "u5-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Ana ___ bi",
+              "word_bank": [
+                "lan",
+                "juróom",
+                "marse",
+                "kan"
+              ],
+              "answer": "marse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "slug": "temps",
+      "title": "Le temps et les dates",
+      "color": "#f59e0b",
+      "lessons": [
+        {
+          "id": "u6-l1",
+          "slug": "jours",
+          "title": "Les jours",
+          "exercises": [
+            {
+              "id": "u6-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « lundi » en wolof ?",
+              "choices": [
+                "doktoor",
+                "altine",
+                "alxamis",
+                "fajkat"
+              ],
+              "answer": "altine",
+              "vocab": {
+                "en": "altine",
+                "fr": "lundi"
+              }
+            },
+            {
+              "id": "u6-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « mardi » en wolof ?",
+              "choices": [
+                "xaalis",
+                "liggéey",
+                "jàngalekat",
+                "talaata"
+              ],
+              "answer": "talaata",
+              "vocab": {
+                "en": "talaata",
+                "fr": "mardi"
+              }
+            },
+            {
+              "id": "u6-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « mercredi » en wolof ?",
+              "choices": [
+                "jaaykat",
+                "tey",
+                "àllarba",
+                "suba"
+              ],
+              "answer": "àllarba",
+              "vocab": {
+                "en": "àllarba",
+                "fr": "mercredi"
+              }
+            },
+            {
+              "id": "u6-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « jeudi » en wolof ?",
+              "choices": [
+                "fajkat",
+                "bik",
+                "liggéeykat",
+                "alxamis"
+              ],
+              "answer": "alxamis",
+              "vocab": {
+                "en": "alxamis",
+                "fr": "jeudi"
+              }
+            },
+            {
+              "id": "u6-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « vendredi » en wolof ?",
+              "choices": [
+                "talaata",
+                "tey",
+                "àjjuma",
+                "fajkat"
+              ],
+              "answer": "àjjuma",
+              "vocab": {
+                "en": "àjjuma",
+                "fr": "vendredi"
+              }
+            },
+            {
+              "id": "u6-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Aujourd'hui, c'est vendredi. »",
+              "word_bank": [
+                "la",
+                "téere",
+                "liggéeykat",
+                "àjjuma",
+                "Tey"
+              ],
+              "answer": "Tey àjjuma la.",
+              "vocab": {
+                "en": "Tey àjjuma la.",
+                "fr": "Aujourd'hui, c'est vendredi."
+              }
+            },
+            {
+              "id": "u6-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Demain, c'est samedi. »",
+              "word_bank": [
+                "gaawu",
+                "alxamis",
+                "juróom",
+                "la",
+                "Suba"
+              ],
+              "answer": "Suba gaawu la.",
+              "vocab": {
+                "en": "Suba gaawu la.",
+                "fr": "Demain, c'est samedi."
+              }
+            },
+            {
+              "id": "u6-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Lundi, je travaille. »",
+              "word_bank": [
+                "maa",
+                "liggéeykat",
+                "ngi",
+                "liggéey",
+                "alxamis",
+                "Altine,"
+              ],
+              "answer": "Altine, maa ngi liggéey.",
+              "vocab": {
+                "en": "Altine, maa ngi liggéey.",
+                "fr": "Lundi, je travaille."
+              }
+            },
+            {
+              "id": "u6-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Mercredi, je vais au marché. »",
+              "word_bank": [
+                "boroom",
+                "doktoor",
+                "marse",
+                "dem",
+                "maa",
+                "Àllarba,",
+                "ngi"
+              ],
+              "answer": "Àllarba, maa ngi dem marse.",
+              "vocab": {
+                "en": "Àllarba, maa ngi dem marse.",
+                "fr": "Mercredi, je vais au marché."
+              }
+            },
+            {
+              "id": "u6-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Tey ___ la",
+              "word_bank": [
+                "waxtu",
+                "àjjuma",
+                "liggéeykat",
+                "doktoor"
+              ],
+              "answer": "àjjuma",
+              "vocab": {
+                "en": "àjjuma",
+                "fr": "vendredi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "u6-l2",
+          "slug": "moments",
+          "title": "Les moments",
+          "exercises": [
+            {
+              "id": "u6-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « aujourd'hui » en wolof ?",
+              "choices": [
+                "ñeent",
+                "léegi",
+                "liggéey",
+                "tey"
+              ],
+              "answer": "tey",
+              "vocab": {
+                "en": "tey",
+                "fr": "aujourd'hui"
+              }
+            },
+            {
+              "id": "u6-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « demain » en wolof ?",
+              "choices": [
+                "liggéeykat",
+                "jaaykat",
+                "suba",
+                "ndongo"
+              ],
+              "answer": "suba",
+              "vocab": {
+                "en": "suba",
+                "fr": "demain"
+              }
+            },
+            {
+              "id": "u6-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « hier » en wolof ?",
+              "choices": [
+                "téere",
+                "démb",
+                "alxamis",
+                "liggéeykat"
+              ],
+              "answer": "démb",
+              "vocab": {
+                "en": "démb",
+                "fr": "hier"
+              }
+            },
+            {
+              "id": "u6-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « maintenant » en wolof ?",
+              "choices": [
+                "boroom",
+                "léegi",
+                "tey",
+                "benn"
+              ],
+              "answer": "léegi",
+              "vocab": {
+                "en": "léegi",
+                "fr": "maintenant"
+              }
+            },
+            {
+              "id": "u6-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « heure » en wolof ?",
+              "choices": [
+                "jaaykat",
+                "doktoor",
+                "waxtu",
+                "ñeent"
+              ],
+              "answer": "waxtu",
+              "vocab": {
+                "en": "waxtu",
+                "fr": "heure"
+              }
+            },
+            {
+              "id": "u6-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Aujourd'hui, je suis là. »",
+              "word_bank": [
+                "ngi",
+                "ñaar",
+                "fi",
+                "Tey,",
+                "biro",
+                "maa"
+              ],
+              "answer": "Tey, maa ngi fi.",
+              "vocab": {
+                "en": "Tey, maa ngi fi.",
+                "fr": "Aujourd'hui, je suis là."
+              }
+            },
+            {
+              "id": "u6-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Demain, je viens. »",
+              "word_bank": [
+                "juróom",
+                "fajkat",
+                "Suba,",
+                "maa",
+                "ñëw",
+                "ngi"
+              ],
+              "answer": "Suba, maa ngi ñëw.",
+              "vocab": {
+                "en": "Suba, maa ngi ñëw.",
+                "fr": "Demain, je viens."
+              }
+            },
+            {
+              "id": "u6-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Hier, j'ai travaillé. »",
+              "word_bank": [
+                "Démb,",
+                "liggéey",
+                "jàngalekat",
+                "naa",
+                "juróom"
+              ],
+              "answer": "Démb, liggéey naa.",
+              "vocab": {
+                "en": "Démb, liggéey naa.",
+                "fr": "Hier, j'ai travaillé."
+              }
+            },
+            {
+              "id": "u6-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Quelle heure est-il ? »",
+              "word_bank": [
+                "àjjuma",
+                "ñaata",
+                "juróom",
+                "Waxtu",
+                "la"
+              ],
+              "answer": "Waxtu ñaata la ?",
+              "vocab": {
+                "en": "Waxtu ñaata la ?",
+                "fr": "Quelle heure est-il ?"
+              }
+            },
+            {
+              "id": "u6-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Suba, ___ ngi ñëw",
+              "word_bank": [
+                "tey",
+                "téere",
+                "maa",
+                "jàngalekat"
+              ],
+              "answer": "maa"
+            }
+          ]
+        },
+        {
+          "id": "u6-l3",
+          "slug": "nombres",
+          "title": "Les nombres",
+          "exercises": [
+            {
+              "id": "u6-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « un » en wolof ?",
+              "choices": [
+                "benn",
+                "jàngalekat",
+                "bik",
+                "biro"
+              ],
+              "answer": "benn",
+              "vocab": {
+                "en": "benn",
+                "fr": "un"
+              }
+            },
+            {
+              "id": "u6-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « deux » en wolof ?",
+              "choices": [
+                "liggéeykat",
+                "ñaar",
+                "xaalis",
+                "jaaykat"
+              ],
+              "answer": "ñaar",
+              "vocab": {
+                "en": "ñaar",
+                "fr": "deux"
+              }
+            },
+            {
+              "id": "u6-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « trois » en wolof ?",
+              "choices": [
+                "ñett",
+                "xaalis",
+                "jaaykat",
+                "fajkat"
+              ],
+              "answer": "ñett",
+              "vocab": {
+                "en": "ñett",
+                "fr": "trois"
+              }
+            },
+            {
+              "id": "u6-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « quatre » en wolof ?",
+              "choices": [
+                "ñeent",
+                "liggéey",
+                "alxamis",
+                "ñaar"
+              ],
+              "answer": "ñeent",
+              "vocab": {
+                "en": "ñeent",
+                "fr": "quatre"
+              }
+            },
+            {
+              "id": "u6-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « cinq » en wolof ?",
+              "choices": [
+                "daara",
+                "juróom",
+                "alxamis",
+                "xaalis"
+              ],
+              "answer": "juróom",
+              "vocab": {
+                "en": "juróom",
+                "fr": "cinq"
+              }
+            },
+            {
+              "id": "u6-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai deux livres. »",
+              "word_bank": [
+                "altine",
+                "téere",
+                "biro",
+                "naa",
+                "ñaari",
+                "Am"
+              ],
+              "answer": "Am naa ñaari téere.",
+              "vocab": {
+                "en": "Am naa ñaari téere.",
+                "fr": "J'ai deux livres."
+              }
+            },
+            {
+              "id": "u6-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai trois amis. »",
+              "word_bank": [
+                "àllarba",
+                "naa",
+                "ñetti",
+                "ñaar",
+                "Am",
+                "xarit"
+              ],
+              "answer": "Am naa ñetti xarit.",
+              "vocab": {
+                "en": "Am naa ñetti xarit.",
+                "fr": "J'ai trois amis."
+              }
+            },
+            {
+              "id": "u6-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Il y a cinq enfants. »",
+              "word_bank": [
+                "na",
+                "juróomi",
+                "Am",
+                "daara",
+                "biro",
+                "xale"
+              ],
+              "answer": "Am na juróomi xale.",
+              "vocab": {
+                "en": "Am na juróomi xale.",
+                "fr": "Il y a cinq enfants."
+              }
+            },
+            {
+              "id": "u6-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Un, deux, trois, quatre, cinq. »",
+              "word_bank": [
+                "ñett,",
+                "doktoor",
+                "ñaar,",
+                "liggéeykat",
+                "Benn,",
+                "juróom",
+                "ñeent,"
+              ],
+              "answer": "Benn, ñaar, ñett, ñeent, juróom.",
+              "vocab": {
+                "en": "Benn, ñaar, ñett, ñeent, juróom.",
+                "fr": "Un, deux, trois, quatre, cinq."
+              }
+            },
+            {
+              "id": "u6-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Am ___ juróomi xale",
+              "word_bank": [
+                "na",
+                "ñeent",
+                "liggéeykat",
+                "doktoor"
+              ],
+              "answer": "na"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "slug": "ecole-travail",
+      "title": "L'école et le travail",
+      "color": "#14b8a6",
+      "lessons": [
+        {
+          "id": "u7-l1",
+          "slug": "ecole",
+          "title": "À l'école",
+          "exercises": [
+            {
+              "id": "u7-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « école » en wolof ?",
+              "choices": [
+                "ñëw",
+                "daara",
+                "Senegaal",
+                "ndongo"
+              ],
+              "answer": "daara",
+              "vocab": {
+                "en": "daara",
+                "fr": "école"
+              }
+            },
+            {
+              "id": "u7-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « enseignant » en wolof ?",
+              "choices": [
+                "doktoor",
+                "yoon",
+                "saxaar",
+                "jàngalekat"
+              ],
+              "answer": "jàngalekat",
+              "vocab": {
+                "en": "jàngalekat",
+                "fr": "enseignant"
+              }
+            },
+            {
+              "id": "u7-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « élève » en wolof ?",
+              "choices": [
+                "Senegaal",
+                "waxtu",
+                "ndongo",
+                "yoon"
+              ],
+              "answer": "ndongo",
+              "vocab": {
+                "en": "ndongo",
+                "fr": "élève"
+              }
+            },
+            {
+              "id": "u7-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « livre » en wolof ?",
+              "choices": [
+                "waxtu",
+                "Senegaal",
+                "yoon",
+                "téere"
+              ],
+              "answer": "téere",
+              "vocab": {
+                "en": "téere",
+                "fr": "livre"
+              }
+            },
+            {
+              "id": "u7-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « stylo » en wolof ?",
+              "choices": [
+                "réew",
+                "bik",
+                "waxtu",
+                "fajkat"
+              ],
+              "answer": "bik",
+              "vocab": {
+                "en": "bik",
+                "fr": "stylo"
+              }
+            },
+            {
+              "id": "u7-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais à l'école. »",
+              "word_bank": [
+                "daara",
+                "Maa",
+                "boroom",
+                "aviyon",
+                "dem",
+                "ngi"
+              ],
+              "answer": "Maa ngi dem daara.",
+              "vocab": {
+                "en": "Maa ngi dem daara.",
+                "fr": "Je vais à l'école."
+              }
+            },
+            {
+              "id": "u7-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « L'enseignant est gentil. »",
+              "word_bank": [
+                "dëkk",
+                "bi",
+                "Jàngalekat",
+                "baax",
+                "dafa",
+                "bus"
+              ],
+              "answer": "Jàngalekat bi dafa baax.",
+              "vocab": {
+                "en": "Jàngalekat bi dafa baax.",
+                "fr": "L'enseignant est gentil."
+              }
+            },
+            {
+              "id": "u7-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « J'étudie le wolof. »",
+              "word_bank": [
+                "jàng",
+                "Wolof",
+                "jàngalekat",
+                "liggéeykat",
+                "Maa",
+                "ngi"
+              ],
+              "answer": "Maa ngi jàng Wolof.",
+              "vocab": {
+                "en": "Maa ngi jàng Wolof.",
+                "fr": "J'étudie le wolof."
+              }
+            },
+            {
+              "id": "u7-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « J'écris avec un stylo. »",
+              "word_bank": [
+                "ngi",
+                "bik",
+                "ak",
+                "liggéey",
+                "Maa",
+                "bind",
+                "aviyon"
+              ],
+              "answer": "Maa ngi bind ak bik.",
+              "vocab": {
+                "en": "Maa ngi bind ak bik.",
+                "fr": "J'écris avec un stylo."
+              }
+            },
+            {
+              "id": "u7-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem daara",
+              "word_bank": [
+                "dëkk",
+                "ndongo",
+                "ngi",
+                "gaal"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u7-l2",
+          "slug": "travail",
+          "title": "Le travail",
+          "exercises": [
+            {
+              "id": "u7-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « travail » en wolof ?",
+              "choices": [
+                "daara",
+                "réew",
+                "liggéey",
+                "jàngalekat"
+              ],
+              "answer": "liggéey",
+              "vocab": {
+                "en": "liggéey",
+                "fr": "travail"
+              }
+            },
+            {
+              "id": "u7-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « bureau » en wolof ?",
+              "choices": [
+                "téere",
+                "biro",
+                "liggéeykat",
+                "yoon"
+              ],
+              "answer": "biro",
+              "vocab": {
+                "en": "biro",
+                "fr": "bureau"
+              }
+            },
+            {
+              "id": "u7-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « patron » en wolof ?",
+              "choices": [
+                "dem",
+                "Ndakaaru",
+                "réew",
+                "boroom"
+              ],
+              "answer": "boroom",
+              "vocab": {
+                "en": "boroom",
+                "fr": "patron"
+              }
+            },
+            {
+              "id": "u7-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « travailleur » en wolof ?",
+              "choices": [
+                "liggéeykat",
+                "doktoor",
+                "xaalis",
+                "Ndakaaru"
+              ],
+              "answer": "liggéeykat",
+              "vocab": {
+                "en": "liggéeykat",
+                "fr": "travailleur"
+              }
+            },
+            {
+              "id": "u7-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « argent » en wolof ?",
+              "choices": [
+                "réew",
+                "xaalis",
+                "dëkk",
+                "daara"
+              ],
+              "answer": "xaalis",
+              "vocab": {
+                "en": "xaalis",
+                "fr": "argent"
+              }
+            },
+            {
+              "id": "u7-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je travaille au bureau. »",
+              "word_bank": [
+                "yoon",
+                "biro",
+                "ngi",
+                "Maa",
+                "fajkat",
+                "ci",
+                "liggéey"
+              ],
+              "answer": "Maa ngi liggéey ci biro.",
+              "vocab": {
+                "en": "Maa ngi liggéey ci biro.",
+                "fr": "Je travaille au bureau."
+              }
+            },
+            {
+              "id": "u7-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Mon patron est gentil. »",
+              "word_bank": [
+                "dem",
+                "boroom",
+                "baax",
+                "Sama",
+                "dafa",
+                "liggéeykat"
+              ],
+              "answer": "Sama boroom dafa baax.",
+              "vocab": {
+                "en": "Sama boroom dafa baax.",
+                "fr": "Mon patron est gentil."
+              }
+            },
+            {
+              "id": "u7-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Le travail est bon. »",
+              "word_bank": [
+                "Liggéey",
+                "bi",
+                "baax",
+                "gaal",
+                "dafa",
+                "jàngalekat"
+              ],
+              "answer": "Liggéey bi dafa baax.",
+              "vocab": {
+                "en": "Liggéey bi dafa baax.",
+                "fr": "Le travail est bon."
+              }
+            },
+            {
+              "id": "u7-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai de l'argent. »",
+              "word_bank": [
+                "Senegaal",
+                "Am",
+                "naa",
+                "xaalis",
+                "fajkat"
+              ],
+              "answer": "Am naa xaalis.",
+              "vocab": {
+                "en": "Am naa xaalis.",
+                "fr": "J'ai de l'argent."
+              }
+            },
+            {
+              "id": "u7-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Sama ___ dafa baax",
+              "word_bank": [
+                "boroom",
+                "Ndakaaru",
+                "dëkk",
+                "jaaykat"
+              ],
+              "answer": "boroom",
+              "vocab": {
+                "en": "boroom",
+                "fr": "patron"
+              }
+            }
+          ]
+        },
+        {
+          "id": "u7-l3",
+          "slug": "metiers",
+          "title": "Les métiers",
+          "exercises": [
+            {
+              "id": "u7-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « médecin » en wolof ?",
+              "choices": [
+                "liggéeykat",
+                "yoon",
+                "doktoor",
+                "dem"
+              ],
+              "answer": "doktoor",
+              "vocab": {
+                "en": "doktoor",
+                "fr": "médecin"
+              }
+            },
+            {
+              "id": "u7-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « vendeur » en wolof ?",
+              "choices": [
+                "doktoor",
+                "jaaykat",
+                "ñëw",
+                "aviyon"
+              ],
+              "answer": "jaaykat",
+              "vocab": {
+                "en": "jaaykat",
+                "fr": "vendeur"
+              }
+            },
+            {
+              "id": "u7-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « soignant » en wolof ?",
+              "choices": [
+                "fajkat",
+                "bus",
+                "jaaykat",
+                "liggéey"
+              ],
+              "answer": "fajkat",
+              "vocab": {
+                "en": "fajkat",
+                "fr": "soignant"
+              }
+            },
+            {
+              "id": "u7-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « enseignant » en wolof ?",
+              "choices": [
+                "jàngalekat",
+                "réew",
+                "boroom",
+                "Ndakaaru"
+              ],
+              "answer": "jàngalekat",
+              "vocab": {
+                "en": "jàngalekat",
+                "fr": "enseignant"
+              }
+            },
+            {
+              "id": "u7-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « travailleur » en wolof ?",
+              "choices": [
+                "boroom",
+                "liggéeykat",
+                "bik",
+                "ñëw"
+              ],
+              "answer": "liggéeykat",
+              "vocab": {
+                "en": "liggéeykat",
+                "fr": "travailleur"
+              }
+            },
+            {
+              "id": "u7-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Mon père est médecin. »",
+              "word_bank": [
+                "la",
+                "doktoor",
+                "Sama",
+                "baay",
+                "yoon",
+                "liggéey"
+              ],
+              "answer": "Sama baay doktoor la.",
+              "vocab": {
+                "en": "Sama baay doktoor la.",
+                "fr": "Mon père est médecin."
+              }
+            },
+            {
+              "id": "u7-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Elle est vendeuse. »",
+              "word_bank": [
+                "Jaaykat",
+                "liggéeykat",
+                "la",
+                "bus"
+              ],
+              "answer": "Jaaykat la.",
+              "vocab": {
+                "en": "Jaaykat la.",
+                "fr": "Elle est vendeuse."
+              }
+            },
+            {
+              "id": "u7-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Le soignant travaille à l'hôpital. »",
+              "word_bank": [
+                "liggéey",
+                "bi",
+                "Fajkat",
+                "yoon",
+                "lopitaan",
+                "dafay",
+                "ci",
+                "dëkk"
+              ],
+              "answer": "Fajkat bi dafay liggéey ci lopitaan.",
+              "vocab": {
+                "en": "Fajkat bi dafay liggéey ci lopitaan.",
+                "fr": "Le soignant travaille à l'hôpital."
+              }
+            },
+            {
+              "id": "u7-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je suis travailleur. »",
+              "word_bank": [
+                "woto",
+                "liggéeykat",
+                "Man",
+                "bik",
+                "la"
+              ],
+              "answer": "Man liggéeykat la.",
+              "vocab": {
+                "en": "Man liggéeykat la.",
+                "fr": "Je suis travailleur."
+              }
+            },
+            {
+              "id": "u7-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Fajkat ___ dafay liggéey ci lopitaan",
+              "word_bank": [
+                "gaal",
+                "xaalis",
+                "bik",
+                "bi"
+              ],
+              "answer": "bi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "slug": "voyages",
+      "title": "Voyages et déplacements",
+      "color": "#6366f1",
+      "lessons": [
+        {
+          "id": "u8-l1",
+          "slug": "transports",
+          "title": "Les transports",
+          "exercises": [
+            {
+              "id": "u8-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « voiture » en wolof ?",
+              "choices": [
+                "gaal",
+                "Ndakaaru",
+                "yoon",
+                "woto"
+              ],
+              "answer": "woto",
+              "vocab": {
+                "en": "woto",
+                "fr": "voiture"
+              }
+            },
+            {
+              "id": "u8-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « bus » en wolof ?",
+              "choices": [
+                "dëkk",
+                "biir",
+                "dem",
+                "bus"
+              ],
+              "answer": "bus",
+              "vocab": {
+                "en": "bus",
+                "fr": "bus"
+              }
+            },
+            {
+              "id": "u8-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « train » en wolof ?",
+              "choices": [
+                "saxaar",
+                "Ndakaaru",
+                "ñëw",
+                "garab"
+              ],
+              "answer": "saxaar",
+              "vocab": {
+                "en": "saxaar",
+                "fr": "train"
+              }
+            },
+            {
+              "id": "u8-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « avion » en wolof ?",
+              "choices": [
+                "ñëw",
+                "bët",
+                "Ndakaaru",
+                "aviyon"
+              ],
+              "answer": "aviyon",
+              "vocab": {
+                "en": "aviyon",
+                "fr": "avion"
+              }
+            },
+            {
+              "id": "u8-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « bateau » en wolof ?",
+              "choices": [
+                "gaal",
+                "metti",
+                "yoon",
+                "gémmiñ"
+              ],
+              "answer": "gaal",
+              "vocab": {
+                "en": "gaal",
+                "fr": "bateau"
+              }
+            },
+            {
+              "id": "u8-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais à Dakar en voiture. »",
+              "word_bank": [
+                "bët",
+                "ak",
+                "ñëw",
+                "dem",
+                "Maa",
+                "woto",
+                "Ndakaaru",
+                "ngi"
+              ],
+              "answer": "Maa ngi dem Ndakaaru ak woto.",
+              "vocab": {
+                "en": "Maa ngi dem Ndakaaru ak woto.",
+                "fr": "Je vais à Dakar en voiture."
+              }
+            },
+            {
+              "id": "u8-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Le bus arrive. »",
+              "word_bank": [
+                "dafay",
+                "bi",
+                "Bus",
+                "ñëw",
+                "nopp",
+                "woto"
+              ],
+              "answer": "Bus bi dafay ñëw.",
+              "vocab": {
+                "en": "Bus bi dafay ñëw.",
+                "fr": "Le bus arrive."
+              }
+            },
+            {
+              "id": "u8-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Le bateau est grand. »",
+              "word_bank": [
+                "Gaal",
+                "rëy",
+                "dem",
+                "dafa",
+                "doktoor",
+                "gi"
+              ],
+              "answer": "Gaal gi dafa rëy.",
+              "vocab": {
+                "en": "Gaal gi dafa rëy.",
+                "fr": "Le bateau est grand."
+              }
+            },
+            {
+              "id": "u8-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais en train. »",
+              "word_bank": [
+                "Maa",
+                "Ndakaaru",
+                "ngi",
+                "saxaar",
+                "ak",
+                "dem",
+                "loxo"
+              ],
+              "answer": "Maa ngi dem ak saxaar.",
+              "vocab": {
+                "en": "Maa ngi dem ak saxaar.",
+                "fr": "Je vais en train."
+              }
+            },
+            {
+              "id": "u8-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem Ndakaaru ak woto",
+              "word_bank": [
+                "ngi",
+                "Senegaal",
+                "lopitaan",
+                "metti"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u8-l2",
+          "slug": "lieux",
+          "title": "Les lieux",
+          "exercises": [
+            {
+              "id": "u8-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ville » en wolof ?",
+              "choices": [
+                "bus",
+                "dem",
+                "ñëw",
+                "dëkk"
+              ],
+              "answer": "dëkk",
+              "vocab": {
+                "en": "dëkk",
+                "fr": "ville"
+              }
+            },
+            {
+              "id": "u8-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « pays » en wolof ?",
+              "choices": [
+                "réew",
+                "laaj",
+                "yoon",
+                "tikët"
+              ],
+              "answer": "réew",
+              "vocab": {
+                "en": "réew",
+                "fr": "pays"
+              }
+            },
+            {
+              "id": "u8-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « route » en wolof ?",
+              "choices": [
+                "yoon",
+                "Ndakaaru",
+                "metti",
+                "réew"
+              ],
+              "answer": "yoon",
+              "vocab": {
+                "en": "yoon",
+                "fr": "route"
+              }
+            },
+            {
+              "id": "u8-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « Dakar » en wolof ?",
+              "choices": [
+                "dem",
+                "réew",
+                "Ndakaaru",
+                "lopitaan"
+              ],
+              "answer": "Ndakaaru",
+              "vocab": {
+                "en": "Ndakaaru",
+                "fr": "Dakar"
+              }
+            },
+            {
+              "id": "u8-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « Sénégal » en wolof ?",
+              "choices": [
+                "Senegaal",
+                "yoon",
+                "nopp",
+                "woto"
+              ],
+              "answer": "Senegaal",
+              "vocab": {
+                "en": "Senegaal",
+                "fr": "Sénégal"
+              }
+            },
+            {
+              "id": "u8-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Dakar est une grande ville. »",
+              "word_bank": [
+                "la",
+                "Ndakaaru",
+                "rëy",
+                "bu",
+                "dëkk",
+                "nopp",
+                "woto"
+              ],
+              "answer": "Ndakaaru dëkk bu rëy la.",
+              "vocab": {
+                "en": "Ndakaaru dëkk bu rëy la.",
+                "fr": "Dakar est une grande ville."
+              }
+            },
+            {
+              "id": "u8-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais au marché. »",
+              "word_bank": [
+                "gaal",
+                "marse",
+                "laaj",
+                "dem",
+                "ngi",
+                "Maa"
+              ],
+              "answer": "Maa ngi dem marse.",
+              "vocab": {
+                "en": "Maa ngi dem marse.",
+                "fr": "Je vais au marché."
+              }
+            },
+            {
+              "id": "u8-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « La route est longue. »",
+              "word_bank": [
+                "bët",
+                "dafa",
+                "Senegaal",
+                "gudd",
+                "bi",
+                "Yoon"
+              ],
+              "answer": "Yoon bi dafa gudd.",
+              "vocab": {
+                "en": "Yoon bi dafa gudd.",
+                "fr": "La route est longue."
+              }
+            },
+            {
+              "id": "u8-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Le Sénégal est beau. »",
+              "word_bank": [
+                "dafa",
+                "tikët",
+                "rafet",
+                "Senegaal",
+                "lopitaan"
+              ],
+              "answer": "Senegaal dafa rafet.",
+              "vocab": {
+                "en": "Senegaal dafa rafet.",
+                "fr": "Le Sénégal est beau."
+              }
+            },
+            {
+              "id": "u8-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem marse",
+              "word_bank": [
+                "réew",
+                "garab",
+                "feebar",
+                "ngi"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u8-l3",
+          "slug": "voyager",
+          "title": "Voyager",
+          "exercises": [
+            {
+              "id": "u8-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « billet » en wolof ?",
+              "choices": [
+                "ñëw",
+                "aviyon",
+                "tikët",
+                "laaj"
+              ],
+              "answer": "tikët",
+              "vocab": {
+                "en": "tikët",
+                "fr": "billet"
+              }
+            },
+            {
+              "id": "u8-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « aller » en wolof ?",
+              "choices": [
+                "metti",
+                "dem",
+                "réew",
+                "ñëw"
+              ],
+              "answer": "dem",
+              "vocab": {
+                "en": "dem",
+                "fr": "aller"
+              }
+            },
+            {
+              "id": "u8-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « venir » en wolof ?",
+              "choices": [
+                "nopp",
+                "ñëw",
+                "dem",
+                "metti"
+              ],
+              "answer": "ñëw",
+              "vocab": {
+                "en": "ñëw",
+                "fr": "venir"
+              }
+            },
+            {
+              "id": "u8-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « voyage » en wolof ?",
+              "choices": [
+                "yoon",
+                "bopp",
+                "dem",
+                "tikët"
+              ],
+              "answer": "yoon",
+              "vocab": {
+                "en": "yoon",
+                "fr": "voyage"
+              }
+            },
+            {
+              "id": "u8-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « heure » en wolof ?",
+              "choices": [
+                "loxo",
+                "nopp",
+                "waxtu",
+                "bopp"
+              ],
+              "answer": "waxtu",
+              "vocab": {
+                "en": "waxtu",
+                "fr": "heure"
+              }
+            },
+            {
+              "id": "u8-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je veux un billet. »",
+              "word_bank": [
+                "nopp",
+                "Bëgg",
+                "naa",
+                "benn",
+                "tikët",
+                "loxo"
+              ],
+              "answer": "Bëgg naa benn tikët.",
+              "vocab": {
+                "en": "Bëgg naa benn tikët.",
+                "fr": "Je veux un billet."
+              }
+            },
+            {
+              "id": "u8-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Combien coûte le billet ? »",
+              "word_bank": [
+                "metti",
+                "Ñaata",
+                "Ndakaaru",
+                "tikët",
+                "la",
+                "bi"
+              ],
+              "answer": "Ñaata la tikët bi ?",
+              "vocab": {
+                "en": "Ñaata la tikët bi ?",
+                "fr": "Combien coûte le billet ?"
+              }
+            },
+            {
+              "id": "u8-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais au Sénégal. »",
+              "word_bank": [
+                "laaj",
+                "ngi",
+                "metti",
+                "Maa",
+                "dem",
+                "Senegaal"
+              ],
+              "answer": "Maa ngi dem Senegaal.",
+              "vocab": {
+                "en": "Maa ngi dem Senegaal.",
+                "fr": "Je vais au Sénégal."
+              }
+            },
+            {
+              "id": "u8-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Bon voyage ! »",
+              "word_bank": [
+                "saxaar",
+                "bu",
+                "baax",
+                "feebar",
+                "Yoon"
+              ],
+              "answer": "Yoon bu baax !",
+              "vocab": {
+                "en": "Yoon bu baax !",
+                "fr": "Bon voyage !"
+              }
+            },
+            {
+              "id": "u8-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem Senegaal",
+              "word_bank": [
+                "bus",
+                "feebar",
+                "aviyon",
+                "ngi"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "slug": "sante",
+      "title": "Santé et corps",
+      "color": "#ec4899",
+      "lessons": [
+        {
+          "id": "u9-l1",
+          "slug": "corps",
+          "title": "Le corps",
+          "exercises": [
+            {
+              "id": "u9-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « tête » en wolof ?",
+              "choices": [
+                "loxo",
+                "bopp",
+                "woy",
+                "doktoor"
+              ],
+              "answer": "bopp",
+              "vocab": {
+                "en": "bopp",
+                "fr": "tête"
+              }
+            },
+            {
+              "id": "u9-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « œil » en wolof ?",
+              "choices": [
+                "àttaya",
+                "dem",
+                "ba ci kanam",
+                "bët"
+              ],
+              "answer": "bët",
+              "vocab": {
+                "en": "bët",
+                "fr": "œil"
+              }
+            },
+            {
+              "id": "u9-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « oreille » en wolof ?",
+              "choices": [
+                "metti",
+                "tontu",
+                "bët",
+                "nopp"
+              ],
+              "answer": "nopp",
+              "vocab": {
+                "en": "nopp",
+                "fr": "oreille"
+              }
+            },
+            {
+              "id": "u9-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « bouche » en wolof ?",
+              "choices": [
+                "xarit",
+                "lopitaan",
+                "gémmiñ",
+                "fajkat"
+              ],
+              "answer": "gémmiñ",
+              "vocab": {
+                "en": "gémmiñ",
+                "fr": "bouche"
+              }
+            },
+            {
+              "id": "u9-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « main » en wolof ?",
+              "choices": [
+                "loxo",
+                "fajkat",
+                "tontu",
+                "biir"
+              ],
+              "answer": "loxo",
+              "vocab": {
+                "en": "loxo",
+                "fr": "main"
+              }
+            },
+            {
+              "id": "u9-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai mal à la tête. »",
+              "word_bank": [
+                "dafay",
+                "metti",
+                "bopp",
+                "Sama",
+                "nopp",
+                "garab"
+              ],
+              "answer": "Sama bopp dafay metti.",
+              "vocab": {
+                "en": "Sama bopp dafay metti.",
+                "fr": "J'ai mal à la tête."
+              }
+            },
+            {
+              "id": "u9-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Mon œil est ouvert. »",
+              "word_bank": [
+                "Sama",
+                "dafa",
+                "lopitaan",
+                "àttaya",
+                "bët",
+                "ubbeeku"
+              ],
+              "answer": "Sama bët dafa ubbeeku.",
+              "vocab": {
+                "en": "Sama bët dafa ubbeeku.",
+                "fr": "Mon œil est ouvert."
+              }
+            },
+            {
+              "id": "u9-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai mal à la main. »",
+              "word_bank": [
+                "loxo",
+                "dafay",
+                "lopitaan",
+                "metti",
+                "waxtaan",
+                "Sama"
+              ],
+              "answer": "Sama loxo dafay metti.",
+              "vocab": {
+                "en": "Sama loxo dafay metti.",
+                "fr": "J'ai mal à la main."
+              }
+            },
+            {
+              "id": "u9-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Il a deux oreilles. »",
+              "word_bank": [
+                "laaj",
+                "na",
+                "ñaari",
+                "Am",
+                "nopp",
+                "gémmiñ"
+              ],
+              "answer": "Am na ñaari nopp.",
+              "vocab": {
+                "en": "Am na ñaari nopp.",
+                "fr": "Il a deux oreilles."
+              }
+            },
+            {
+              "id": "u9-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Sama ___ dafay metti",
+              "word_bank": [
+                "àttaya",
+                "sinemaa",
+                "woy",
+                "bopp"
+              ],
+              "answer": "bopp",
+              "vocab": {
+                "en": "bopp",
+                "fr": "tête"
+              }
+            }
+          ]
+        },
+        {
+          "id": "u9-l2",
+          "slug": "sante",
+          "title": "La santé",
+          "exercises": [
+            {
+              "id": "u9-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « être malade » en wolof ?",
+              "choices": [
+                "woy",
+                "bopp",
+                "misik",
+                "feebar"
+              ],
+              "answer": "feebar",
+              "vocab": {
+                "en": "feebar",
+                "fr": "être malade"
+              }
+            },
+            {
+              "id": "u9-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « hôpital » en wolof ?",
+              "choices": [
+                "lopitaan",
+                "nopp",
+                "metti",
+                "sinemaa"
+              ],
+              "answer": "lopitaan",
+              "vocab": {
+                "en": "lopitaan",
+                "fr": "hôpital"
+              }
+            },
+            {
+              "id": "u9-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « médicament » en wolof ?",
+              "choices": [
+                "ba ci kanam",
+                "woy",
+                "fajkat",
+                "garab"
+              ],
+              "answer": "garab",
+              "vocab": {
+                "en": "garab",
+                "fr": "médicament"
+              }
+            },
+            {
+              "id": "u9-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « avoir mal » en wolof ?",
+              "choices": [
+                "woy",
+                "metti",
+                "lopitaan",
+                "tontu"
+              ],
+              "answer": "metti",
+              "vocab": {
+                "en": "metti",
+                "fr": "avoir mal"
+              }
+            },
+            {
+              "id": "u9-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « soignant » en wolof ?",
+              "choices": [
+                "laaj",
+                "fajkat",
+                "doktoor",
+                "woy"
+              ],
+              "answer": "fajkat",
+              "vocab": {
+                "en": "fajkat",
+                "fr": "soignant"
+              }
+            },
+            {
+              "id": "u9-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je suis malade. »",
+              "word_bank": [
+                "Maa",
+                "ngi",
+                "sinemaa",
+                "feebar",
+                "xam-xam"
+              ],
+              "answer": "Maa ngi feebar.",
+              "vocab": {
+                "en": "Maa ngi feebar.",
+                "fr": "Je suis malade."
+              }
+            },
+            {
+              "id": "u9-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais à l'hôpital. »",
+              "word_bank": [
+                "biir",
+                "sinemaa",
+                "lopitaan",
+                "ngi",
+                "dem",
+                "Maa"
+              ],
+              "answer": "Maa ngi dem lopitaan.",
+              "vocab": {
+                "en": "Maa ngi dem lopitaan.",
+                "fr": "Je vais à l'hôpital."
+              }
+            },
+            {
+              "id": "u9-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Je prends un médicament. »",
+              "word_bank": [
+                "xam-xam",
+                "naan",
+                "garab",
+                "Maa",
+                "ngi",
+                "feebar"
+              ],
+              "answer": "Maa ngi naan garab.",
+              "vocab": {
+                "en": "Maa ngi naan garab.",
+                "fr": "Je prends un médicament."
+              }
+            },
+            {
+              "id": "u9-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Le soignant est là. »",
+              "word_bank": [
+                "bët",
+                "fi",
+                "bi",
+                "mu",
+                "xam-xam",
+                "ngi",
+                "Fajkat"
+              ],
+              "answer": "Fajkat bi mu ngi fi.",
+              "vocab": {
+                "en": "Fajkat bi mu ngi fi.",
+                "fr": "Le soignant est là."
+              }
+            },
+            {
+              "id": "u9-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Maa ___ dem lopitaan",
+              "word_bank": [
+                "ngi",
+                "garab",
+                "nopp",
+                "woy"
+              ],
+              "answer": "ngi"
+            }
+          ]
+        },
+        {
+          "id": "u9-l3",
+          "slug": "medecin",
+          "title": "Chez le médecin",
+          "exercises": [
+            {
+              "id": "u9-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « médecin » en wolof ?",
+              "choices": [
+                "dem",
+                "doktoor",
+                "woy",
+                "garab"
+              ],
+              "answer": "doktoor",
+              "vocab": {
+                "en": "doktoor",
+                "fr": "médecin"
+              }
+            },
+            {
+              "id": "u9-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « demander » en wolof ?",
+              "choices": [
+                "laaj",
+                "metti",
+                "sabar",
+                "biir"
+              ],
+              "answer": "laaj",
+              "vocab": {
+                "en": "laaj",
+                "fr": "demander"
+              }
+            },
+            {
+              "id": "u9-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « répondre » en wolof ?",
+              "choices": [
+                "gis",
+                "tontu",
+                "metti",
+                "garab"
+              ],
+              "answer": "tontu",
+              "vocab": {
+                "en": "tontu",
+                "fr": "répondre"
+              }
+            },
+            {
+              "id": "u9-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ventre » en wolof ?",
+              "choices": [
+                "ba ci kanam",
+                "sinemaa",
+                "xam-xam",
+                "biir"
+              ],
+              "answer": "biir",
+              "vocab": {
+                "en": "biir",
+                "fr": "ventre"
+              }
+            },
+            {
+              "id": "u9-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « faire mal » en wolof ?",
+              "choices": [
+                "metti",
+                "feebar",
+                "fajkat",
+                "ba ci kanam"
+              ],
+              "answer": "metti",
+              "vocab": {
+                "en": "metti",
+                "fr": "faire mal"
+              }
+            },
+            {
+              "id": "u9-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je veux voir le médecin. »",
+              "word_bank": [
+                "naa",
+                "bi",
+                "gis",
+                "doktoor",
+                "Bëgg",
+                "woy",
+                "gémmiñ"
+              ],
+              "answer": "Bëgg naa gis doktoor bi.",
+              "vocab": {
+                "en": "Bëgg naa gis doktoor bi.",
+                "fr": "Je veux voir le médecin."
+              }
+            },
+            {
+              "id": "u9-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Qu'est-ce qui te fait mal ? »",
+              "word_bank": [
+                "Lu",
+                "woy",
+                "lay",
+                "loxo",
+                "metti"
+              ],
+              "answer": "Lu lay metti ?",
+              "vocab": {
+                "en": "Lu lay metti ?",
+                "fr": "Qu'est-ce qui te fait mal ?"
+              }
+            },
+            {
+              "id": "u9-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « J'ai mal au ventre. »",
+              "word_bank": [
+                "Sama",
+                "xam-xam",
+                "biir",
+                "metti",
+                "waxtaan",
+                "dafay"
+              ],
+              "answer": "Sama biir dafay metti.",
+              "vocab": {
+                "en": "Sama biir dafay metti.",
+                "fr": "J'ai mal au ventre."
+              }
+            },
+            {
+              "id": "u9-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Le médecin me répond. »",
+              "word_bank": [
+                "xarit",
+                "bi",
+                "ma",
+                "Doktoor",
+                "tontu",
+                "dafay",
+                "bët"
+              ],
+              "answer": "Doktoor bi dafay tontu ma.",
+              "vocab": {
+                "en": "Doktoor bi dafay tontu ma.",
+                "fr": "Le médecin me répond."
+              }
+            },
+            {
+              "id": "u9-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Sama ___ dafay metti",
+              "word_bank": [
+                "biir",
+                "bal",
+                "doktoor",
+                "dem"
+              ],
+              "answer": "biir",
+              "vocab": {
+                "en": "biir",
+                "fr": "ventre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "slug": "loisirs",
+      "title": "Loisirs et culture",
+      "color": "#84cc16",
+      "lessons": [
+        {
+          "id": "u10-l1",
+          "slug": "loisirs",
+          "title": "Les loisirs",
+          "exercises": [
+            {
+              "id": "u10-l1-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « danser » en wolof ?",
+              "choices": [
+                "ba ci kanam",
+                "fecc",
+                "àttaya",
+                "xam-xam"
+              ],
+              "answer": "fecc",
+              "vocab": {
+                "en": "fecc",
+                "fr": "danser"
+              }
+            },
+            {
+              "id": "u10-l1-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « chanter » en wolof ?",
+              "choices": [
+                "woy",
+                "sabar",
+                "festiwal",
+                "waxtaan"
+              ],
+              "answer": "woy",
+              "vocab": {
+                "en": "woy",
+                "fr": "chanter"
+              }
+            },
+            {
+              "id": "u10-l1-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « musique » en wolof ?",
+              "choices": [
+                "festiwal",
+                "xam-xam",
+                "dem",
+                "misik"
+              ],
+              "answer": "misik",
+              "vocab": {
+                "en": "misik",
+                "fr": "musique"
+              }
+            },
+            {
+              "id": "u10-l1-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ballon » en wolof ?",
+              "choices": [
+                "fecc",
+                "xarit",
+                "bal",
+                "xam-xam"
+              ],
+              "answer": "bal",
+              "vocab": {
+                "en": "bal",
+                "fr": "ballon"
+              }
+            },
+            {
+              "id": "u10-l1-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « cinéma » en wolof ?",
+              "choices": [
+                "woy",
+                "àttaya",
+                "sinemaa",
+                "gis"
+              ],
+              "answer": "sinemaa",
+              "vocab": {
+                "en": "sinemaa",
+                "fr": "cinéma"
+              }
+            },
+            {
+              "id": "u10-l1-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « J'aime danser. »",
+              "word_bank": [
+                "fecc",
+                "Bëgg",
+                "misik",
+                "bal",
+                "naa"
+              ],
+              "answer": "Bëgg naa fecc.",
+              "vocab": {
+                "en": "Bëgg naa fecc.",
+                "fr": "J'aime danser."
+              }
+            },
+            {
+              "id": "u10-l1-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Je chante une chanson. »",
+              "word_bank": [
+                "Maa",
+                "benn",
+                "ba ci kanam",
+                "gis",
+                "woy",
+                "ngi",
+                "woy"
+              ],
+              "answer": "Maa ngi woy benn woy.",
+              "vocab": {
+                "en": "Maa ngi woy benn woy.",
+                "fr": "Je chante une chanson."
+              }
+            },
+            {
+              "id": "u10-l1-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « La musique est belle. »",
+              "word_bank": [
+                "Misik",
+                "bal",
+                "bi",
+                "gis",
+                "dafa",
+                "rafet"
+              ],
+              "answer": "Misik bi dafa rafet.",
+              "vocab": {
+                "en": "Misik bi dafa rafet.",
+                "fr": "La musique est belle."
+              }
+            },
+            {
+              "id": "u10-l1-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais au cinéma. »",
+              "word_bank": [
+                "sinemaa",
+                "dem",
+                "gis",
+                "fecc",
+                "ngi",
+                "Maa"
+              ],
+              "answer": "Maa ngi dem sinemaa.",
+              "vocab": {
+                "en": "Maa ngi dem sinemaa.",
+                "fr": "Je vais au cinéma."
+              }
+            },
+            {
+              "id": "u10-l1-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Bëgg ___ fecc",
+              "word_bank": [
+                "xarit",
+                "naa",
+                "dem",
+                "misik"
+              ],
+              "answer": "naa"
+            }
+          ]
+        },
+        {
+          "id": "u10-l2",
+          "slug": "culture",
+          "title": "La culture",
+          "exercises": [
+            {
+              "id": "u10-l2-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « sabar » en wolof ?",
+              "choices": [
+                "xarit",
+                "sabar",
+                "festiwal",
+                "fecc"
+              ],
+              "answer": "sabar",
+              "vocab": {
+                "en": "sabar",
+                "fr": "sabar"
+              }
+            },
+            {
+              "id": "u10-l2-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « chanson » en wolof ?",
+              "choices": [
+                "sabar",
+                "ba ci kanam",
+                "àttaya",
+                "woy"
+              ],
+              "answer": "woy",
+              "vocab": {
+                "en": "woy",
+                "fr": "chanson"
+              }
+            },
+            {
+              "id": "u10-l2-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « thé » en wolof ?",
+              "choices": [
+                "xam-xam",
+                "dem",
+                "ba ci kanam",
+                "àttaya"
+              ],
+              "answer": "àttaya",
+              "vocab": {
+                "en": "àttaya",
+                "fr": "thé"
+              }
+            },
+            {
+              "id": "u10-l2-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « festival » en wolof ?",
+              "choices": [
+                "gis",
+                "woy",
+                "festiwal",
+                "ba ci kanam"
+              ],
+              "answer": "festiwal",
+              "vocab": {
+                "en": "festiwal",
+                "fr": "festival"
+              }
+            },
+            {
+              "id": "u10-l2-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « connaissance » en wolof ?",
+              "choices": [
+                "ba ci kanam",
+                "festiwal",
+                "dem",
+                "xam-xam"
+              ],
+              "answer": "xam-xam",
+              "vocab": {
+                "en": "xam-xam",
+                "fr": "connaissance"
+              }
+            },
+            {
+              "id": "u10-l2-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Le sabar est une danse. »",
+              "word_bank": [
+                "Sabar",
+                "la",
+                "fecc",
+                "dem",
+                "ba ci kanam"
+              ],
+              "answer": "Sabar fecc la.",
+              "vocab": {
+                "en": "Sabar fecc la.",
+                "fr": "Le sabar est une danse."
+              }
+            },
+            {
+              "id": "u10-l2-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Cette chanson est belle. »",
+              "word_bank": [
+                "bal",
+                "Woy",
+                "dafa",
+                "rafet",
+                "wi",
+                "dem"
+              ],
+              "answer": "Woy wi dafa rafet.",
+              "vocab": {
+                "en": "Woy wi dafa rafet.",
+                "fr": "Cette chanson est belle."
+              }
+            },
+            {
+              "id": "u10-l2-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « Le thé est prêt. »",
+              "word_bank": [
+                "ji",
+                "pare",
+                "dafa",
+                "fecc",
+                "Àttaya",
+                "gis"
+              ],
+              "answer": "Àttaya ji dafa pare.",
+              "vocab": {
+                "en": "Àttaya ji dafa pare.",
+                "fr": "Le thé est prêt."
+              }
+            },
+            {
+              "id": "u10-l2-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Je connais le wolof. »",
+              "word_bank": [
+                "Wolof",
+                "Xam",
+                "gis",
+                "dem",
+                "naa"
+              ],
+              "answer": "Xam naa Wolof.",
+              "vocab": {
+                "en": "Xam naa Wolof.",
+                "fr": "Je connais le wolof."
+              }
+            },
+            {
+              "id": "u10-l2-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Woy ___ dafa rafet",
+              "word_bank": [
+                "fecc",
+                "bal",
+                "waxtaan",
+                "wi"
+              ],
+              "answer": "wi"
+            }
+          ]
+        },
+        {
+          "id": "u10-l3",
+          "slug": "sorties",
+          "title": "Les sorties",
+          "exercises": [
+            {
+              "id": "u10-l3-ex1",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « ami » en wolof ?",
+              "choices": [
+                "xarit",
+                "sinemaa",
+                "waxtaan",
+                "misik"
+              ],
+              "answer": "xarit",
+              "vocab": {
+                "en": "xarit",
+                "fr": "ami"
+              }
+            },
+            {
+              "id": "u10-l3-ex2",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « aller » en wolof ?",
+              "choices": [
+                "fecc",
+                "festiwal",
+                "dem",
+                "woy"
+              ],
+              "answer": "dem",
+              "vocab": {
+                "en": "dem",
+                "fr": "aller"
+              }
+            },
+            {
+              "id": "u10-l3-ex3",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « voir » en wolof ?",
+              "choices": [
+                "misik",
+                "xam-xam",
+                "sinemaa",
+                "gis"
+              ],
+              "answer": "gis",
+              "vocab": {
+                "en": "gis",
+                "fr": "voir"
+              }
+            },
+            {
+              "id": "u10-l3-ex4",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « discuter » en wolof ?",
+              "choices": [
+                "gis",
+                "waxtaan",
+                "xarit",
+                "xam-xam"
+              ],
+              "answer": "waxtaan",
+              "vocab": {
+                "en": "waxtaan",
+                "fr": "discuter"
+              }
+            },
+            {
+              "id": "u10-l3-ex5",
+              "kind": "multiple_choice",
+              "prompt": "Comment dit-on « à bientôt » en wolof ?",
+              "choices": [
+                "woy",
+                "misik",
+                "xarit",
+                "ba ci kanam"
+              ],
+              "answer": "ba ci kanam",
+              "vocab": {
+                "en": "ba ci kanam",
+                "fr": "à bientôt"
+              }
+            },
+            {
+              "id": "u10-l3-ex6",
+              "kind": "translate",
+              "prompt": "Traduis : « Je vais voir mon ami. »",
+              "word_bank": [
+                "waxtaan",
+                "misik",
+                "Maa",
+                "sama",
+                "gis",
+                "xarit",
+                "dem",
+                "ngi"
+              ],
+              "answer": "Maa ngi dem gis sama xarit.",
+              "vocab": {
+                "en": "Maa ngi dem gis sama xarit.",
+                "fr": "Je vais voir mon ami."
+              }
+            },
+            {
+              "id": "u10-l3-ex7",
+              "kind": "translate",
+              "prompt": "Traduis : « Nous discutons. »",
+              "word_bank": [
+                "Nu",
+                "festiwal",
+                "waxtaan",
+                "ba ci kanam",
+                "ngi"
+              ],
+              "answer": "Nu ngi waxtaan.",
+              "vocab": {
+                "en": "Nu ngi waxtaan.",
+                "fr": "Nous discutons."
+              }
+            },
+            {
+              "id": "u10-l3-ex8",
+              "kind": "translate",
+              "prompt": "Traduis : « À bientôt ! »",
+              "word_bank": [
+                "woy",
+                "ci",
+                "festiwal",
+                "Ba",
+                "kanam"
+              ],
+              "answer": "Ba ci kanam !",
+              "vocab": {
+                "en": "Ba ci kanam !",
+                "fr": "À bientôt !"
+              }
+            },
+            {
+              "id": "u10-l3-ex9",
+              "kind": "translate",
+              "prompt": "Traduis : « Au revoir ! »",
+              "word_bank": [
+                "fecc",
+                "xarit",
+                "beneen",
+                "yoon",
+                "Ba"
+              ],
+              "answer": "Ba beneen yoon !",
+              "vocab": {
+                "en": "Ba beneen yoon !",
+                "fr": "Au revoir !"
+              }
+            },
+            {
+              "id": "u10-l3-ex10",
+              "kind": "fill_blank",
+              "prompt": "Complète la phrase : Ba ___ kanam",
+              "word_bank": [
+                "ci",
+                "bal",
+                "dem",
+                "gis"
+              ],
+              "answer": "ci"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

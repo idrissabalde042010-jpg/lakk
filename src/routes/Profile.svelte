@@ -7,7 +7,7 @@
   import MissionPolaroid from '../components/MissionPolaroid.svelte';
   import ErrorRadar from '../components/ErrorRadar.svelte';
   import { missionHistory } from '../lib/missions';
-  import { signUp, signIn, signOut, resetPassword, getProfile, updateProfile, type AuthUser } from '../lib/auth';
+  import { signUp, signIn, signOut, resetPassword, getProfile, updateProfile, updateLearnLang, type AuthUser } from '../lib/auth';
   import { AVATARS, DEFAULT_AVATAR, displayName } from '../lib/profile';
   import { getUserSegment, segmentLabel } from '../lib/segment';
   import { parseAge } from '../lib/age';
@@ -277,12 +277,16 @@
           authError = 'Âge requis (entre 5 et 120 ans).';
           return;
         }
-        await signUp({
+        const result = await signUp({
           email: authEmail,
           password: authPassword,
           firstName: regFirstName,
           age,
         });
+        // Session active : on propose le choix de la langue d'apprentissage.
+        if (!result.emailConfirmationRequired) {
+          app.requestLanguageChoice();
+        }
       }
       showAuth = false;
       authEmail = '';
@@ -640,7 +644,7 @@
       </div>
       <div class="lang-field">
         <label for="profile-learn-lang">{$_( 'profile.learn_language' )}</label>
-        <select id="profile-learn-lang" bind:value={p.learnLang} onchange={() => app.save()}>
+        <select id="profile-learn-lang" bind:value={p.learnLang} onchange={() => { app.setLearnLang(p.learnLang); void updateLearnLang(p.learnLang); }}>
           {#each LEARN_LANGUAGES as lang}
             <option value={lang.code} disabled={!lang.available}>
               {lang.name} {#if !lang.available}({$_( 'profile.lang_coming_soon' )}){/if}

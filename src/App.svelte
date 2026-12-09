@@ -20,6 +20,7 @@
   import { goBack } from './lib/navigation';
   import { maybeStartTour } from './lib/guidedTour';
   import { introSeen, markIntroSeen } from './lib/intro';
+  import { hasChosenLanguage, markLanguageChosen } from './lib/langPref';
   import { _ } from 'svelte-i18n';
   import {
     updaterState,
@@ -99,8 +100,28 @@
   });
   onDestroy(() => authSubscription?.unsubscribe());
 
+  // Après une inscription — ou une première connexion sans langue — on
+  // affiche l'écran de langue déjà existant, sans nouveau design.
+  $effect(() => {
+    if (authLoading || !authUser || showLanguageSelect) return;
+    if (app.languageChoicePending || (!hasChosenLanguage() && !authUser.learnLang)) {
+      showLanguageSelect = true;
+    }
+  });
+
+  // La langue enregistrée dans le compte Supabase suit l'utilisateur d'un
+  // appareil à l'autre.
+  $effect(() => {
+    const lang = authUser?.learnLang;
+    if (lang && app.profile.learnLang !== lang) {
+      app.setLearnLang(lang);
+    }
+  });
+
   function finishLanguageSelect(): void {
     showLanguageSelect = false;
+    app.clearLanguageChoice();
+    markLanguageChosen();
     // Si l'intro n'a pas été vue, on l'affiche ensuite
     if (!introSeen()) {
       app.openIntro();

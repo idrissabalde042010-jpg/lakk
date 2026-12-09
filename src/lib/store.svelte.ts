@@ -63,10 +63,17 @@ function loadState(): Persist {
       }
     }
 
+    // Migration : les progrès étaient enregistrés par `u-l` sans langue.
+    // On les rattache à l'anglais pour ne pas les mélanger avec le wolof.
+    const completed: Record<string, boolean> = {};
+    for (const [k, v] of Object.entries(parsed.completed ?? {})) {
+      completed[k.includes(':') ? k : `en:${k}`] = v;
+    }
+
     return {
       profile,
       cards: parsed.cards ?? {},
-      completed: parsed.completed ?? {},
+      completed,
       history: parsed.history ?? {},
       errors: Array.isArray(parsed.errors) ? parsed.errors : [],
     };
@@ -92,6 +99,19 @@ class AppState {
   course = $state<CourseData>(defaultCourse);
   engine = $state<Engine>(isTauri ? 'rust' : 'typescript');
   stats = $state<NativeStats | null>(null);
+
+  /** L'utilisateur vient de créer un compte : on lui demande sa langue. */
+  languageChoicePending = $state(false);
+
+  /** Ouvre l'écran de choix de langue (après une inscription). */
+  requestLanguageChoice(): void {
+    this.languageChoicePending = true;
+  }
+
+  /** L'utilisateur a choisi sa langue : on ferme la demande. */
+  clearLanguageChoice(): void {
+    this.languageChoicePending = false;
+  }
 
   save(): void {
     try {
@@ -122,22 +142,40 @@ class AppState {
   /** Charge le contenu pour les langues du profil. */
   async loadContent(): Promise<void> {
     const { uiLang, learnLang } = this.data.profile;
-    if (isTauri) {
-      // En Tauri, on essaie d'abord le Rust, sinon fallback dynamique
+
+    // Le cœur Rust n'embarque que le cours d'anglais (`fr-en`). Pour le wolof
+    // (ou toute autre langue), on charge le JSON via le bundle TypeScript,
+    // y compris dans l'application Tauri.
+    if (isTauri && learnLang === 'en') {
       const [course, stats] = await Promise.all([nativeCourse(), nativeStats()]);
       if (course && course.units?.length) {
         this.course = course;
         this.engine = 'rust';
-      } else {
-        this.course = await loadCourse(uiLang, learnLang);
-        this.engine = 'typescript';
+        if (stats) this.stats = stats;
+        return;
       }
-      if (stats) this.stats = stats;
-    } else {
-      // Sur le web : chargement dynamique selon les langues
-      this.course = await loadCourse(uiLang, learnLang);
-      this.engine = 'typescript';
     }
+
+    this.engine = 'typescript';
+    this.course = await loadCourse(uiLang, learnLang);
+    this.stats = this.computeStats(this.course);
+  }
+
+  /** Statistiques locales d'un cours (remplace `course_stats` de Rust hors Tauri). */
+  private computeStats(course: CourseData): NativeStats {
+    let lessons = 0;
+    let exercises = 0;
+    const words = new Set<string>();
+    for (const unit of course.units) {
+      lessons += unit.lessons.length;
+      for (const lesson of unit.lessons) {
+        exercises += lesson.exercises.length;
+        for (const ex of lesson.exercises) {
+          if (ex.vocab?.en) words.add(ex.vocab.en.toLowerCase());
+        }
+      }
+    }
+    return { units: course.units.length, lessons, exercises, words: words.size };
   }
 
   /** Charge le contenu et les statistiques depuis `lakk-core` (Rust). */
@@ -163,7 +201,9 @@ class AppState {
   }
 
   key(u: number, l: number): string {
-    return `${u}-${l}`;
+    // La progression est séparée par langue : une leçon terminée en anglais
+    // ne doit pas débloquer la même leçon en wolof.
+    return `${this.data.profile.learnLang}:${u}-${l}`;
   }
 
   isCompleted(u: number, l: number): boolean {
