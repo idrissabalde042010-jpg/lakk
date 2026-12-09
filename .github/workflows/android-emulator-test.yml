@@ -69,13 +69,13 @@ jobs:
           profile: pixel_4
           disable-animations: true
           force-avd-creation: false
-        script: |
-          adb wait-for-device
-          adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
-          sleep 30
-          adb shell screencap -p /sdcard/screen.png
-          adb pull /sdcard/screen.png screen.png
-          adb logcat -d > logcat.txt
+          script: |
+            adb wait-for-device
+            adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
+            sleep 30
+            adb shell screencap -p /sdcard/screen.png
+            adb pull /sdcard/screen.png screen.png
+            adb logcat -d > logcat.txt
 
       - name: Uploader les artefacts de test
         if: always()
