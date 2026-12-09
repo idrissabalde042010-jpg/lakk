@@ -23,6 +23,47 @@
   </head>
   <body>
     <div id="app"></div>
+    <script>
+      (function () {
+        var panel = document.createElement('div');
+        panel.style.position = 'fixed';
+        panel.style.top = '0';
+        panel.style.left = '0';
+        panel.style.right = '0';
+        panel.style.background = '#d00';
+        panel.style.color = '#fff';
+        panel.style.fontFamily = 'monospace';
+        panel.style.fontSize = '16px';
+        panel.style.lineHeight = '1.4';
+        panel.style.padding = '8px';
+        panel.style.zIndex = '999999';
+        panel.style.display = 'none';
+        panel.style.overflow = 'auto';
+        panel.style.maxHeight = '40vh';
+        document.documentElement.insertBefore(panel, document.documentElement.firstChild);
+
+        function show(msg) {
+          panel.style.display = 'block';
+          var line = document.createElement('div');
+          line.textContent = msg;
+          panel.appendChild(line);
+          console.error('[DIAG] ' + msg);
+        }
+
+        window.onerror = function (msg, url, line, col, error) {
+          var m = 'ONERROR: ' + msg + ' at ' + url + ':' + line + ':' + col;
+          if (error && error.stack) m += '\n' + error.stack.split('\n').slice(0, 5).join('\n');
+          show(m);
+          return true;
+        };
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var m = 'UNHANDLED REJECTION: ' + (ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason));
+          if (ev.reason && ev.reason.stack) m += '\n' + ev.reason.stack.split('\n').slice(0, 5).join('\n');
+          show(m);
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
