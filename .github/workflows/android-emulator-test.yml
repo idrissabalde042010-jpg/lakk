@@ -129,9 +129,8 @@ jobs:
           script: |
             adb wait-for-device
             adb install -r lakk.apk
-            PACKAGE="sn.lakk.app"
-            echo "Lancement du package : $PACKAGE"
-            adb shell monkey -p "$PACKAGE" 1
+            echo "Lancement du package : sn.lakk.app"
+            adb shell monkey -p sn.lakk.app 1
             sleep 10
             adb shell screencap -p /sdcard/s10.png && adb pull /sdcard/s10.png screen-10s.png
             sleep 20
