@@ -141,11 +141,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
-          if ! gh release view "$TAG" > /dev/null 2>&1; then
-            gh release create "$TAG" --title "Lakk $TAG" --notes "Build Android." || true
-          fi
+          # La Release est créée en parallèle par release-app.yml (Linux) sur le même tag v*.
+          # Android et Linux partagent la même Release ; ne surtout pas la marquer pre-release
+          # (latest.json doit rester accessible pour l'auto-update Linux).
+          # Attendre que la Release existe (quel que soit le workflow qui l'a créée).
           for i in $(seq 1 30); do
             gh release view "$TAG" > /dev/null 2>&1 && break
             sleep 10
           done
+          # Créer si elle n'existe toujours pas (idempotent : || true si déjà créée par release-app)
+          gh release create "$TAG" --title "Lakk $TAG" --notes "Build Android." 2>/dev/null || true
+          # Attendre à nouveau au cas où la création venait de se terminer
+          for i in $(seq 1 30); do
+            gh release view "$TAG" > /dev/null 2>&1 && break
+            sleep 10
+          done
+          gh release view "$TAG" > /dev/null 2>&1 || { echo "::error::Release $TAG introuvable après attente"; exit 1; }
           gh release upload "$TAG" lakk.apk --clobber
