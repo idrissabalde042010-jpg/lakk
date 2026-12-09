@@ -115,6 +115,9 @@ jobs:
       - name: Installer les dépendances frontend
         run: pnpm install --frozen-lockfile
 
+      - name: Construire le frontend
+        run: pnpm build
+
       - name: Générer le projet Android
         run: pnpm tauri android init --ci --skip-targets-install
 
