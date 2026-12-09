@@ -40,32 +40,46 @@ jobs:
 
       - name: Installer plateforme + NDK
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-
+          set -uo pipefail
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          SDK="${ANDROID_SDK_ROOT}"
           LIST=$(sdkmanager --list 2>/dev/null || true)
 
-          # Plateforme : la plus récente réellement publiée
-          PLATFORM=$(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' \
-            | sed 's/.*android-//' | sort -n | uniq | tail -n1)
-          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android disponible"; exit 1; }
+          # 1) Plateforme déjà présente sur le runner (la plus récente)
+          PLATFORM=""
+          for d in "$SDK"/platforms/android-*; do
+            [ -d "$d" ] || continue
+            n="${d##*/android-}"
+            case "$n" in ''|*[!0-9]*) continue;; esac
+            if [ -z "$PLATFORM" ] || [ "$n" -gt "$PLATFORM" ]; then PLATFORM="$n"; fi
+          done
 
-          # Build-tools : la plus récente
-          BUILD_TOOLS=$(echo "$LIST" | grep -oE 'build-tools;[0-9]+\.[0-9]+\.[0-9]+' \
-            | sed 's/.*;//' | sort -V | uniq | tail -n1)
-          test -n "$BUILD_TOOLS" || { echo "::error::Aucun build-tools disponible"; exit 1; }
-
-          # NDK : on privilégie une 27.x (validée avec Tauri 2), sinon la plus récente
-          NDK=$(echo "$LIST" | grep -oE 'ndk;27\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -V | tail -n1)
-          if [ -z "$NDK" ]; then
-            NDK=$(echo "$LIST" | grep -oE 'ndk;[0-9]+\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -V | tail -n1)
+          # 2) Sinon, essayer les plateformes publiées de la plus récente à la plus ancienne
+          if [ -z "$PLATFORM" ]; then
+            for n in $(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' | sed 's/.*android-//' | sort -rn | uniq); do
+              echo "Tentative plateforme android-$n"
+              if sdkmanager --install "platforms;android-$n" > /dev/null 2>&1; then PLATFORM="$n"; break; fi
+            done
           fi
-          test -n "$NDK" || { echo "::error::Aucun NDK disponible"; exit 1; }
+          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android installable"; exit 1; }
 
-          echo "Cibles -> platform=$PLATFORM build-tools=$BUILD_TOOLS ndk=$NDK"
-          sdkmanager --install "platforms;android-$PLATFORM" "build-tools;$BUILD_TOOLS" "ndk;$NDK"
+          # 3) NDK 27.x si déjà là, sinon installation (27.x prioritaire)
+          NDK=""
+          for d in "$SDK"/ndk/27.*; do
+            [ -d "$d" ] || continue
+            NDK="${d##*/}"; break
+          done
+          if [ -z "$NDK" ]; then
+            for v in $(echo "$LIST" | grep -oE 'ndk;(27|28)\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -rV | uniq); do
+              echo "Tentative NDK $v"
+              if sdkmanager --install "ndk;$v" > /dev/null 2>&1; then NDK="$v"; break; fi
+            done
+          fi
+          test -n "$NDK" || { echo "::error::Aucun NDK installable"; exit 1; }
 
+          echo "Cibles -> platform=android-$PLATFORM ndk=$NDK"
           echo "ANDROID_PLATFORM=$PLATFORM" >> "$GITHUB_ENV"
-          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/$NDK" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$SDK/ndk/$NDK" >> "$GITHUB_ENV"
 
       - name: Vérifier les secrets de signature
         env:
