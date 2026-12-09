@@ -1,0 +1,117 @@
+name: Android emulator test
+
+# Test manuel sur émulateur Android (workflow_dispatch uniquement, pas de Release).
+# Construit l'APK (cible x86_64 pour l'émulateur), lance un émulateur Android avec KVM,
+# installe l'APK, attend 30 s, puis enregistre une capture d'écran et le logcat
+# en artifact. Aucun tag n'est poussé, aucune Release n'est créée.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator-test:
+    name: Test émulateur Android
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installer pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Installer les dépendances frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Construire le frontend
+        run: pnpm build
+
+      - name: Installer Rust + cibles Android (y compris x86_64 pour l'émulateur)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+
+      - name: Initialiser le projet Android
+        run: CI=1 pnpm tauri android init --ci --skip-targets-install
+
+      - name: Installer Android SDK command-line tools
+        run: |
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          cd "$HOME/android-sdk/cmdline-tools"
+          curl -L --fail --retry 3 -o cmdline-tools.zip \
+            https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q -o cmdline-tools.zip
+          mv cmdline-tools latest
+          cd ..
+          echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> "$GITHUB_ENV"
+          echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$HOME/android-sdk/emulator" >> "$GITHUB_PATH"
+          echo "$HOME/android-sdk/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Installer composants SDK (platform, emulator, système x86_64, NDK)
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "emulator" "platforms;android-30" "system-images;android-30;google_apis;x86_64" "ndk;27.2.12479018"
+          NDK_PATH=$(find "$ANDROID_HOME/ndk" -maxdepth 1 -mindepth 1 -type d | head -1)
+          echo "NDK_HOME=$NDK_PATH" >> "$GITHUB_ENV"
+          echo "NDK : $NDK_PATH"
+
+      - name: Activer KVM pour l'émulateur
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Compiler l'APK pour émulateur (x86_64)
+        run: |
+          CI=1 pnpm tauri android build --ci --target x86_64
+          APK=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -1)
+          test -n "$APK" || { echo "::error::Aucun APK produit"; exit 1; }
+          cp "$APK" lakk.apk
+          ls -lh lakk.apk
+
+      - name: Tester sur émulateur Android (capture + logcat)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          disable-animations: true
+          force-avd-creation: false
+          script: |
+            adb wait-for-device
+            adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
+            sleep 30
+            adb shell screencap -p /sdcard/screen.png
+            adb pull /sdcard/screen.png screen.png
+            adb logcat -d > logcat.txt
+
+      - name: Uploader les artefacts de test
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator-test
+          path: |
+            screen.png
+            logcat.txt
+          retention-days: 3
