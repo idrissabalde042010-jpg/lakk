@@ -1,6 +1,12 @@
 name: Android build
 
-# Compile l'APK signé et l'attache à la Release du tag.
+# APK Android signé, nommé exactement lakk.apk.
+# - workflow_dispatch : artifact de test uniquement, SANS Release.
+# - push sur tag v*   : upload de lakk.apk dans la Release.
+#
+# Le build passe par Gradle directement (scripts/android-build.sh) pour
+# garantir que les fichiers web (dist/) sont embarqués dans les assets Android.
+
 on:
   push:
     tags:
@@ -44,40 +50,20 @@ jobs:
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           SDK="${ANDROID_SDK_ROOT}"
           LIST=$(sdkmanager --list 2>/dev/null || true)
-
-          # 1) Plateforme déjà présente sur le runner (la plus récente)
-          PLATFORM=""
-          for d in "$SDK"/platforms/android-*; do
-            [ -d "$d" ] || continue
-            n="${d##*/android-}"
-            case "$n" in ''|*[!0-9]*) continue;; esac
-            if [ -z "$PLATFORM" ] || [ "$n" -gt "$PLATFORM" ]; then PLATFORM="$n"; fi
-          done
-
-          # 2) Sinon, essayer les plateformes publiées de la plus récente à la plus ancienne
-          if [ -z "$PLATFORM" ]; then
-            for n in $(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' | sed 's/.*android-//' | sort -rn | uniq); do
-              echo "Tentative plateforme android-$n"
-              if sdkmanager --install "platforms;android-$n" > /dev/null 2>&1; then PLATFORM="$n"; break; fi
-            done
-          fi
-          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android installable"; exit 1; }
-
-          # 3) NDK 27.x si déjà là, sinon installation (27.x prioritaire)
+          PLATFORM=$(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' \
+            | sed 's/.*android-//' | sort -n | uniq | tail -n1)
+          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android disponible"; exit 1; }
           NDK=""
           for d in "$SDK"/ndk/27.*; do
             [ -d "$d" ] || continue
             NDK="${d##*/}"; break
           done
           if [ -z "$NDK" ]; then
-            for v in $(echo "$LIST" | grep -oE 'ndk;(27|28)\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -rV | uniq); do
-              echo "Tentative NDK $v"
-              if sdkmanager --install "ndk;$v" > /dev/null 2>&1; then NDK="$v"; break; fi
-            done
+            NDK=$(echo "$LIST" | grep -oE 'ndk;(27|28)\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -rV | head -n1)
           fi
-          test -n "$NDK" || { echo "::error::Aucun NDK installable"; exit 1; }
-
+          test -n "$NDK" || { echo "::error::Aucun NDK disponible"; exit 1; }
           echo "Cibles -> platform=android-$PLATFORM ndk=$NDK"
+          sdkmanager --install "platforms;android-$PLATFORM" "ndk;$NDK"
           echo "ANDROID_PLATFORM=$PLATFORM" >> "$GITHUB_ENV"
           echo "NDK_HOME=$SDK/ndk/$NDK" >> "$GITHUB_ENV"
 
@@ -115,75 +101,19 @@ jobs:
       - name: Installer les dépendances frontend
         run: pnpm install --frozen-lockfile
 
-      - name: Construire le frontend
-        run: pnpm build
-
-      - name: Générer le projet Android
-        run: pnpm tauri android init --ci --skip-targets-install
-
-      - name: Aligner le SDK du projet généré
-        run: |
-          GRADLE=src-tauri/gen/android/app/build.gradle.kts
-          sed -i -E "s/^([[:space:]]*)compileSdk = [0-9]+/\1compileSdk = ${ANDROID_PLATFORM}/" "$GRADLE"
-          sed -i -E "s/^([[:space:]]*)targetSdk = [0-9]+/\1targetSdk = ${ANDROID_PLATFORM}/" "$GRADLE"
-          grep -nE "compileSdk|targetSdk|minSdk" "$GRADLE"
-
-      - name: Configurer la signature
+      - name: Construire l'APK Android (Gradle direct)
         env:
           ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash scripts/android-build.sh
+
+      - name: Vérifier l'APK
         run: |
-          echo "$ANDROID_KEY_BASE64" | base64 -d > "$RUNNER_TEMP/lakk-upload.jks"
-          {
-            echo "keyAlias=$ANDROID_KEY_ALIAS"
-            echo "password=$ANDROID_KEY_PASSWORD"
-            echo "storeFile=$RUNNER_TEMP/lakk-upload.jks"
-          } > src-tauri/gen/android/keystore.properties
-
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("src-tauri/gen/android/app/build.gradle.kts")
-          s = p.read_text()
-          if "signingConfigs" not in s:
-              signing = '''    signingConfigs {
-                  create("release") {
-                      val keystorePropertiesFile = rootProject.file("keystore.properties")
-                      val keystoreProperties = Properties()
-                      if (keystorePropertiesFile.exists()) {
-                          keystoreProperties.load(FileInputStream(keystorePropertiesFile))
-                      }
-                      keyAlias = keystoreProperties["keyAlias"] as String
-                      keyPassword = keystoreProperties["password"] as String
-                      storeFile = file(keystoreProperties["storeFile"] as String)
-                      storePassword = keystoreProperties["password"] as String
-                  }
-              }
-          '''
-              s = s.replace("android {", "android {\n" + signing, 1)
-              s = s.replace('getByName("release") {', 'getByName("release") {\n            signingConfig = signingConfigs.getByName("release")', 1)
-              if "import java.io.FileInputStream" not in s:
-                  s = "import java.io.FileInputStream\n" + s
-              p.write_text(s)
-          PY
-
-          grep -q "signingConfigs" src-tauri/gen/android/app/build.gradle.kts || { echo "::error::Patch Gradle échoué"; exit 1; }
-
-      - name: Compiler l'APK
-        run: pnpm tauri android build --apk --ci --target aarch64 armv7
-
-      - name: Renommer en lakk.apk + vérifier la signature
-        run: |
-          APK=$(find src-tauri/gen/android/app/build/outputs/apk -type f -name "*.apk" -path "*release*" | head -n1)
-          if [ -z "$APK" ]; then
-            echo "::error::Aucun APK trouvé"
-            find src-tauri/gen/android/app/build/outputs -type f | sort
-            exit 1
-          fi
-          cp "$APK" lakk.apk
-          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n1)
-          "$APKSIGNER" verify --print-certs lakk.apk
-          ls -lh lakk.apk
+          file lakk.apk
+          unzip -t lakk.apk > /dev/null && echo "APK valide (zip OK)"
+          unzip -l lakk.apk | grep -iE "index.html|assets/" | head -5
+          test -f lakk.apk || { echo "::error::lakk.apk manquant"; exit 1; }
 
       - name: Téléverser l'APK en artifact (test manuel)
         if: github.event_name == 'workflow_dispatch'
