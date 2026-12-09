@@ -15,6 +15,7 @@ Lien : [[01-Projects/Lakk]]
 | Site vitrine | `.github/workflows/deploy-site.yml` | `push` sur `main` (ou manuel) | `landing.html` → `index.html` + `app.js`, `styles.css`, `assets/`, favicons publiés sur la branche `gh-pages` |
 | Release app | `.github/workflows/release-app.yml` | `push` d'un tag `v*` | Compile Tauri Linux, publie AppImage + `.deb`, `latest.json` et les `.sig` |
 | APK Android | `.github/workflows/android-build.yml` | `workflow_dispatch` (test) ou tag `v*` | Manuel : APK signé en artifact 14 jours, sans Release. Tag : `lakk.apk` attaché à la Release |
+| IPA iOS (non signé) | `.github/workflows/ios-build.yml` | `workflow_dispatch` (test) ou tag `v*` | Manuel : IPA non signé `lakk.ipa` en artifact 14 jours, sans Release. Tag : `lakk.ipa` attaché à la Release |
 | Auto-update | `src-tauri/tauri.conf.json` → `plugins.updater` | Au démarrage de l'app | Lit `https://github.com/idrissabalde042010-jpg/lakk/releases/latest/download/latest.json` |
 
 ## Mettre à jour le site
@@ -76,6 +77,13 @@ gh secret set ANDROID_KEY_ALIAS --body lakk
 ```
 
 ⚠️ Sauvegarder le `.jks` + son mot de passe hors du dépôt : sans lui, plus de mise à jour possible pour le même `applicationId` (`sn.lakk.app`).
+
+## iOS (IPA non signé)
+
+1. Tester sans publier : GitHub → **Actions** → *iOS build* → **Run workflow**. L'IPA non signé est téléchargeable dans les **artifacts** du run (`lakk-ipa`, 14 jours). Aucune Release n'est créée.
+2. Publier : pousser un tag `v*`. Le workflow compile et attache `lakk.ipa` à la Release, ce qui active le lien du site (`releases/latest/download/lakk.ipa`).
+3. Aucun compte développeur Apple requis : l'IPA est non signé. Le binaire Rust est compilé pour `aarch64-apple-ios` (`cargo build --target aarch64-apple-ios --release`), puis le bundle `Lakk.app` est assemblé à la main (`scripts/ios-build.sh` : Info.plist, PkgInfo, binaire, icône) et zippé en `.ipa` (dossier `Payload`).
+4. Sur macOS runner, `sed -i ''` (BSD sed) est utilisé pour injecter la version dans l'Info.plist.
 
 ## Bon à savoir
 
