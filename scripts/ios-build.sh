@@ -39,7 +39,7 @@ cat > "$BUILD_DIR/Payload/Lakk.app/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
-sed -i "s/__VERSION__/$VERSION/" "$BUILD_DIR/Payload/Lakk.app/Info.plist"
+sed -i '' "s/__VERSION__/$VERSION/" "$BUILD_DIR/Payload/Lakk.app/Info.plist"
 
 # PkgInfo
 printf 'APPL????' > "$BUILD_DIR/Payload/Lakk.app/PkgInfo"
