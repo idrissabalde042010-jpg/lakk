@@ -12,7 +12,7 @@ export default defineConfig({
     strictPort: true,
     watch: { ignored: ['**/src-tauri/**'] },
   },
-  build: { target: 'es2021' },
+  build: { target: ['es2019', 'chrome61', 'safari13'] },
   // Les variables PUBLIC_ sont exposées au client (Supabase).
   envPrefix: ['VITE_', 'PUBLIC_'],
   // Évite les imports dynamiques top-level qui peuvent bloquer le démarrage
