@@ -114,7 +114,7 @@ jobs:
 
       - name: Version WebView
         run: |
-          adb shell dumpsys package com.google.android.webview | grep versionName > webview-version.txt
+          adb shell dumpsys package com.google.android.webview | grep versionName > webview-version.txt 2>&1 || echo "WebView non trouvé sur cet émulateur" > webview-version.txt
           cat webview-version.txt
 
       - name: Tester sur émulateur Android (captures + logcat)
