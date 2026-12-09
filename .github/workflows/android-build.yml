@@ -41,8 +41,31 @@ jobs:
       - name: Installer plateforme + NDK
         run: |
           yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.2.12479018"
-          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+          LIST=$(sdkmanager --list 2>/dev/null || true)
+
+          # Plateforme : la plus récente réellement publiée
+          PLATFORM=$(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' \
+            | sed 's/.*android-//' | sort -n | uniq | tail -n1)
+          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android disponible"; exit 1; }
+
+          # Build-tools : la plus récente
+          BUILD_TOOLS=$(echo "$LIST" | grep -oE 'build-tools;[0-9]+\.[0-9]+\.[0-9]+' \
+            | sed 's/.*;//' | sort -V | uniq | tail -n1)
+          test -n "$BUILD_TOOLS" || { echo "::error::Aucun build-tools disponible"; exit 1; }
+
+          # NDK : on privilégie une 27.x (validée avec Tauri 2), sinon la plus récente
+          NDK=$(echo "$LIST" | grep -oE 'ndk;27\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -V | tail -n1)
+          if [ -z "$NDK" ]; then
+            NDK=$(echo "$LIST" | grep -oE 'ndk;[0-9]+\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -V | tail -n1)
+          fi
+          test -n "$NDK" || { echo "::error::Aucun NDK disponible"; exit 1; }
+
+          echo "Cibles -> platform=$PLATFORM build-tools=$BUILD_TOOLS ndk=$NDK"
+          sdkmanager --install "platforms;android-$PLATFORM" "build-tools;$BUILD_TOOLS" "ndk;$NDK"
+
+          echo "ANDROID_PLATFORM=$PLATFORM" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/$NDK" >> "$GITHUB_ENV"
 
       - name: Vérifier les secrets de signature
         env:
@@ -80,6 +103,13 @@ jobs:
 
       - name: Générer le projet Android
         run: pnpm tauri android init --ci --skip-targets-install
+
+      - name: Aligner le SDK du projet généré
+        run: |
+          GRADLE=src-tauri/gen/android/app/build.gradle.kts
+          sed -i -E "s/^([[:space:]]*)compileSdk = [0-9]+/\1compileSdk = ${ANDROID_PLATFORM}/" "$GRADLE"
+          sed -i -E "s/^([[:space:]]*)targetSdk = [0-9]+/\1targetSdk = ${ANDROID_PLATFORM}/" "$GRADLE"
+          grep -nE "compileSdk|targetSdk|minSdk" "$GRADLE"
 
       - name: Configurer la signature
         env:
