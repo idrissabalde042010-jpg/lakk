@@ -98,7 +98,7 @@
           <div class="hero-copy">
             <p class="eyebrow">
               <span class="dot" aria-hidden="true"></span>
-              Application libre · Linux · v0.1.4
+              Application libre · <span id="hero-os">Linux</span> · v0.1.4
             </p>
 
             <h1>L'anglais <br /><span class="hl">pousse</span> ici.</h1>
@@ -112,13 +112,16 @@
             <div class="hero-cta">
               <a
                 class="btn btn--primary"
+                id="hero-download"
                 href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
               >
-                Télécharger pour Linux
+                <span id="hero-download-label">Télécharger pour Linux</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
               </a>
               <a class="btn btn--ghost" href="#interieur">Voir l'intérieur</a>
             </div>
+
+            <p class="dl-hint" id="download-hint" hidden></p>
 
             <ul class="hero-facts">
               <li>Compte gratuit</li>
@@ -381,8 +384,21 @@
             </p>
 
             <div class="dl-list">
+              <a class="dl" id="smart-download" href="https://github.com/idrissabalde042010-jpg/lakk/releases" hidden>
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+                </span>
+                <span class="dl-body">
+                  <strong id="smart-download-title">Télécharger</strong>
+                  <span id="smart-download-sub">Dernière version</span>
+                </span>
+                <span class="dl-go" aria-hidden="true">↗</span>
+              </a>
+
               <a
                 class="dl"
+                data-os="linux"
+                id="linux-appimage"
                 href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
               >
                 <span class="dl-ico" aria-hidden="true">
@@ -397,6 +413,8 @@
 
               <a
                 class="dl"
+                data-os="linux"
+                id="linux-deb"
                 href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.deb"
               >
                 <span class="dl-ico" aria-hidden="true">
@@ -422,7 +440,7 @@
             </div>
           </div>
 
-          <div class="terminal-wrap">
+          <div class="terminal-wrap" id="linux-terminal">
             <div class="terminal">
               <div class="term-bar">
                 <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -550,9 +568,10 @@
           <div class="final-cta">
             <a
               class="btn btn--primary btn--lg"
+              id="final-download"
               href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
             >
-              Télécharger Lakk
+              <span id="final-download-label">Télécharger Lakk</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
             </a>
             <a class="btn btn--ghost btn--lg" href="https://github.com/idrissabalde042010-jpg/lakk">Voir le code</a>

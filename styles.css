@@ -411,6 +411,20 @@ code {
   margin: 2rem 0 1.7rem;
 }
 
+.dl-hint {
+  margin: -0.9rem 0 1.2rem;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dl[hidden],
+.dl-hint[hidden],
+.terminal-wrap[hidden] {
+  display: none;
+}
+
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
