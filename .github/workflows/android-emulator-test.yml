@@ -119,7 +119,7 @@ jobs:
 
       - name: Démarrer l'émulateur API 30 et attendre le boot (max 10 min)
         run: |
-          emulator -avd avd_api30 -no-snapshot -no-window -gpu swiftshader_indirect > emulator-api30.log 2>&1 &
+          emulator -avd avd_api30 -no-snapshot -no-window -no-accel > emulator-api30.log 2>&1 &
           EMU_PID=$!
           echo "Emulator PID: $EMU_PID"
           for i in $(seq 1 120); do
@@ -282,7 +282,7 @@ jobs:
 
       - name: Démarrer l'émulateur API 34 et attendre le boot (max 10 min)
         run: |
-          emulator -avd avd_api34 -no-snapshot -no-window -gpu swiftshader_indirect > emulator-api34.log 2>&1 &
+          emulator -avd avd_api34 -no-snapshot -no-window -no-accel > emulator-api34.log 2>&1 &
           EMU_PID=$!
           echo "Emulator PID: $EMU_PID"
           for i in $(seq 1 120); do
