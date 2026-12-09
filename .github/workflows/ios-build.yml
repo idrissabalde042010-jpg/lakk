@@ -1,0 +1,92 @@
+name: iOS build
+
+# IPA iOS NON SIGNÉ, nommé exactement lakk.ipa.
+# - workflow_dispatch : artifact de test uniquement, SANS Release.
+# - push sur tag v*   : upload de lakk.ipa dans la Release.
+#
+# Aucun compte développeur Apple n'est requis : l'IPA est non signé.
+# Le CLI Tauri v2 n'a pas de sous-commande 'ios', donc le binaire Rust est
+# compilé pour aarch64-apple-ios et le bundle .app est assemblé à la main
+# (scripts/ios-build.sh), puis zippé en .ipa (dossier Payload).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    name: IPA iOS (non signé)
+    runs-on: macos-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js + pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Installer pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Installer les dépendances frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Construire le frontend
+        run: pnpm build
+
+      - name: Installer Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Ajouter la cible iOS
+        run: rustup target add aarch64-apple-ios
+
+      - name: Compiler le binaire Rust pour iOS (release)
+        working-directory: src-tauri
+        run: cargo build --target aarch64-apple-ios --release
+
+      - name: Assembler le bundle Lakk.app + IPA (non signé)
+        run: bash scripts/ios-build.sh
+
+      - name: Vérifier l'IPA
+        run: |
+          file lakk.ipa
+          unzip -t lakk.ipa > /dev/null && echo "IPA valide"
+          unzip -l lakk.ipa | head -20
+          test -f lakk.ipa || { echo "::error::lakk.ipa manquant"; exit 1; }
+
+      - name: Téléverser l'IPA en artifact (test manuel)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lakk-ipa
+          path: lakk.ipa
+          retention-days: 14
+
+      - name: Publier l'IPA dans la Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --title "Lakk $TAG" --notes "Build iOS (non signé)." || true
+          fi
+          for i in $(seq 1 30); do
+            gh release view "$TAG" > /dev/null 2>&1 && break
+            sleep 10
+          done
+          gh release upload "$TAG" lakk.ipa --clobber
