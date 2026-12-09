@@ -1,8 +1,9 @@
 name: Android emulator test
 
 # Test manuel sur émulateur Android (workflow_dispatch uniquement, pas de Release).
-# Construit l'APK (cible x86_64 pour l'émulateur), l'installe sur un émulateur,
-# attend 30 s, puis enregistre une capture d'écran et le logcat en artifact.
+# Construit l'APK (cible x86_64 pour l'émulateur), lance un émulateur Android,
+# installe l'APK, attend 30 s, puis enregistre une capture d'écran et le logcat
+# en artifact. Aucun tag n'est poussé, aucune Release n'est créée.
 
 on:
   workflow_dispatch:
@@ -62,8 +63,8 @@ jobs:
           echo "ANDROID_HOME=$HOME/android-sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$HOME/android-sdk" >> "$GITHUB_ENV"
           echo "$HOME/android-sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$HOME/android-sdk/emulator" >> "$GITHUB_PATH"
           echo "$HOME/android-sdk/platform-tools" >> "$GITHUB_PATH"
-          echo "SDK installé : $(which sdkmanager)"
 
       - name: Installer composants SDK (platform, emulator, système x86_64, NDK)
         run: |
@@ -81,21 +82,44 @@ jobs:
           cp "$APK" lakk.apk
           ls -lh lakk.apk
 
-      - name: Tester sur émulateur Android (capture + logcat)
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          arch: x86_64
-          profile: pixel_4
-          disable-animations: true
-          force-avd-creation: false
-          script: |
-            adb wait-for-device
-            adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
-            sleep 30
-            adb shell screencap -p /sdcard/screen.png
-            adb pull /sdcard/screen.png screen.png
-            adb logcat -d > logcat.txt
+      - name: Créer l'AVD Android
+        run: |
+          echo "no" | avdmanager create avd -n test_avd \
+            -k "system-images;android-30;google_apis;x86_64" \
+            -d pixel_4 2>&1 || true
+          avdmanager list avd
+
+      - name: Démarrer l'émulateur et attendre le boot (max 10 min)
+        run: |
+          emulator -avd test_avd -no-snapshot -no-window -gpu swiftshader_indirect > emulator.log 2>&1 &
+          EMULATOR_PID=$!
+          echo "Emulator PID: $EMULATOR_PID"
+          for i in $(seq 1 120); do
+            if adb shell getprop sys.boot_completed 2>/dev/null | grep -q "1"; then
+              echo "Emulator booted successfully after $((i * 5))s"
+              break
+            fi
+            if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
+              echo "::error::Emulator process died"
+              cat emulator.log
+              exit 1
+            fi
+            sleep 5
+          done
+          adb wait-for-device
+          echo "Emulator ready"
+
+      - name: Installer l'APK, capturer écran et logcat (30 s d'attente)
+        run: |
+          adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
+          sleep 30
+          adb shell screencap -p /sdcard/screen.png
+          adb pull /sdcard/screen.png screen.png
+          adb logcat -d > logcat.txt
+          echo "=== ÉCRAN ==="
+          ls -lh screen.png 2>/dev/null || echo "screen.png manquant"
+          echo "=== LOGCAT (dernières lignes) ==="
+          tail -20 logcat.txt 2>/dev/null || echo "logcat.txt manquant"
 
       - name: Uploader les artefacts de test
         if: always()
