@@ -27,10 +27,25 @@ echo "APK Tauri : $TAURI_APK"
 echo "=== 4. Renommer en lakk.apk ==="
 cp "$TAURI_APK" "$GITHUB_WORKSPACE/lakk.apk"
 
-echo "=== 5. Vérifier la signature ==="
+echo "=== 5. Signer l'APK (secrets Android) ==="
+test -n "${ANDROID_KEY_BASE64:-}" || { echo "::error::Secret ANDROID_KEY_BASE64 manquant"; exit 1; }
+test -n "${ANDROID_KEY_ALIAS:-}" || { echo "::error::Secret ANDROID_KEY_ALIAS manquant"; exit 1; }
+test -n "${ANDROID_KEY_PASSWORD:-}" || { echo "::error::Secret ANDROID_KEY_PASSWORD manquant"; exit 1; }
+echo "$ANDROID_KEY_BASE64" | base64 -d > "$RUNNER_TEMP/lakk-upload.jks"
 APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n1)
 test -n "$APKSIGNER" || { echo "::error::apksigner introuvable"; exit 1; }
-"$APKSIGNER" verify --print-certs "$GITHUB_WORKSPACE/lakk.apk" || { echo "::error::Signature invalide"; exit 1; }
+"$APKSIGNER" sign \
+  --ks "$RUNNER_TEMP/lakk-upload.jks" \
+  --ks-key-alias "$ANDROID_KEY_ALIAS" \
+  --ks-pass "pass:$ANDROID_KEY_PASSWORD" \
+  --key-pass "pass:$ANDROID_KEY_PASSWORD" \
+  --min-sdk-version 24 \
+  --v2-signing-enabled true \
+  --v3-signing-enabled true \
+  "$GITHUB_WORKSPACE/lakk.apk" || { echo "::error::Signature échouée"; exit 1; }
+
+echo "=== 6. Vérifier la signature ==="
+"$APKSIGNER" verify --print-certs "$GITHUB_WORKSPACE/lakk.apk" || { echo "::error::Signature invalide après signature"; exit 1; }
 
 echo "=== 6. Vérifier l'embarquement du frontend (dans le .so, pas dans assets/) ==="
 TMPDIR="$RUNNER_TEMP/apk-verify"
