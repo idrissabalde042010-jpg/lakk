@@ -1,0 +1,54 @@
+name: Deploy site
+
+# Déploie le site vitrine sur la branche gh-pages à chaque push sur main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Une seule publication à la fois, la plus récente gagne.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Publier landing.html sur gh-pages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Préparer le site statique
+        run: |
+          set -euo pipefail
+          rm -rf .site
+          mkdir -p .site
+          cp landing.html .site/index.html
+          cp app.js styles.css .site/
+          cp -r assets .site/assets
+          cp favicon.svg favicon-192.png .site/
+          touch .site/.nojekyll
+
+          # Conserver le domaine personnalisé (CNAME) réglé dans Settings → Pages.
+          git fetch origin gh-pages --depth=1 || true
+          if git show origin/gh-pages:CNAME > .site/CNAME 2>/dev/null; then
+            echo "CNAME conservé : $(cat .site/CNAME)"
+          else
+            rm -f .site/CNAME
+          fi
+
+      - name: Publier sur gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./.site
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: "github-actions[bot]"
+          user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          commit_message: "deploy: site Lakk (${{ github.sha }})"
