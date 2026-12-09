@@ -49,21 +49,33 @@ jobs:
           set -uo pipefail
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           SDK="${ANDROID_SDK_ROOT}"
-          LIST=$(sdkmanager --list 2>/dev/null || true)
-          PLATFORM=$(echo "$LIST" | grep -oE 'platforms;android-[0-9]+' \
-            | sed 's/.*android-//' | sort -n | uniq | tail -n1)
-          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android disponible"; exit 1; }
+
+          # 1) Plateforme déjà présente sur le runner (la plus récente)
+          PLATFORM=""
+          for d in "$SDK"/platforms/android-*; do
+            [ -d "$d" ] || continue
+            n="${d##*/android-}"
+            case "$n" in ''|*[!0-9]*) continue;; esac
+            if [ -z "$PLATFORM" ] || [ "$n" -gt "$PLATFORM" ]; then PLATFORM="$n"; fi
+          done
+          test -n "$PLATFORM" || { echo "::error::Aucune plateforme Android installée sur le runner"; exit 1; }
+
+          # 2) NDK 27.x si déjà là, sinon tentative d'installation
           NDK=""
           for d in "$SDK"/ndk/27.*; do
             [ -d "$d" ] || continue
             NDK="${d##*/}"; break
           done
           if [ -z "$NDK" ]; then
-            NDK=$(echo "$LIST" | grep -oE 'ndk;(27|28)\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -rV | head -n1)
+            LIST=$(sdkmanager --list 2>/dev/null || true)
+            for v in $(echo "$LIST" | grep -oE 'ndk;(27|28)\.[0-9]+\.[0-9]+' | sed 's/.*;//' | sort -rV | uniq); do
+              echo "Tentative NDK $v"
+              if sdkmanager --install "ndk;$v" > /dev/null 2>&1; then NDK="$v"; break; fi
+            done
           fi
           test -n "$NDK" || { echo "::error::Aucun NDK disponible"; exit 1; }
+
           echo "Cibles -> platform=android-$PLATFORM ndk=$NDK"
-          sdkmanager --install "platforms;android-$PLATFORM" "ndk;$NDK"
           echo "ANDROID_PLATFORM=$PLATFORM" >> "$GITHUB_ENV"
           echo "NDK_HOME=$SDK/ndk/$NDK" >> "$GITHUB_ENV"
 
