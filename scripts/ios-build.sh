@@ -1,59 +1,82 @@
 #!/usr/bin/env bash
-# Assemble un bundle iOS Lakk.app + un IPA non signé nommé lakk.ipa.
-# Appelé par .github/workflows/ios-build.yml sur macos-latest.
-# Aucun compte développeur Apple requis (IPA non signé).
-set -euo pipefail
+# Build iOS pour Lakk — méthode officielle Tauri v2 avec fallback xcodebuild.
+# Produit un IPA NON SIGNÉ nommé exactement lakk.ipa.
+# Exécuté uniquement sur le runner macOS de GitHub Actions.
+# Aucun compte développeur Apple requis.
+set -uo pipefail
 
-BIN="src-tauri/target/aarch64-apple-ios/release/lakk-app"
-test -f "$BIN" || { echo "::error::Binaire Rust introuvable : $BIN"; exit 1; }
-
-VERSION=$(node -e "console.log(require('./src-tauri/tauri.conf.json').version)")
-echo "Version: $VERSION"
-
-BUILD_DIR="$RUNNER_TEMP/lakk-build"
-rm -rf "$BUILD_DIR"
-mkdir -p "$BUILD_DIR/Payload/Lakk.app"
-
-# Binaire exécutable (compilé pour aarch64-apple-ios)
-cp "$BIN" "$BUILD_DIR/Payload/Lakk.app/Lakk"
-chmod +x "$BUILD_DIR/Payload/Lakk.app/Lakk"
-
-# Info.plist minimal (bundle iOS valide, non signé)
-cat > "$BUILD_DIR/Payload/Lakk.app/Info.plist" <<'PLIST'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>CFBundleDevelopmentRegion</key><string>en</string>
-    <key>CFBundleDisplayName</key><string>Lakk</string>
-    <key>CFBundleExecutable</key><string>Lakk</string>
-    <key>CFBundleIdentifier</key><string>sn.lakk.app</string>
-    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>Lakk</string>
-    <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>__VERSION__</string>
-    <key>CFBundleVersion</key><string>1</string>
-    <key>LSRequiresIPhoneOS</key><true/>
-    <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
-    <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
-</dict>
-</plist>
-PLIST
-sed -i '' "s/__VERSION__/$VERSION/" "$BUILD_DIR/Payload/Lakk.app/Info.plist"
-
-# PkgInfo
-printf 'APPL????' > "$BUILD_DIR/Payload/Lakk.app/PkgInfo"
-
-# Ressource : icône si disponible
-if [ -f "src-tauri/icons/icon.icns" ]; then
-  cp "src-tauri/icons/icon.icns" "$BUILD_DIR/Payload/Lakk.app/icon.icns" || true
+echo "=== 1. Initialiser le projet iOS (tauri ios init --ci) ==="
+if [ ! -d "src-tauri/gen/apple" ]; then
+  CI=1 pnpm tauri ios init --ci
+else
+  echo "src-tauri/gen/apple existe déjà, init ignoré"
 fi
 
-# Fabriquer l'IPA : dossier Payload zippé
-cd "$BUILD_DIR"
-zip -r -X "$RUNNER_TEMP/lakk.ipa" Payload
-unzip -t "$RUNNER_TEMP/lakk.ipa" > /dev/null && echo "IPA valide (zip OK)"
+echo "=== 2. Ajouter la cible Rust aarch64-apple-ios ==="
+rustup target add aarch64-apple-ios 2>/dev/null || true
 
-# Copier à la racine du workspace pour les étapes suivantes
-cp "$RUNNER_TEMP/lakk.ipa" "$GITHUB_WORKSPACE/lakk.ipa"
-ls -lh "$GITHUB_WORKSPACE/lakk.ipa"
+echo "=== 3. Build iOS avec le CLI Tauri (tauri ios build) ==="
+if CI=1 pnpm tauri ios build --ci --export-method debugging 2>&1; then
+  echo ">> Build officiel Tauri réussi"
+else
+  echo "!! Build officiel Tauri échoué (probablement code signing requis sans compte Apple)"
+  echo "!! Fallback : xcodebuild archive avec CODE_SIGNING_ALLOWED=NO"
+
+  # Trouver le projet Xcode généré par tauri ios init
+  XCODE_PROJ=$(find src-tauri/gen/apple -maxdepth 2 -name "*.xcodeproj" | head -1)
+  if [ -z "$XCODE_PROJ" ]; then
+    echo "::error::Aucun projet Xcode trouvé dans src-tauri/gen/apple"
+    exit 1
+  fi
+  echo "Projet Xcode : $XCODE_PROJ"
+
+  # Déduire le scheme : utiliser "Lakk" (productName) par défaut
+  SCHEME="Lakk"
+
+  echo "=== 4. xcodebuild archive (sans signing) ==="
+  xcodebuild -scheme "$SCHEME" -configuration Release -sdk iphoneos \
+    -archivePath "$RUNNER_TEMP/Lakk.xcarchive" \
+    archive \
+    CODE_SIGNING_ALLOWED=NO \
+    DEVELOPMENT_TEAM= \
+    CODE_SIGN_IDENTITY="" \
+    2>&1 || { echo "::error::xcodebuild archive échoué"; exit 1; }
+
+  # Localiser le .app dans l'xcarchive
+  APP="$RUNNER_TEMP/Lakk.xcarchive/Products/Applications/Lakk.app"
+  if [ ! -d "$APP" ]; then
+    APP=$(find "$RUNNER_TEMP/Lakk.xcarchive" -name "Lakk.app" -maxdepth 5 | head -1)
+  fi
+  test -d "$APP" || { echo "::error::Lakk.app introuvable dans l'archive"; exit 1; }
+  echo "Application trouvée : $APP"
+
+  echo "=== 5. Fabriquer l'IPA (Payload zippé) ==="
+  BUILD_DIR="$RUNNER_TEMP/lakk-build"
+  rm -rf "$BUILD_DIR"
+  mkdir -p "$BUILD_DIR/Payload"
+  cp -R "$APP" "$BUILD_DIR/Payload/Lakk.app"
+
+  cd "$BUILD_DIR"
+  zip -r -X "$GITHUB_WORKSPACE/lakk.ipa" Payload
+fi
+
+echo "=== 6. Vérifier lakk.ipa ==="
+IPA="$GITHUB_WORKSPACE/lakk.ipa"
+test -f "$IPA" || { echo "::error::lakk.ipa manquant"; exit 1; }
+echo "Contenu de l'IPA :"
+unzip -l "$IPA" | head -40
+
+# Vérifier que le binaire ET les fichiers web sont présents
+if unzip -l "$IPA" | grep -q "Lakk.app/Lakk$"; then
+  echo "OK : binaire Lakk présent"
+else
+  echo "::warning::Binaire Lakk non trouvé à la racine de l'app"
+fi
+if unzip -l "$IPA" | grep -q "dist/"; then
+  echo "OK : fichiers web (dist/) présents"
+else
+  echo "::warning::Aucun fichier dist/ trouvé — vérifier la taille de l'IPA"
+fi
+
+SIZE=$(stat -f%z "$IPA" 2>/dev/null || stat -c%s "$IPA" 2>/dev/null)
+echo "Taille de l'IPA : $SIZE octets"

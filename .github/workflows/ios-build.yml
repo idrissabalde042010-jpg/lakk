@@ -1,13 +1,15 @@
 name: iOS build
 
-# IPA iOS NON SIGNÉ, nommé exactement lakk.ipa.
+# IPA iOS NON SIGNÉ, nommé exactement lakk.ipa (méthode officielle Tauri v2).
 # - workflow_dispatch : artifact de test uniquement, SANS Release.
 # - push sur tag v*   : upload de lakk.ipa dans la Release.
 #
-# Aucun compte développeur Apple n'est requis : l'IPA est non signé.
-# Le CLI Tauri v2 n'a pas de sous-commande 'ios', donc le binaire Rust est
-# compilé pour aarch64-apple-ios et le bundle .app est assemblé à la main
-# (scripts/ios-build.sh), puis zippé en .ipa (dossier Payload).
+# Le CLI Tauri v2 (tauri ios init / tauri ios build) est utilisé sur macOS.
+# Si le code signing exige un compte Apple (indisponible ici), le script
+# bascule sur xcodebuild archive avec CODE_SIGNING_ALLOWED=NO et fabrique
+# l'IPA à la main (dossier Payload zippé).
+#
+# Aucun compte développeur Apple requis.
 
 on:
   push:
@@ -54,17 +56,13 @@ jobs:
       - name: Ajouter la cible iOS
         run: rustup target add aarch64-apple-ios
 
-      - name: Compiler le binaire Rust pour iOS (release)
-        working-directory: src-tauri
-        run: cargo build --target aarch64-apple-ios --release
-
-      - name: Assembler le bundle Lakk.app + IPA (non signé)
+      - name: Construire l'IPA iOS (méthode officielle Tauri)
         run: bash scripts/ios-build.sh
 
       - name: Vérifier l'IPA
         run: |
           file lakk.ipa
-          unzip -t lakk.ipa > /dev/null && echo "IPA valide"
+          unzip -t lakk.ipa > /dev/null && echo "IPA valide (zip OK)"
           unzip -l lakk.ipa | head -20
           test -f lakk.ipa || { echo "::error::lakk.ipa manquant"; exit 1; }
 
