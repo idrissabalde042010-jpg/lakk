@@ -1,9 +1,9 @@
 name: Android emulator test
 
 # Test manuel sur émulateur Android (workflow_dispatch uniquement, pas de Release).
-# Construit l'APK (cible x86_64 pour l'émulateur), lance un émulateur Android avec KVM,
-# installe l'APK, attend 30 s, puis enregistre une capture d'écran et le logcat
-# en artifact. Aucun tag n'est poussé, aucune Release n'est créée.
+# Construit l'APK (cible x86_64 pour l'émulateur), le signe, lance un émulateur Android avec KVM,
+# installe l'APK, lance l'app avec monkey, attend 30 s, puis enregistre une capture d'écran
+# et le logcat en artifact. Aucun tag n'est poussé, aucune Release n'est créée.
 
 on:
   workflow_dispatch:
@@ -89,6 +89,29 @@ jobs:
           cp "$APK" lakk.apk
           ls -lh lakk.apk
 
+      - name: Signer l'APK pour l'émulateur
+        env:
+          ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEY_BASE64" || { echo "::error::Secret ANDROID_KEY_BASE64 manquant"; exit 1; }
+          test -n "$ANDROID_KEY_ALIAS" || { echo "::error::Secret ANDROID_KEY_ALIAS manquant"; exit 1; }
+          test -n "$ANDROID_KEY_PASSWORD" || { echo "::error::Secret ANDROID_KEY_PASSWORD manquant"; exit 1; }
+          echo "$ANDROID_KEY_BASE64" | base64 -d > "$RUNNER_TEMP/lakk-upload.jks"
+          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n1)
+          test -n "$APKSIGNER" || { echo "::error::apksigner introuvable"; exit 1; }
+          "$APKSIGNER" sign \
+            --ks "$RUNNER_TEMP/lakk-upload.jks" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass "pass:$ANDROID_KEY_PASSWORD" \
+            --key-pass "pass:$ANDROID_KEY_PASSWORD" \
+            --min-sdk-version 24 \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            "$GITHUB_WORKSPACE/lakk.apk" || { echo "::error::Signature échouée"; exit 1; }
+          "$APKSIGNER" verify --print-certs "$GITHUB_WORKSPACE/lakk.apk" | head -5
+
       - name: Tester sur émulateur Android (capture + logcat)
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -100,7 +123,10 @@ jobs:
           force-avd-creation: false
           script: |
             adb wait-for-device
-            adb install -r -d lakk.apk 2>/dev/null || adb install -r lakk.apk
+            adb install -r lakk.apk
+            PACKAGE="sn.lakk.app"
+            echo "Lancement du package : $PACKAGE"
+            adb shell monkey -p "$PACKAGE" 1
             sleep 30
             adb shell screencap -p /sdcard/screen.png
             adb pull /sdcard/screen.png screen.png
