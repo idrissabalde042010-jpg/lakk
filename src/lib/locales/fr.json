@@ -91,16 +91,56 @@
     "completed": "Terminé ! +{xp} XP 🎉",
     "replay": "Rejouer",
     "game_types": {
-      "memory": { "name": "Memory", "desc": "Retrouve les paires anglais/français", "tag": "Mémoire" },
-      "speed_match": { "name": "Rapido", "desc": "Associe le plus vite possible", "tag": "Vitesse" },
-      "word_builder": { "name": "Word Builder", "desc": "Reconstitue le mot lettre par lettre", "tag": "Écriture" },
-      "listening": { "name": "Écoute", "desc": "Écoute et choisis le bon mot", "tag": "Écoute" },
-      "sentence_scramble": { "name": "Phrase Mix", "desc": "Remets les mots dans l'ordre", "tag": "Grammaire" },
-      "spelling_bee": { "name": "Épellation", "desc": "Épelle le mot à l'oral", "tag": "Orthographe" },
-      "alphabet_car": { "name": "Alphabet Car", "desc": "Voiture qui saute sur l'alphabet avec pièges", "tag": "Alphabet" },
-      "word_race": { "name": "Word Race", "desc": "Course de mots contre la montre", "tag": "Vitesse" },
-      "sound_hunter": { "name": "Sound Hunter", "desc": "Identifie les sons dans les mots", "tag": "Sons" },
-      "grammar_guardian": { "name": "Grammar Guardian", "desc": "Corrige les erreurs grammaticales", "tag": "Grammaire" }
+      "memory": {
+        "name": "Memory",
+        "desc": "Retrouve les paires anglais/français",
+        "tag": "Mémoire"
+      },
+      "speed_match": {
+        "name": "Rapido",
+        "desc": "Associe le plus vite possible",
+        "tag": "Vitesse"
+      },
+      "word_builder": {
+        "name": "Word Builder",
+        "desc": "Reconstitue le mot lettre par lettre",
+        "tag": "Écriture"
+      },
+      "listening": {
+        "name": "Écoute",
+        "desc": "Écoute et choisis le bon mot",
+        "tag": "Écoute"
+      },
+      "sentence_scramble": {
+        "name": "Phrase Mix",
+        "desc": "Remets les mots dans l'ordre",
+        "tag": "Grammaire"
+      },
+      "spelling_bee": {
+        "name": "Épellation",
+        "desc": "Épelle le mot à l'oral",
+        "tag": "Orthographe"
+      },
+      "alphabet_car": {
+        "name": "Alphabet Car",
+        "desc": "Voiture qui saute sur l'alphabet avec pièges",
+        "tag": "Alphabet"
+      },
+      "word_race": {
+        "name": "Word Race",
+        "desc": "Course de mots contre la montre",
+        "tag": "Vitesse"
+      },
+      "sound_hunter": {
+        "name": "Sound Hunter",
+        "desc": "Identifie les sons dans les mots",
+        "tag": "Sons"
+      },
+      "grammar_guardian": {
+        "name": "Grammar Guardian",
+        "desc": "Corrige les erreurs grammaticales",
+        "tag": "Grammaire"
+      }
     },
     "word_builder": {
       "target": "Mot cible",
@@ -311,7 +351,6 @@
     "bot_fallback": "Si personne n'est trouvé dans 5s, un bot te sera proposé.",
     "match_found": "Match trouvé !",
     "preparing": "Préparation du match...",
-    "searching": "Recherche d'adversaire...",
     "cancel": "Annuler",
     "match_over": "Match terminé",
     "play_again": "Rejouer",
@@ -332,6 +371,10 @@
     "up_to_date": "Lakk est à jour.",
     "available_short": "Version {version} disponible.",
     "check_failed": "Vérification impossible (hors ligne ?)."
+  },
+  "mobile": {
+    "update_available": "Nouvelle version {version} disponible",
+    "update": "Télécharger"
   },
   "common": {
     "loading": "Chargement…",

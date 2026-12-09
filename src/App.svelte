@@ -28,6 +28,12 @@
     downloadAndInstallUpdate,
     dismissUpdate,
   } from './lib/updater';
+  import {
+    mobileUpdateState,
+    checkMobileUpdate,
+    openMobileUpdate,
+    detectMobileOS,
+  } from './lib/mobile-updater';
 
   // État d'authentification (Supabase)
   let authUser = $state<AuthUser | null>(null);
@@ -75,9 +81,18 @@
 
   // Vérification en arrière-plan, sans bloquer l'interface.
   // Toute erreur réseau est ignorée silencieusement (l'app reste utilisable hors ligne).
+  //
+  // Le plugin updater Tauri est desktop uniquement : sur Android/iOS on
+  // utilise le contrôle de version mobile (GitHub releases/latest) à la place,
+  // et on n'appelle JAMAIS checkForUpdates sur mobile.
   onMount(() => {
+    const mobileOS = detectMobileOS();
     const timer = setTimeout(() => {
-      void checkForUpdates({ silent: true });
+      if (mobileOS) {
+        void checkMobileUpdate();
+      } else {
+        void checkForUpdates({ silent: true });
+      }
     }, 3000);
     return () => clearTimeout(timer);
   });
@@ -149,6 +164,21 @@
       <div class="update-actions">
         <button class="btn ghost" onclick={dismissUpdate}>{$_('updater.later')}</button>
         <button class="btn orange" onclick={downloadAndInstallUpdate}>{$_('updater.update')}</button>
+      </div>
+    </div>
+  {/if}
+
+  {#if $mobileUpdateState.available}
+    <div class="update-banner mobile" role="alert">
+      <div class="update-info">
+        <span class="update-icon">📱</span>
+        <span class="update-text">
+          {$_('mobile.update_available', { values: { version: $mobileUpdateState.version ?? '' } })}
+        </span>
+      </div>
+      <div class="update-actions">
+        <button class="btn ghost" onclick={() => { $mobileUpdateState.available = false; }}>{$_('updater.later')}</button>
+        <button class="btn orange" onclick={() => openMobileUpdate($mobileUpdateState.url)}>{$_('mobile.update')}</button>
       </div>
     </div>
   {/if}

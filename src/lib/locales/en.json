@@ -91,16 +91,56 @@
     "completed": "Done! +{xp} XP 🎉",
     "replay": "Replay",
     "game_types": {
-      "memory": { "name": "Memory", "desc": "Match English/French pairs", "tag": "Memory" },
-      "speed_match": { "name": "Rapido", "desc": "Match as fast as possible", "tag": "Speed" },
-      "word_builder": { "name": "Word Builder", "desc": "Build the word letter by letter", "tag": "Writing" },
-      "listening": { "name": "Listening", "desc": "Listen and pick the right word", "tag": "Listening" },
-      "sentence_scramble": { "name": "Phrase Mix", "desc": "Put words in order", "tag": "Grammar" },
-      "spelling_bee": { "name": "Spelling Bee", "desc": "Spell the word by ear", "tag": "Spelling" },
-      "alphabet_car": { "name": "Alphabet Car", "desc": "Car jumping on alphabet with traps", "tag": "Alphabet" },
-      "word_race": { "name": "Word Race", "desc": "Word race against the clock", "tag": "Speed" },
-      "sound_hunter": { "name": "Sound Hunter", "desc": "Identify sounds in words", "tag": "Sounds" },
-      "grammar_guardian": { "name": "Grammar Guardian", "desc": "Fix grammar mistakes", "tag": "Grammar" }
+      "memory": {
+        "name": "Memory",
+        "desc": "Match English/French pairs",
+        "tag": "Memory"
+      },
+      "speed_match": {
+        "name": "Rapido",
+        "desc": "Match as fast as possible",
+        "tag": "Speed"
+      },
+      "word_builder": {
+        "name": "Word Builder",
+        "desc": "Build the word letter by letter",
+        "tag": "Writing"
+      },
+      "listening": {
+        "name": "Listening",
+        "desc": "Listen and pick the right word",
+        "tag": "Listening"
+      },
+      "sentence_scramble": {
+        "name": "Phrase Mix",
+        "desc": "Put words in order",
+        "tag": "Grammar"
+      },
+      "spelling_bee": {
+        "name": "Spelling Bee",
+        "desc": "Spell the word by ear",
+        "tag": "Spelling"
+      },
+      "alphabet_car": {
+        "name": "Alphabet Car",
+        "desc": "Car jumping on alphabet with traps",
+        "tag": "Alphabet"
+      },
+      "word_race": {
+        "name": "Word Race",
+        "desc": "Word race against the clock",
+        "tag": "Speed"
+      },
+      "sound_hunter": {
+        "name": "Sound Hunter",
+        "desc": "Identify sounds in words",
+        "tag": "Sounds"
+      },
+      "grammar_guardian": {
+        "name": "Grammar Guardian",
+        "desc": "Fix grammar mistakes",
+        "tag": "Grammar"
+      }
     },
     "word_builder": {
       "target": "Target word",
@@ -311,7 +351,6 @@
     "bot_fallback": "If no one is found in 5s, a bot will be offered.",
     "match_found": "Match found!",
     "preparing": "Preparing match...",
-    "searching": "Searching for opponent...",
     "cancel": "Cancel",
     "match_over": "Match Over",
     "play_again": "Play Again",
@@ -332,6 +371,10 @@
     "up_to_date": "Lakk is up to date.",
     "available_short": "Version {version} available.",
     "check_failed": "Check failed (offline?)."
+  },
+  "mobile": {
+    "update_available": "New version {version} available",
+    "update": "Download"
   },
   "common": {
     "loading": "Loading…",
