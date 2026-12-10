@@ -36,65 +36,33 @@
   let searchTimeout: ReturnType<typeof setTimeout> | null = null;
   let matchCheckInterval: ReturnType<typeof setInterval> | null = null;
 
+  import * as duel from '../lib/duel';
+
   // Profil du joueur actuel
   const p = $derived(app.profile);
 
-  // Générer une question de vocabulaire pour le duel.
-  // - Le libellé suit la langue apprise (« en wolof » / « en anglais »).
-  // - 4 choix : 1 bonne réponse + 3 mauvaises tirées du même cours.
-  // - Tirage sans remise dans une même partie (pas de répétition),
-  //   et le tirage varie d'une partie à l'autre.
+  // Questions déjà posées dans la partie en cours (tirage sans remise).
   let askedDuels: string[] = $state([]);
 
-  function duelPool(): { en: string; fr: string }[] {
-    const learned = Object.values(app.data.cards).map((c) => c.vocab).filter((v) => v.en.trim());
-    if (learned.length > 0) return learned;
-    // Wolof sans cartes apprises encore : utiliser tout le vocabulaire du cours wolof
-    if (app.profile.learnLang === 'wo' && app.course.units.length > 0) {
-      return app.course.units.flatMap((u) =>
-        u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
-      );
-    }
-    return [
-      { en: 'hello', fr: 'bonjour' },
-      { en: 'goodbye', fr: 'au revoir' },
-      { en: 'thank you', fr: 'merci' },
-      { en: 'yes', fr: 'oui' },
-      { en: 'no', fr: 'non' },
-    ];
-  }
-
-  function resetDuels(): void {
-    askedDuels = [];
-  }
-
-  function generateDuelQuestion(): { question: string; correctAnswer: string; options: string[] } {
-    const pool = duelPool();
-    const available = pool.filter((v) => !askedDuels.includes(v.en));
-    // Si toutes les questions ont été posées, on recommence une nouvelle partie de tirage.
-    const candidates = available.length > 0 ? available : ((askedDuels = []) && pool);
-    const correct = candidates[Math.floor(Math.random() * candidates.length)];
-    askedDuels = [...askedDuels, correct.en];
-
+  /** Génère une question de duel pour la partie en cours. */
+  function generateDuelQuestion(): {
+    question: string;
+    correctAnswer: string;
+    options: string[];
+  } {
     const learnLang = app.profile.learnLang;
-    const langLabel = learnLang === 'wo' ? 'en wolof' : 'en anglais';
-    const question = `Comment dit-on "${correct.fr}" ${langLabel} ?`;
-
-    const otherWords = pool.filter((v) => v.en !== correct.en);
-    const distractors = shuffleArray(otherWords).slice(0, 3).map((v) => v.en);
-    const options = shuffleArray([correct.en, ...distractors]);
-
-    return { question, correctAnswer: correct.en, options };
-  }
-
-  /** Mélange un tableau sans le modifier (Fisher-Yates). */
-  function shuffleArray<T>(arr: T[]): T[] {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
+    const pool = duel.duelPool(
+      learnLang,
+      Object.values(app.data.cards).map((c) => c.vocab),
+      app.course.units,
+    );
+    const { question, correctAnswer, options, asked } = duel.generateDuelQuestion(
+      pool,
+      askedDuels,
+      learnLang,
+    );
+    askedDuels = asked;
+    return { question, correctAnswer, options };
   }
 
   const playerName = () => (p && p.name ? p.name : 'Toi');
@@ -224,7 +192,7 @@
   // Démarrer un match (joueur vs joueur ou joueur vs bot)
   function startMatch(matchData: MultiplayerMatch, isBot: boolean): void {
     // Nouveau tirage sans remise pour cette partie
-    resetDuels();
+    askedDuels = [];
     state = 'playing';
     isBotMatch = isBot;
     
@@ -390,7 +358,7 @@
     isBotMatch = false;
     roundNumber = 1;
     roundsPlayed = 0;
-    resetDuels();
+    askedDuels = [];
   }
 
   // Nettoyage au démontage
