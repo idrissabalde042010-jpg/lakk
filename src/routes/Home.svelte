@@ -15,6 +15,7 @@
   import ProgressRing from '../components/ProgressRing.svelte';
   import RegularityRing from '../components/RegularityRing.svelte';
   import PathNode from '../components/PathNode.svelte';
+  import { earnedBadges } from '../lib/engine';
   import { speak, warmUpSpeech, isSpeechAvailable } from '../lib/audio';
   import { _ } from 'svelte-i18n';
   import {
@@ -101,6 +102,7 @@
   let challengeOk = $state(false);
   let showTip = $state(false);
   let showChest = $state<ChestReward | null>(null);
+  let celebratedBadges = $state<Record<string, boolean>>({});
 
   // Tiers typés pour l'itération
   const QUEST_TIERS: QuestTier[] = ['bronze', 'silver', 'gold'];
@@ -242,6 +244,12 @@
   const allQuestsDone = $derived(dailyQuests.quests.every((q) => q.completed));
   const chestAvailable = $derived(allQuestsDone && !dailyQuests.chestClaimed);
 
+  // Nouveaux badges gagnés récemment (pas encore célébrés sur l'accueil)
+  const allBadges = $derived(earnedBadges(p));
+  const newlyEarned = $derived(
+    allBadges.filter((b) => !celebratedBadges[b.days.toString()])
+  );
+
   // --- Quêtes quotidiennes ---
   function speakQuest(): void {
     if (currentQuest?.audioText) speak(currentQuest.audioText);
@@ -290,6 +298,12 @@
 
   function closeChest(): void {
     showChest = null;
+  }
+
+  function dismissBadges(): void {
+    for (const b of newlyEarned) {
+      celebratedBadges[b.days.toString()] = true;
+    }
   }
 
   function challengeTypeLabel(type?: string): string {
@@ -517,6 +531,29 @@
       </button>
     {/if}
   </section>
+
+  <!-- Célébration de nouveaux badges de série -->
+  {#if newlyEarned.length > 0}
+    <section class="card badge-celebrate">
+      <div class="badge-celebrate-row">
+        <div class="badge-celebrate-icon">🎉</div>
+        <div class="grow">
+          <p class="eyebrow">Nouveau succès !</p>
+          <p class="badge-celebrate-title">
+            {#each newlyEarned as badge, i}
+              {badge.days} jour{badge.days > 1 ? 's' : ''}{#if i < newlyEarned.length - 1}, {/if}
+            {/each}
+          </p>
+          <p class="small muted">
+            Série de {newlyEarned[0]?.days} jour{newlyEarned[0]?.days > 1 ? 's' : ''} atteinte !
+          </p>
+        </div>
+        <button class="btn ghost block" onclick={dismissBadges}>
+          Fermer
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <!-- Séance Express -->
   <section class="card express-card">
@@ -975,6 +1012,36 @@
     font-weight: 600;
     margin: 2px 0 4px;
     color: var(--ink);
+  }
+
+  /* Célébration de nouveaux badges */
+  .badge-celebrate {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  .badge-celebrate-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--mango-soft);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+  }
+  .badge-celebrate-icon {
+    font-size: 34px;
+    line-height: 1;
+    flex: none;
+  }
+  .badge-celebrate-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--mango-deep);
   }
 
   /* Séance Express */

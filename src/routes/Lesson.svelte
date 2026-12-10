@@ -207,7 +207,12 @@
 
   function goHomeFromChest(): void {
     chestReward = null;
-    app.setScreen('home');
+    const next = app.lessons.find((r) => !app.isCompleted(r.u, r.l) && app.isUnlocked(r.u, r.l));
+    if (next) {
+      app.startLesson(next.u, next.l);
+    } else {
+      app.setScreen('home');
+    }
   }
 
   function confirmQuitYes(): void {
