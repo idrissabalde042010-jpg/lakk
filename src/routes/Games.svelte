@@ -14,6 +14,7 @@
     type GameType,
   } from '../lib/games';
   import { shuffle } from '../lib/shuffle';
+  import type { MiniGameBadge } from '../lib/store.svelte';
 
   let selectedGame = $state<GameType | null>(null);
   let session = $state<GameSession | null>(null);
@@ -23,7 +24,12 @@
   let roundCorrect = $state(false);
   let wordBuilderInput = $state('');
 
+  const learnLang = $derived(app.profile.learnLang);
   const learnedCount = $derived(Object.keys(app.data.cards).length);
+
+  // Écran de fin de jeu (célébration, rétention)
+  let gameFinished = $state(false);
+  let gameResult: { newBadge: MiniGameBadge | null; streakDays: number } | null = null;
 
   function startGame(type: GameType): void {
     selectedGame = type;
@@ -63,6 +69,13 @@
   function continueGame(): void {
     if (!session) return;
     if (session.completed) {
+      gameFinished = true;
+      gameResult = app.completeMiniGameSession(
+        session.type,
+        session.score,
+        session.xpEarned,
+      );
+      // chestReward est géré de façon asynchrone dans le store (notification)
       selectedGame = null;
       session = null;
     } else {
@@ -108,12 +121,27 @@
 </script>
 
 <div class="games rise">
-  {#if !selectedGame}
-    <!-- Sélection du jeu -->
-    <header class="head">
-      <h1>🎮 Jeux</h1>
-      <p class="small muted">{learnedCount} mots appris — débloque plus de variété !</p>
-    </header>
+  {#if !selectedGame && !gameFinished}
+    {#if learnLang === 'wo'}
+      <!-- Mini-jeux pas encore disponibles en wolof -->
+      <header class="head">
+        <h1>🎮 Jeux</h1>
+        <p class="small muted">Mini-jeux de vocabulaire</p>
+      </header>
+      <div class="empty card">
+        <div class="empty-badge">⏳</div>
+        <h2>Bientôt en wolof</h2>
+        <p class="small muted">
+          Les mini-jeux utilisent du contenu en anglais pour l’instant. Le contenu wolof arrive bientôt.
+        </p>
+        <button class="btn block" onclick={() => { selectedGame = null; session = null; }}>Retour au hub</button>
+      </div>
+    {:else}
+      <!-- Sélection du jeu -->
+      <header class="head">
+        <h1>🎮 Jeux</h1>
+        <p class="small muted">{learnedCount} mots appris — débloque plus de variété !</p>
+      </header>
 
     <div class="games-grid">
       {#each ALL_GAMES as type}
@@ -127,6 +155,7 @@
     </div>
 
     <p class="footer-note">Gratuit, sans pub, hors ligne.</p>
+    {/if}
 
   {:else}
     <!-- Jeu en cours -->
@@ -253,6 +282,26 @@
       </div>
     {/if}
   {/if}
+
+  <!-- Écran de célébration de fin de jeu (rétention) -->
+  {#if gameFinished && gameResult}
+    <div class="complete rise">
+      <div class="medal">🏆</div>
+      <h2>Jeu terminé !</h2>
+      <p class="small muted">
+        Série de jeux : {gameResult.streakDays} jour{gameResult.streakDays > 1 ? 's' : ''}
+      </p>
+      {#if gameResult.newBadge}
+        <div class="badge-celebrate">
+          <span class="badge-icon">🎖️</span>
+          <span class="badge-text">Nouveau badge : {gameResult.newBadge.id}</span>
+        </div>
+      {/if}
+      <button class="btn block" onclick={() => { gameFinished = false; gameResult = null; }}>
+        Continuer
+      </button>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -318,6 +367,51 @@
   .listen-big { margin-bottom: 16px; padding: 16px 24px; font-size: 16px; border-radius: 14px; border: 1.5px solid var(--teal); background: var(--teal-soft); color: var(--teal-deep); font-weight: 600; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; }
   .listen-big svg { width: 22px; height: 22px; }
   .spelling-bee .input { text-align: center; font-size: 22px; letter-spacing: 4px; }
+
+  /* Écran de célébration de fin de jeu */
+  .complete {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+    backdrop-filter: blur(3px);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    z-index: 100;
+  }
+  .complete > * {
+    position: relative;
+    z-index: 1;
+  }
+  .medal {
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 8px;
+    animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+  .complete h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .complete .small {
+    margin: 0 0 16px;
+    color: var(--ink-soft);
+  }
+  .badge-celebrate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--mango-soft);
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+    color: var(--mango-deep);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .badge-icon { font-size: 20px; }
 
   .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 24px; }
 </style>
