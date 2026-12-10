@@ -1,3 +1,2 @@
-allowBuilds:
-  esbuild: true
-  es5-ext: true
+ignoredBuiltDependencies:
+  - core-js

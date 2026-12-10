@@ -38,7 +38,7 @@ jobs:
           cache: pnpm
 
       - name: Installer les dépendances frontend
-        run: pnpm install --frozen-lockfile --ignore-scripts=false
+        run: pnpm install --frozen-lockfile --ignore-scripts=true
 
       - name: Construire le frontend
         run: pnpm build
