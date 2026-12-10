@@ -19,6 +19,7 @@
   const recommended: HubPick = $derived(
     pickRecommended({ weak, hasCompletedLessons, missionDone }),
   );
+  const learnLang = $derived(app.profile.learnLang);
 
   const pickLabel = $derived({
     mission: {
@@ -142,18 +143,32 @@
   </header>
 
   <!-- Carte recommandée (grande, en haut) -->
-  <section class="card recommended">
-    <div class="rec-head">
-      <span class="badge rec-badge">{pickLabel.badge}</span>
-      <span class="emoji" aria-hidden="true">{pickLabel.emoji}</span>
-    </div>
-    <h2>{$_('playhub.recommended')}</h2>
-    <h3>{pickLabel.title}</h3>
-    <p class="small muted">{pickLabel.desc}</p>
-    <button class="btn orange block" onclick={pickAction}>
-      {pickLabel.actionLabel}
-    </button>
-  </section>
+  {#if learnLang === 'wo' && recommended === 'mission'}
+    <section class="card recommended">
+      <div class="rec-head">
+        <span class="badge rec-badge">{$_('playhub.badge_mission')}</span>
+        <span class="emoji" aria-hidden="true">🌤️</span>
+      </div>
+      <h2>{$_('playhub.recommended')}</h2>
+      <h3>Bientôt en wolof</h3>
+      <p class="small muted">
+        La mission du jour est en anglais pour l’instant. Le contenu wolof arrive bientôt.
+      </p>
+    </section>
+  {:else}
+    <section class="card recommended">
+      <div class="rec-head">
+        <span class="badge rec-badge">{pickLabel.badge}</span>
+        <span class="emoji" aria-hidden="true">{pickLabel.emoji}</span>
+      </div>
+      <h2>{$_('playhub.recommended')}</h2>
+      <h3>{pickLabel.title}</h3>
+      <p class="small muted">{pickLabel.desc}</p>
+      <button class="btn orange block" onclick={pickAction}>
+        {pickLabel.actionLabel}
+      </button>
+    </section>
+  {/if}
 
   <!-- Grille d'activités -->
   <section class="grid">

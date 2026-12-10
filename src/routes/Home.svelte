@@ -417,52 +417,68 @@
   </section>
 
   <!-- Mission du jour : un petit transfert dans la vraie vie. -->
-  <section class="card mission-card">
-    <div class="mission-head">
-      <div class="grow">
-        <p class="eyebrow">Mission du jour</p>
-        <p class="mission-title">
-          <span class="mission-icon" aria-hidden="true">{mission.icon}</span>
-          <span>{mission.title}</span>
+  {#if learningWolof}
+    <section class="card mission-card">
+      <header class="head">
+        <h1>🌤️ Mission du jour</h1>
+        <p class="small muted">Bientôt en wolof</p>
+      </header>
+      <div class="empty card">
+        <div class="empty-badge">⏳</div>
+        <h2>Bientôt en wolof</h2>
+        <p class="small muted">
+          Les missions du jour sont en anglais pour l’instant. Le contenu wolof arrive bientôt.
         </p>
       </div>
-      <span class="mission-duration">{mission.duration}</span>
-    </div>
-
-    <p class="small muted">{mission.hint}</p>
-
-    <button
-      class="mission-check"
-      class:done={missionDone}
-      onclick={markMissionDone}
-      disabled={missionDone}
-      aria-pressed={missionDone}
-    >
-      <span class="box" aria-hidden="true">{missionDone ? '✓' : ''}</span>
-      <span>{missionDone ? 'Mission accomplie' : 'J’ai accompli la mission'}</span>
-    </button>
-
-    {#if missionDone}
-      <div class="proof-row">
-        {#if proofUrl}
-          <audio class="proof-audio" controls preload="none" src={proofUrl}></audio>
-        {/if}
-        {#if recording}
-          <button class="link recording" onclick={toggleProof}>⏺ Arrêter l’enregistrement</button>
-        {:else}
-          <button class="link" onclick={toggleProof}>
-            {proofUrl ? '🎙️ Refaire la preuve (10 s)' : '🎙️ Ajouter une preuve de vie (10 s)'}
-          </button>
-        {/if}
-        {#if proofUrl && !recording}
-          <span class="small muted">Preuve audio gardée sur cet appareil.</span>
-        {/if}
-        {#if proofError}
-          <p class="small proof-error">{proofError}</p>
-        {/if}
+    </section>
+  {:else}
+    <section class="card mission-card">
+      <div class="mission-head">
+        <div class="grow">
+          <p class="eyebrow">Mission du jour</p>
+          <p class="mission-title">
+            <span class="mission-icon" aria-hidden="true">{mission.icon}</span>
+            <span>{mission.title}</span>
+          </p>
+        </div>
+        <span class="mission-duration">{mission.duration}</span>
       </div>
-    {/if}
-  </section>
+
+      <p class="small muted">{mission.hint}</p>
+
+      <button
+        class="mission-check"
+        class:done={missionDone}
+        onclick={markMissionDone}
+        disabled={missionDone}
+        aria-pressed={missionDone}
+      >
+        <span class="box" aria-hidden="true">{missionDone ? '✓' : ''}</span>
+        <span>{missionDone ? 'Mission accomplie' : 'J’ai accompli la mission'}</span>
+      </button>
+
+      {#if missionDone}
+        <div class="proof-row">
+          {#if proofUrl}
+            <audio class="proof-audio" controls preload="none" src={proofUrl}></audio>
+          {/if}
+          {#if recording}
+            <button class="link recording" onclick={toggleProof}>⏺ Arrêter l’enregistrement</button>
+          {:else}
+            <button class="link" onclick={toggleProof}>
+              {proofUrl ? '🎙️ Refaire la preuve (10 s)' : '🎙️ Ajouter une preuve de vie (10 s)'}
+            </button>
+          {/if}
+          {#if proofUrl && !recording}
+            <span class="small muted">Preuve audio gardée sur cet appareil.</span>
+          {/if}
+          {#if proofError}
+            <p class="small proof-error">{proofError}</p>
+          {/if}
+        </div>
+      {/if}
+    </section>
+  {/if}
 
   <!-- Révision espacée : mots à réviser aujourd'hui -->
   {#if dueCount > 0}

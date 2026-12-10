@@ -32,9 +32,17 @@ export interface GameSession {
 
 /** Récupère le vocabulaire appris (avec cartes SRS). */
 function getLearnedVocab(): Vocab[] {
-  return Object.values(app.data.cards)
+  const cards = Object.values(app.data.cards)
     .map((c) => c.vocab)
     .filter((v) => v.en.trim());
+  if (cards.length > 0) return cards;
+  // Wolof sans cartes apprises encore : utiliser tout le vocabulaire du cours wolof
+  if (app.profile.learnLang === 'wo' && app.course.units.length > 0) {
+    return app.course.units.flatMap((u) =>
+      u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
+    );
+  }
+  return cards;
 }
 
 /** Vocabulaire de secours si rien appris. */

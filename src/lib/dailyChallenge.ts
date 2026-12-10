@@ -101,18 +101,21 @@ export const TIER_CHALLENGE_MAKERS: Record<QuestTier, Array<{ weight: number; ma
 
 /** Génère un défi d'écoute : entendre + écrire. */
 function makeListenWrite(vocab: Vocab, knownWords: Vocab[], tier: QuestTier): DailyQuest {
-  const sentences = [
-    `${vocab.en}.`,
-    `I say "${vocab.en}".`,
-    `Do you know "${vocab.en}"?`,
-    `The word is "${vocab.en}".`,
-  ];
+  const isWolof = app.profile.learnLang === 'wo';
+  const sentences = isWolof
+    ? [`${vocab.en}.`]
+    : [
+        `${vocab.en}.`,
+        `I say "${vocab.en}".`,
+        `Do you know "${vocab.en}"?`,
+        `The word is "${vocab.en}".`,
+      ];
   const sentence = pickOne(sentences);
   const cfg = QUEST_CONFIG[tier];
   return {
     id: tier,
     type: 'listen_write',
-    prompt: 'Écris ce que tu entends',
+    prompt: isWolof ? 'Écris ce que tu entends' : 'Écris ce que tu entends',
     question: sentence,
     answer: sentence,
     vocab,
@@ -126,13 +129,14 @@ function makeListenWrite(vocab: Vocab, knownWords: Vocab[], tier: QuestTier): Da
 
 /** Génère un défi de traduction FR → EN avec banque de mots. */
 function makeTranslate(vocab: Vocab, knownWords: Vocab[], tier: QuestTier): DailyQuest {
+  const isWolof = app.profile.learnLang === 'wo';
   const distractors = shuffle(knownWords.filter((v) => v.en !== vocab.en).map((v) => v.en)).slice(0, 3);
   const bank = shuffle([vocab.en, ...distractors]);
   const cfg = QUEST_CONFIG[tier];
   return {
     id: tier,
     type: 'translate',
-    prompt: 'Traduis en anglais',
+    prompt: isWolof ? 'Traduis en wolof' : 'Traduis en anglais',
     question: vocab.fr,
     answer: vocab.en,
     word_bank: bank,
@@ -147,12 +151,16 @@ function makeTranslate(vocab: Vocab, knownWords: Vocab[], tier: QuestTier): Dail
 
 /** Génère un défi à trous. */
 function makeFillBlank(vocab: Vocab, knownWords: Vocab[], tier: QuestTier): DailyQuest {
-  const templates = [
-    `I want to ___ ${vocab.en.replace(/^[a-z]/, (c) => c.toLowerCase())}.`,
-    `She knows ___ ${vocab.en.replace(/^[a-z]/, (c) => c.toLowerCase())}.`,
-    `Can you ___ ${vocab.en.replace(/^[a-z]/, (c) => c.toLowerCase())}?`,
-    `We learn ___ ${vocab.en.replace(/^[a-z]/, (c) => c.toLowerCase())}.`,
-  ];
+  const isWolof = app.profile.learnLang === 'wo';
+  const target = vocab.en.replace(/^[a-z]/, (c) => c.toLowerCase());
+  const templates = isWolof
+    ? [`___ ${target}.`, `Remplace ___ par ${target}.`]
+    : [
+        `I want to ___ ${target}.`,
+        `She knows ___ ${target}.`,
+        `Can you ___ ${target}?`,
+        `We learn ___ ${target}.`,
+      ];
   const template = pickOne(templates);
   const blankIndex = template.indexOf('___');
   const before = template.slice(0, blankIndex).trim();
@@ -270,17 +278,28 @@ export function generateDailyQuests(): DailyQuests {
     .map((c) => c.vocab)
     .filter((v) => v.en.trim());
 
-  const fallbackVocab: Vocab[] = [
-    { en: 'hello', fr: 'bonjour' },
-    { en: 'goodbye', fr: 'au revoir' },
-    { en: 'thank you', fr: 'merci' },
-    { en: 'please', fr: "s'il te plaît" },
-    { en: 'yes', fr: 'oui' },
-    { en: 'no', fr: 'non' },
-    { en: 'how are you', fr: 'comment vas-tu' },
-    { en: 'what is your name', fr: 'comment tu t\'appelles' },
-    { en: 'nice to meet you', fr: 'enchanté' },
-  ];
+  const fallbackVocab: Vocab[] = app.profile.learnLang === 'wo'
+    ? [
+        { en: 'Salam aleekum !', fr: 'Bonjour !' },
+        { en: 'Naka nga def ?', fr: 'Comment vas-tu ?' },
+        { en: 'Maa ngi fi rekk, jërëjëf.', fr: 'Je vais bien, merci.' },
+        { en: 'Naka nga tudd ?', fr: 'Comment t\'appelles-tu ?' },
+        { en: 'Maa ngi tudd Idrissa.', fr: 'Je m\'appelle Idrissa.' },
+        { en: 'Bëgg naa jënd mburu.', fr: 'Je veux acheter du pain.' },
+        { en: 'Ñaata la ?', fr: 'Combien ça coûte ?' },
+        { en: 'Maa ngi dem marse.', fr: 'Je vais au marché.' },
+      ]
+    : [
+        { en: 'hello', fr: 'bonjour' },
+        { en: 'goodbye', fr: 'au revoir' },
+        { en: 'thank you', fr: 'merci' },
+        { en: 'please', fr: "s'il te plaît" },
+        { en: 'yes', fr: 'oui' },
+        { en: 'no', fr: 'non' },
+        { en: 'how are you', fr: 'comment vas-tu' },
+        { en: 'what is your name', fr: 'comment tu t\'appelles' },
+        { en: 'nice to meet you', fr: 'enchanté' },
+      ];
 
   const pool = knownWords.length >= 3 ? knownWords : fallbackVocab;
 
