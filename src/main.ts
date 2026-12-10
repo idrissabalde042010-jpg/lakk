@@ -3,9 +3,12 @@ import 'core-js/stable';
 // Polyfill crypto.randomUUID (Web Crypto API, absent des WebView anciens).
 if (typeof crypto !== 'undefined' && typeof (crypto as any).randomUUID !== 'function') {
   (crypto as any).randomUUID = (() => {
-    const r = () => Math.floor(Math.random() * 256);
-    const h = (n: number) => n.toString(16).padStart(2, '0');
-    return `${h(r())}${h(r())}${h(r())}${h(r())}-${h(r())}${h(r())}-4${h(r() & 0x0f | 0x40)}-${h(8 + Math.floor(Math.random() * 4))}${h(r())}-${h(r())}${h(r())}${h(r())}${h(r())}${h(r())}${h(r())}`;
+    const buf = new Uint8Array(16);
+    crypto.getRandomValues(buf);
+    buf[6] = (buf[6] & 0x0f) | 0x40;
+    buf[8] = (buf[8] & 0x3f) | 0x80;
+    const h = (n: number) => buf[n].toString(16).padStart(2, '0');
+    return `${h(0)}${h(1)}${h(2)}${h(3)}-${h(4)}${h(5)}-${h(6)}-${h(7)}${h(8)}-${h(9)}${h(10)}${h(11)}${h(12)}${h(13)}${h(14)}${h(15)}`;
   }) as any;
 }
 

@@ -111,7 +111,7 @@ jobs:
           workspaces: src-tauri -> target
 
       - name: Installer les dépendances frontend
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts=true
 
       - name: Construire l'APK Android (Gradle direct)
         env:

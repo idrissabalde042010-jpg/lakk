@@ -71,7 +71,7 @@ jobs:
           workspaces: src-tauri -> target
 
       - name: Installer les dépendances frontend
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts=true
 
       - name: Construire, signer et publier
         uses: tauri-apps/tauri-action@v0
