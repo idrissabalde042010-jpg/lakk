@@ -27,6 +27,17 @@
   const learnLang = $derived(app.profile.learnLang);
   const learnedCount = $derived(Object.keys(app.data.cards).length);
 
+  /** Jeux indisponibles en wolof (voix wolof absente ou règles propres à l'anglais). */
+  const WO_UNAVAILABLE_GAMES: GameType[] = [
+    'listening',        // Écoute — synthèse vocale (voix wolof absente)
+    'sentence_scramble', // Phrase Mix — grammaire anglaise
+    'spelling_bee',     // Épellation — règles anglaises + voix
+    'alphabet_car',     // Alphabet Car — alphabet et phonétique anglaises
+    'word_race',        // Word Race — synthèse vocale
+    'sound_hunter',     // Sound Hunter — sons anglaises + voix
+    'grammar_guardian', // Grammar Guardian — grammaire anglaise
+  ];
+
   // Écran de fin de jeu (célébration, rétention)
   let gameFinished = $state(false);
   let gameResult: { newBadge: MiniGameBadge | null; streakDays: number } | null = null;
@@ -131,15 +142,23 @@
 
     <div class="games-grid">
       {#each ALL_GAMES as type}
-        <button class="game-card" onclick={() => startGame(type)}>
-          <span class="game-icon">{GAME_LABELS[type].icon}</span>
-          <h3>{GAME_LABELS[type].name}</h3>
-          <p class="small muted">{GAME_LABELS[type].desc}</p>
-          {#if app.data.miniGameStats[type]?.bestScore}
-            <p class="small muted">Meilleur score : {app.data.miniGameStats[type].bestScore}</p>
-          {/if}
-          <span class="game-tag">{type === 'memory' ? 'Mémoire' : type === 'speed_match' ? 'Vitesse' : type === 'word_builder' ? 'Écriture' : type === 'listening' ? 'Écoute' : type === 'sentence_scramble' ? 'Grammaire' : 'Orthographe'}</span>
-        </button>
+        {#if learnLang === 'wo' && WO_UNAVAILABLE_GAMES.includes(type)}
+          <button class="game-card soon" disabled>
+            <span class="game-icon">⏳</span>
+            <h3>{GAME_LABELS[type].name}</h3>
+            <p class="small muted">Bientôt en wolof</p>
+          </button>
+        {:else}
+          <button class="game-card" onclick={() => startGame(type)}>
+            <span class="game-icon">{GAME_LABELS[type].icon}</span>
+            <h3>{GAME_LABELS[type].name}</h3>
+            <p class="small muted">{GAME_LABELS[type].desc}</p>
+            {#if app.data.miniGameStats[type]?.bestScore}
+              <p class="small muted">Meilleur score : {app.data.miniGameStats[type].bestScore}</p>
+            {/if}
+            <span class="game-tag">{type === 'memory' ? 'Mémoire' : type === 'speed_match' ? 'Vitesse' : type === 'word_builder' ? 'Écriture' : type === 'listening' ? 'Écoute' : type === 'sentence_scramble' ? 'Grammaire' : 'Orthographe'}</span>
+          </button>
+        {/if}
       {/each}
     </div>
 
@@ -402,4 +421,6 @@
   .badge-icon { font-size: 20px; }
 
   .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 24px; }
+  .game-card.soon { opacity: 0.55; pointer-events: none; }
+  .game-card.soon:hover { border-color: var(--line); box-shadow: none; }
 </style>

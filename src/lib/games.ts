@@ -164,6 +164,7 @@ export function generateRound(session: GameSession): GameRound | null {
   if (session.round >= session.maxRounds) return null;
   const vocab = session.vocab[session.round % session.vocab.length];
   const pool = getVocabPool().filter((v) => v.en !== vocab.en);
+  const learnLang = app.profile.learnLang;
 
   switch (session.type) {
     case 'memory': {
@@ -183,7 +184,7 @@ export function generateRound(session: GameSession): GameRound | null {
         answer: vocab.en,
         choices: shuffle([vocab.en, ...sample(pool, 3).map((v) => v.en)]),
         audioText: vocab.en,
-        hint: `Son anglais commence par « ${vocab.en[0].toUpperCase()} »`,
+        hint: `${learnLang === 'wo' ? 'Le mot wolof' : 'Son anglais'} commence par « ${vocab.en[0].toUpperCase()} »`,
       };
     }
 
@@ -201,7 +202,7 @@ export function generateRound(session: GameSession): GameRound | null {
     case 'word_builder': {
       const letters = shuffle(vocab.en.replace(/\s+/g, '').split(''));
       return {
-        question: `Écris « ${vocab.fr} » en anglais`,
+        question: `Écris « ${vocab.fr} »${learnLang === 'wo' ? '' : ' en anglais'}`,
         answer: vocab.en,
         choices: letters,
         audioText: vocab.en,
