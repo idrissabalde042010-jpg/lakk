@@ -29,6 +29,7 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 /** Langues d'apprentissage disponibles (pour le sélecteur). */
 export const LEARN_LANGUAGES = [
   { code: 'en', name: 'Anglais', native: 'English', available: true },
+  { code: 'wo', name: 'Wolof', native: 'Wolof', available: true },
   { code: 'es', name: 'Espagnol', native: 'Español', available: false },
   { code: 'de', name: 'Allemand', native: 'Deutsch', available: false },
   { code: 'ar', name: 'Arabe', native: 'العربية', available: false },
@@ -43,7 +44,6 @@ export const LEARN_LANGUAGES = [
   { code: 'nl', name: 'Néerlandais', native: 'Nederlands', available: false },
   { code: 'pl', name: 'Polonais', native: 'Polski', available: false },
   { code: 'vi', name: 'Vietnamien', native: 'Tiếng Việt', available: false },
-  { code: 'wo', name: 'Wolof', native: 'Wolof', available: true },
   { code: 'sw', name: 'Swahili', native: 'Kiswahili', available: false },
   { code: 'ha', name: 'Haoussa', native: 'Hausa', available: false },
   { code: 'am', name: 'Amharique', native: 'አማርኛ', available: false },
