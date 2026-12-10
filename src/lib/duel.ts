@@ -12,14 +12,33 @@ export function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
-/** Constitue le pool de vocabulaire pour le duel selon la langue apprise. */
+/** Constitue le pool de vocabulaire pour le duel selon la langue apprise.
+ * Garantit au moins 4 mots distincts pour pouvoir proposer 4 choix. */
 export function duelPool(
   learnLang: 'en' | 'es' | 'wo',
   cards: Vocab[],
   units: UnitData[],
 ): Vocab[] {
   const learned = cards.filter((v) => v.en.trim());
-  if (learned.length > 0) return learned;
+  if (learned.length > 0) {
+    // Complète avec le cours cible si trop peu de mots appris pour 4 choix.
+    if (learned.length >= 4) return learned;
+    const extra =
+      learnLang === 'wo' && units.length > 0
+        ? units.flatMap((u) =>
+            u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
+          )
+        : [];
+    const seen = new Set(learned.map((v) => v.en));
+    const merged = [...learned];
+    for (const v of extra) {
+      if (!seen.has(v.en) && merged.length < 8) {
+        seen.add(v.en);
+        merged.push(v);
+      }
+    }
+    if (merged.length > 0) return merged;
+  }
   // Wolof sans cartes apprises encore : utiliser tout le vocabulaire du cours wolof
   if (learnLang === 'wo' && units.length > 0) {
     return units.flatMap((u) =>

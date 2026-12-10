@@ -134,11 +134,10 @@
 <div class="games rise">
   {#if !selectedGame && !gameFinished}
     <!-- Sélection du jeu (disponible en wolof et en anglais) -->
-      <!-- Sélection du jeu -->
-      <header class="head">
-        <h1>🎮 Jeux</h1>
-        <p class="small muted">{learnedCount} mots appris — débloque plus de variété !</p>
-      </header>
+    <header class="head">
+      <h1>🎮 Jeux</h1>
+      <p class="small muted">{learnedCount} mots appris — débloque plus de variété !</p>
+    </header>
 
     <div class="games-grid">
       {#each ALL_GAMES as type}

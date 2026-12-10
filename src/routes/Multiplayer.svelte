@@ -6,6 +6,7 @@
   import { sfx, speak } from '../lib/audio';
   import { goBack } from '../lib/navigation';
   import { locale, _ } from 'svelte-i18n';
+  import { generateDuelQuestion as duelGenerateQuestion, duelPool as duelDuelPool } from '../lib/duel';
 
   // Profil du joueur actuel
   // const p = $derived(app.profile);
@@ -36,8 +37,6 @@
   let searchTimeout: ReturnType<typeof setTimeout> | null = null;
   let matchCheckInterval: ReturnType<typeof setInterval> | null = null;
 
-  import * as duel from '../lib/duel';
-
   // Profil du joueur actuel
   const p = $derived(app.profile);
 
@@ -51,12 +50,12 @@
     options: string[];
   } {
     const learnLang = app.profile.learnLang;
-    const pool = duel.duelPool(
+    const pool = duelDuelPool(
       learnLang,
       Object.values(app.data.cards).map((c) => c.vocab),
       app.course.units,
     );
-    const { question, correctAnswer, options, asked } = duel.generateDuelQuestion(
+    const { question, correctAnswer, options, asked } = duelGenerateQuestion(
       pool,
       askedDuels,
       learnLang,

@@ -236,13 +236,13 @@ function weightedPick<T>(items: Array<{ weight: number; value: T }>, random: () 
   return items[items.length - 1].value;
 }
 
-/** Clé de stockage pour les quêtes quotidiennes. */
-const QUESTS_KEY = 'lakk.quests.v1';
+/** Clé de stockage pour les quêtes quotidiennes (par langue d'apprentissage). */
+const QUESTS_KEY = (learnLang: string): string => `lakk.quests.v1.${learnLang}`;
 
 /** Charge les quêtes du jour depuis localStorage. */
-function loadDailyQuests(): DailyQuests | null {
+function loadDailyQuests(learnLang: string): DailyQuests | null {
   try {
-    const raw = localStorage.getItem(QUESTS_KEY);
+    const raw = localStorage.getItem(QUESTS_KEY(learnLang));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as DailyQuests;
     const today = new Date().toISOString().slice(0, 10);
@@ -254,9 +254,9 @@ function loadDailyQuests(): DailyQuests | null {
 }
 
 /** Sauvegarde les quêtes du jour dans localStorage. */
-function saveDailyQuests(quests: DailyQuests): void {
+function saveDailyQuests(quests: DailyQuests, learnLang: string): void {
   try {
-    localStorage.setItem(QUESTS_KEY, JSON.stringify(quests));
+    localStorage.setItem(QUESTS_KEY(learnLang), JSON.stringify(quests));
   } catch {
     // stockage indisponible
   }
@@ -270,7 +270,7 @@ export function generateDailyQuests(): DailyQuests {
   const today = new Date().toISOString().slice(0, 10);
 
   // Essaie de charger les quêtes existantes
-  const existing = loadDailyQuests();
+  const existing = loadDailyQuests(app.profile.learnLang);
   if (existing) return existing;
 
   // Vocabulaire connu
@@ -324,7 +324,7 @@ export function generateDailyQuests(): DailyQuests {
     allCompleted: false,
   };
 
-  saveDailyQuests(dailyQuests);
+  saveDailyQuests(dailyQuests, app.profile.learnLang);
   return dailyQuests;
 }
 
@@ -347,7 +347,7 @@ export function checkDailyQuest(quest: DailyQuest, userAnswer: string): boolean 
 
 /** Marque une quête comme terminée et met à jour les récompenses. */
 export function completeDailyQuest(tier: QuestTier): { quest: DailyQuest; chestReward?: ChestReward } | null {
-  const questsData = loadDailyQuests();
+  const questsData = loadDailyQuests(app.profile.learnLang);
   if (!questsData) return null;
 
   const quest = questsData.quests.find((q) => q.id === tier);
@@ -371,7 +371,7 @@ export function completeDailyQuest(tier: QuestTier): { quest: DailyQuest; chestR
   }
 
   app.save();
-  saveDailyQuests(questsData);
+  saveDailyQuests(questsData, app.profile.learnLang);
 
   // Détermine la récompense de coffre si applicable
   let chestReward: ChestReward | undefined;
@@ -396,11 +396,11 @@ export function completeDailyQuest(tier: QuestTier): { quest: DailyQuest; chestR
 
 /** Réclame le coffre bonus (visuel uniquement, gemmes déjà données). */
 export function claimBonusChest(): ChestReward | null {
-  const questsData = loadDailyQuests();
+  const questsData = loadDailyQuests(app.profile.learnLang);
   if (!questsData || !questsData.allCompleted || questsData.chestClaimed) return null;
 
   questsData.chestClaimed = true;
-  saveDailyQuests(questsData);
+  saveDailyQuests(questsData, app.profile.learnLang);
 
   return {
     type: 'bonus',
