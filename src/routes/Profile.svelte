@@ -133,6 +133,15 @@
     }),
   );
   const streakBroken = $derived(app.streakBroken());
+  const baobabMood = $derived(
+    streakBroken
+      ? p.streakDays === 0
+        ? 'sad'
+        : 'worried'
+      : p.streakDays > 0
+        ? 'happy'
+        : 'neutral'
+  );
   const maxXp = $derived(Math.max(1, ...week.map((w) => w.xp)));
   const emptyWeek = $derived(week.every((w) => w.xp === 0));
 
@@ -467,7 +476,7 @@
   </section>
 
   <section class="card baobab-card">
-    <Baobab streak={p.streakDays} size={108} />
+    <Baobab streak={p.streakDays} size={108} mood={baobabMood} />
     <div class="grow">
       <p class="eyebrow">Ton baobab</p>
       <p class="big"><strong>{p.streakDays}</strong> jour{p.streakDays > 1 ? 's' : ''}</p>

@@ -64,6 +64,15 @@
   const pauseUntil = $derived(app.pauseUntil());
   const streakBroken = $derived(app.streakBroken());
   const crownRemaining = $derived(Math.max(0, ring.target - ring.activeCount));
+  const baobabMood = $derived(
+    streakBroken
+      ? p.streakDays === 0
+        ? 'sad'
+        : 'worried'
+      : p.streakDays > 0
+        ? 'happy'
+        : 'neutral'
+  );
 
   // Mission du jour : tirage déterministe, preuve audio locale optionnelle.
   const today = dayKey();
@@ -351,7 +360,7 @@
   <!-- Série Vivante : la régularité plutôt qu'une chaîne fragile. -->
   <section class="card streak-card">
     <div class="streak-main">
-      <Baobab streak={p.streakDays} size={64} />
+      <Baobab streak={p.streakDays} size={64} mood={baobabMood} />
       <div class="grow">
         <p class="eyebrow">Série vivante</p>
         <p class="big"><strong>{ring.activeCount}</strong><span class="den">/ 7 jours actifs</span></p>
