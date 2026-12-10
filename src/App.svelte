@@ -59,6 +59,13 @@
     if (screen) screen.scrollTo(0, 0);
   });
 
+  // Titre de l'onglet du navigateur selon la langue apprise
+  $effect(() => {
+    document.title = app.profile.learnLang === 'wo'
+      ? 'Lakk — Apprends le wolof'
+      : 'Lakk — Apprends l\'anglais';
+  });
+
   // Touche Échap = retour sur tous les écrans secondaires (sauf lesson/express
   // qui gèrent leur propre confirmation avant de quitter une séance en cours).
   $effect(() => {
