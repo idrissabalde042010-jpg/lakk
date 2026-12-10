@@ -135,15 +135,6 @@
     }
   });
 
-  // La langue enregistrée dans le compte Supabase suit l'utilisateur d'un
-  // appareil à l'autre.
-  $effect(() => {
-    const lang = authUser?.learnLang;
-    if (lang && app.profile.learnLang !== lang) {
-      app.setLearnLang(lang);
-    }
-  });
-
   function finishLanguageSelect(): void {
     showLanguageSelect = false;
     app.clearLanguageChoice();
