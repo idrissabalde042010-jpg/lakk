@@ -149,6 +149,9 @@
           <span class="game-icon">{GAME_LABELS[type].icon}</span>
           <h3>{GAME_LABELS[type].name}</h3>
           <p class="small muted">{GAME_LABELS[type].desc}</p>
+          {#if app.data.miniGameStats[type]?.bestScore}
+            <p class="small muted">Meilleur score : {app.data.miniGameStats[type].bestScore}</p>
+          {/if}
           <span class="game-tag">{type === 'memory' ? 'Mémoire' : type === 'speed_match' ? 'Vitesse' : type === 'word_builder' ? 'Écriture' : type === 'listening' ? 'Écoute' : type === 'sentence_scramble' ? 'Grammaire' : 'Orthographe'}</span>
         </button>
       {/each}

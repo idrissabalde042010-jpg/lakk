@@ -38,23 +38,36 @@ function getLearnedVocab(): Vocab[] {
 }
 
 /** Vocabulaire de secours si rien appris. */
-const FALLBACK_VOCAB: Vocab[] = [
-  { en: 'hello', fr: 'bonjour' },
-  { en: 'goodbye', fr: 'au revoir' },
-  { en: 'thank you', fr: 'merci' },
-  { en: 'please', fr: "s'il te plaît" },
-  { en: 'yes', fr: 'oui' },
-  { en: 'no', fr: 'non' },
-  { en: 'water', fr: 'eau' },
-  { en: 'food', fr: 'nourriture' },
-  { en: 'friend', fr: 'ami' },
-  { en: 'family', fr: 'famille' },
-  { en: 'school', fr: 'école' },
-  { en: 'book', fr: 'livre' },
-  { en: 'pen', fr: 'stylo' },
-  { en: 'table', fr: 'table' },
-  { en: 'chair', fr: 'chaise' },
-];
+const FALLBACK_VOCAB: Vocab[] = app.profile.learnLang === 'wo'
+  ? [
+      { en: 'Salam aleekum !', fr: 'Bonjour !' },
+      { en: 'Naka nga def ?', fr: 'Comment vas-tu ?' },
+      { en: 'Maa ngi fi rekk, jërëjëf.', fr: 'Je vais bien, merci.' },
+      { en: 'Naka nga tudd ?', fr: 'Comment t\'appelles-tu ?' },
+      { en: 'Maa ngi tudd Idrissa.', fr: 'Je m\'appelle Idrissa.' },
+      { en: 'Bëgg naa jënd mburu.', fr: 'Je veux acheter du pain.' },
+      { en: 'Ñaata la ?', fr: 'Combien ça coûte ?' },
+      { en: 'Maa ngi dem marse.', fr: 'Je vais au marché.' },
+      { en: 'Dégg naa tuuti Wolof.', fr: 'Je comprends un peu le wolof.' },
+      { en: 'Baal ma, dégguma.', fr: 'Pardon, je ne comprends pas.' },
+    ]
+  : [
+      { en: 'hello', fr: 'bonjour' },
+      { en: 'goodbye', fr: 'au revoir' },
+      { en: 'thank you', fr: 'merci' },
+      { en: 'please', fr: "s'il te plaît" },
+      { en: 'yes', fr: 'oui' },
+      { en: 'no', fr: 'non' },
+      { en: 'water', fr: 'eau' },
+      { en: 'food', fr: 'nourriture' },
+      { en: 'friend', fr: 'ami' },
+      { en: 'family', fr: 'famille' },
+      { en: 'school', fr: 'école' },
+      { en: 'book', fr: 'livre' },
+      { en: 'pen', fr: 'stylo' },
+      { en: 'table', fr: 'table' },
+      { en: 'chair', fr: 'chaise' },
+    ];
 
 function getVocabPool(): Vocab[] {
   const learned = getLearnedVocab();
@@ -81,22 +94,27 @@ export function newGame(type: GameType): GameSession {
   };
   
   const config = configs[type] || { maxRounds: 10 };
-  
+
+  // Difficulté adaptative : si le joueur maîtrise déjà ce jeu (bestScore >= 80),
+  // on ajoute 2 rounds supplémentaires pour garder le challenge.
+  const stat = app.data.miniGameStats[type];
+  const bonusRounds = stat && stat.bestScore >= 80 ? 2 : 0;
+
   // Pour alphabet_car, on utilise l'alphabet au lieu du vocabulaire
-  const gameVocab = config.useAlphabet 
-    ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter, i) => ({ 
-        en: letter, 
+  const gameVocab = config.useAlphabet
+    ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter, i) => ({
+        en: letter,
         fr: `Lettre ${letter}`,
-        phonetic: getPhonetic(letter)
-      })) 
+        phonetic: getPhonetic(letter),
+      }))
     : sample(pool, Math.min(10, pool.length));
-  
+
   return {
     type,
     vocab: gameVocab as Vocab[],
     score: 0,
     round: 0,
-    maxRounds: config.maxRounds,
+    maxRounds: config.maxRounds + bonusRounds,
     streak: 0,
     bestStreak: 0,
     startTime: Date.now(),
