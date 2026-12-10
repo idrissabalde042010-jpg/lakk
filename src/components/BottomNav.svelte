@@ -10,6 +10,8 @@
   ] as const;
 
   const due = $derived(app.dueCards().length);
+  const learnLang = $derived(app.profile.learnLang);
+  const gamesLabel = $derived(learnLang === 'wo' ? 'Apprends le wolof' : 'Apprends l\'anglais');
 </script>
 
 <nav class="nav" aria-label="Navigation principale">
@@ -47,7 +49,7 @@
           </svg>
         {/if}
       </span>
-      <span class="lbl">{$_(t.labelKey)}</span>
+      <span class="lbl">{t.id === 'games' ? gamesLabel : $_(t.labelKey)}</span>
       {#if t.id === 'review' && due > 0}
         <span class="badge">{due}</span>
       {/if}
