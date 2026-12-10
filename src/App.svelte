@@ -22,6 +22,7 @@ import type { StreakBadge } from './lib/engine';
   import { maybeStartTour } from './lib/guidedTour';
   import { introSeen, markIntroSeen } from './lib/intro';
   import { hasChosenLanguage, markLanguageChosen } from './lib/langPref';
+  import { initNotifications } from './lib/notification';
   import { _ } from 'svelte-i18n';
   import {
     updaterState,
@@ -122,6 +123,9 @@ $effect(() => {
       authUser = null;
     } finally {
       authLoading = false;
+      // Notifications locales uniquement si l'utilisateur les a activées (opt-in)
+      // dans Profile. Rien ne se passe sinon — aucune permission n'est demandée.
+      void initNotifications();
     }
     const { data } = onAuthStateChange((user) => {
       authUser = user;

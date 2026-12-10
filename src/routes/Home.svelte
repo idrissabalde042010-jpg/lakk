@@ -80,6 +80,10 @@
   // Texte dynamique selon la langue d'apprentissage
   const readyText = $derived($_( `home.ready_${p.learnLang}` ) || $_('home.ready'));
 
+  // Révision espacée : mots dus aujourd'hui
+  const dueCount = $derived(app.dueCards().length);
+  const learningWolof = $derived(p.learnLang === 'wo');
+
   // État des quêtes quotidiennes
   let dailyQuests = $state<DailyQuests>(generateDailyQuests());
   let activeQuest = $state<QuestTier>('bronze');
@@ -436,6 +440,51 @@
       </div>
     {/if}
   </section>
+
+  <!-- Révision espacée : mots à réviser aujourd'hui -->
+  {#if dueCount > 0}
+    <section class="card review-card">
+      <div class="review-row">
+        <div class="grow">
+          <p class="eyebrow">Révision espacée</p>
+          <p class="review-title">{dueCount} mot{dueCount > 1 ? 's' : ''} à réviser aujourd'hui</p>
+          <p class="small muted">Chaque mot revient juste avant que vous ne l'oubliez. 🧠</p>
+        </div>
+        <button class="btn orange block" onclick={() => app.setScreen('review')}>
+          Réviser maintenant
+        </button>
+      </div>
+    </section>
+  {/if}
+
+  <!-- Wolof : mettre en avant le contenu wolof -->
+  {#if learningWolof}
+    <section class="card wolof-card">
+      <div class="wolof-row">
+        <div class="grow">
+          <p class="eyebrow">🌿 Wolof</p>
+          <p class="wolof-title">Vous apprenez le wolof</p>
+          <p class="small muted">10 unités · 30 leçons · 300 exercices — contenu vérifié sur le phrasebook wolof et le Wiktionnaire.</p>
+        </div>
+        <button class="btn ghost block" onclick={() => app.setLearnLang('en')}>
+          Passer à l'anglais
+        </button>
+      </div>
+    </section>
+  {:else}
+    <section class="card wolof-card">
+      <div class="wolof-row">
+        <div class="grow">
+          <p class="eyebrow">🌿 Wolof</p>
+          <p class="wolof-title">Découvrez le wolof</p>
+          <p class="small muted">10 unités · 30 leçons · 300 exercices — contenu vérifié sur le phrasebook wolof et le Wiktionnaire.</p>
+        </div>
+        <button class="btn orange block" onclick={() => app.setLearnLang('wo')}>
+          Essayer le wolof
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <section class="card hero">
     <div class="hero-row">
@@ -872,6 +921,51 @@
   }
   .link.recording {
     color: var(--rose);
+  }
+
+  /* Révision espacée */
+  .review-card {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .review-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+  .review-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 2px 0 4px;
+    color: var(--ink);
+  }
+
+  /* Wolof */
+  .wolof-card {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wolof-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--mango-soft);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+  }
+  .wolof-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 2px 0 4px;
+    color: var(--ink);
   }
 
   /* Séance Express */

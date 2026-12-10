@@ -59,6 +59,12 @@
     },
     "deep-link": {
       "schemes": ["lakk"]
+    },
+    "notification": {
+      "permission": {
+        "title": "Lakk",
+        "body": "Lakk aimerait vous envoyer des rappels doux pour pratiquer quelques minutes par jour. Vous pouvez les activer ou les désactiver à tout moment dans les réglages."
+      }
     }
   }
 }
