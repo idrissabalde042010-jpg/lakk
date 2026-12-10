@@ -120,6 +120,28 @@ fn open_chest() -> ChestResult {
     ChestResult { reward }
 }
 
+/// Statistiques personnelles (Piggy Bank) — niveaux et progression.
+/// Calculé côté Rust pour cohérence entre desktop et mobile.
+#[derive(serde::Serialize)]
+struct ProfileStats {
+    level: u32,
+    words_learned: u32,
+    total_xp: u32,
+    best_streak: u32,
+}
+
+/// Calcule le niveau à partir de l'XP total (1 niveau par 500 XP).
+#[tauri::command]
+fn profile_stats(xp_total: u32, words_learned: u32, streak_days: u32) -> ProfileStats {
+    let level = xp_total / 500 + 1;
+    ProfileStats {
+        level,
+        words_learned,
+        total_xp: xp_total,
+        best_streak: streak_days,
+    }
+}
+
 // ------------------------- Synthèse vocale native -------------------------
 //
 // WebKitGTK (Linux) n'implémente pas — ou très mal — `window.speechSynthesis`.
@@ -352,7 +374,8 @@ pub fn run() {
             speak_native,
             stop_native_speech,
             synthesize_edge_tts,
-            open_chest
+            open_chest,
+            profile_stats
         ])
         .run(tauri::generate_context!())
         .expect("erreur au démarrage de Lakk");

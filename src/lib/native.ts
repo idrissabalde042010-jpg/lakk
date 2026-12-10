@@ -97,3 +97,19 @@ export async function nativeOpenChest(): Promise<ChestReward | null> {
     return null;
   }
 }
+
+/** Statistiques personnelles côté Rust (niveau, mots, XP, meilleure série). */
+export interface ProfileStats {
+  level: number;
+  words_learned: number;
+  total_xp: number;
+  best_streak: number;
+}
+export async function nativeProfileStats(xpTotal: number, wordsLearned: number, streakDays: number): Promise<ProfileStats | null> {
+  if (!isTauri) return null;
+  try {
+    return await call<ProfileStats>('profile_stats', { xp_total: xpTotal, words_learned: wordsLearned, streak_days: streakDays });
+  } catch {
+    return null;
+  }
+}

@@ -26,7 +26,7 @@ import {
   addActiveDay,
 } from './engine';
 import { shuffle } from './shuffle';
-import { isTauri, nativeCourse, nativeReview, nativeStats, nativeOpenChest, type NativeStats, type ChestReward } from './native';
+import { isTauri, nativeCourse, nativeReview, nativeStats, nativeOpenChest, nativeProfileStats, type NativeStats, type ChestReward, type ProfileStats } from './native';
 import { DEFAULT_AVATAR, isValidAvatar, sanitizeName } from './profile';
 import { introSeen } from './intro';
 
@@ -476,6 +476,20 @@ class AppState {
     }
     this.save();
     return reward;
+  }
+
+  /** Statistiques personnelles (Piggy Bank) : niveau, mots, XP, meilleure série. */
+  async getProfileStats(): Promise<ProfileStats | null> {
+    const p = this.data.profile;
+    const native = await nativeProfileStats(p.xpTotal, this.cardCount(), p.streakDays);
+    if (native) return native;
+    // Fallback TypeScript hors Tauri
+    return {
+      level: Math.floor(p.xpTotal / 500) + 1,
+      words_learned: this.cardCount(),
+      total_xp: p.xpTotal,
+      best_streak: p.streakDays,
+    };
   }
 
   /** Démarre la leçon de reprise (2 minutes suffisent). */

@@ -158,6 +158,7 @@
   // --- Compte (Supabase) ---
   let authUser = $state<AuthUser | null>(null);
   let authLoading = $state(true);
+  let profileStats = $state<{ level: number; words_learned: number; total_xp: number; best_streak: number } | null>(null);
   let authError = $state<string | null>(null);
 
   let showAuth = $state(false);
@@ -235,6 +236,7 @@
       authUser = null;
     } finally {
       authLoading = false;
+      void app.getProfileStats().then((s) => { if (s) profileStats = s; });
     }
     const { data } = onAuthStateChange((user: AuthUser | null) => {
       authUser = user;
@@ -244,7 +246,6 @@
   onDestroy(() => authSubscription?.unsubscribe());
 
   async function checkUpdates(): Promise<void> {
-    updateCheckMessage = '';
     const result = await checkForUpdates({ silent: false });
     if (result.status === 'available' && result.version) {
       updateCheckMessage = $_( 'updater.available_short', { values: { version: result.version } });
@@ -488,6 +489,51 @@
       </div>
     </div>
   </section>
+
+  <!-- Niveau et statistiques personnelles (Piggy Bank) -->
+  {#if profileStats}
+    <section class="card piggy-bank">
+      <div class="row between">
+        <p class="eyebrow">Ton niveau</p>
+        <span class="chip mango">Niveau {profileStats.level}</span>
+      </div>
+      <div class="piggy-stats">
+        <div class="stat">
+          <strong>{profileStats.words_learned}</strong>
+          <span class="small muted">mots appris</span>
+        </div>
+        <div class="stat">
+          <strong>{profileStats.total_xp}</strong>
+          <span class="small muted">graines totales</span>
+        </div>
+        <div class="stat">
+          <strong>{profileStats.best_streak}</strong>
+          <span class="small muted">meilleure série</span>
+        </div>
+      </div>
+    </section>
+  {:else}
+    <section class="card piggy-bank">
+      <div class="row between">
+        <p class="eyebrow">Ton niveau</p>
+        <span class="chip mango">Niveau {Math.floor(p.xpTotal / 500) + 1}</span>
+      </div>
+      <div class="piggy-stats">
+        <div class="stat">
+          <strong>{app.cardCount()}</strong>
+          <span class="small muted">mots appris</span>
+        </div>
+        <div class="stat">
+          <strong>{p.xpTotal}</strong>
+          <span class="small muted">graines totales</span>
+        </div>
+        <div class="stat">
+          <strong>{p.streakDays}</strong>
+          <span class="small muted">série actuelle</span>
+        </div>
+      </div>
+    </section>
+  {/if}
 
   <!-- Série Vivante -->
   <section class="card streak-live">
@@ -1123,6 +1169,34 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 10px;
+  }
+  .piggy-bank {
+    margin-bottom: 10px;
+  }
+  .piggy-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .piggy-stats .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .piggy-stats .stat strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .piggy-stats .stat .small {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
   }
   .streak-live {
     margin-bottom: 10px;
