@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   duelPool,
   generateDuelQuestion,
+  normalizeText,
   shuffleArray,
 } from './duel';
 import type { Vocab, UnitData } from './engine';
@@ -123,5 +124,42 @@ describe('generateDuelQuestion', () => {
     // Avec 8 mots et un mélange aléatoire, il est quasi certain d'avoir
     // plusieurs ordres différents sur 20 tirages.
     expect(results.size).toBeGreaterThan(1);
+  });
+
+  describe('generateDuelQuestion — exactement 4 choix, pas de doublon', () => {
+    const poolWithDuplicates: Vocab[] = [
+      makeVocab('jërëjëf', 'merci'),
+      makeVocab('jërëjëf.', 'merci'), // doublon avec ponctuation
+      makeVocab('salam aleekum', 'bonjour'),
+      makeVocab('naka nga def', 'comment vas-tu'),
+      makeVocab('waaw', 'oui'),
+      makeVocab('déedéet', 'non'),
+    ];
+
+    it('returns exactly 4 options', () => {
+      const q = generateDuelQuestion(poolWithDuplicates, [], 'wo');
+      expect(q.options).toHaveLength(4);
+    });
+
+    it('has no duplicate options (normalized)', () => {
+      const q = generateDuelQuestion(poolWithDuplicates, [], 'wo');
+      const normalized = q.options.map((o) => normalizeText(o));
+      expect(new Set(normalized).size).toBe(4);
+    });
+
+    it('always includes the correct answer', () => {
+      const q = generateDuelQuestion(poolWithDuplicates, [], 'wo');
+      expect(q.options).toContain(q.correctAnswer);
+    });
+
+    it('distractors are never the correct answer (normalized)', () => {
+      const q = generateDuelQuestion(poolWithDuplicates, [], 'wo');
+      const correctNorm = normalizeText(q.correctAnswer);
+      q.options
+        .filter((o) => o !== q.correctAnswer)
+        .forEach((o) => {
+          expect(normalizeText(o)).not.toBe(correctNorm);
+        });
+    });
   });
 });

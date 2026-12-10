@@ -12,8 +12,20 @@ export function shuffleArray<T>(arr: T[]): T[] {
   return copy;
 }
 
+/** Normalise un texte pour la comparaison : minuscules, ponctuation retirée,
+ * espaces réduits. Permet de détecter les doublons comme « jërëjëf » /
+ * « jërëjëf. ». */
+export function normalizeText(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[.,!?;:()'"\u2018\u2019\u201c\u201d-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** Constitue le pool de vocabulaire pour le duel selon la langue apprise.
- * Garantit au moins 4 mots distincts pour pouvoir proposer 4 choix. */
+ * Déduplique par texte normalisé et garantit au moins 4 mots distincts
+ * pour pouvoir proposer 4 choix. */
 export function duelPool(
   learnLang: 'en' | 'es' | 'wo',
   cards: Vocab[],
@@ -21,29 +33,25 @@ export function duelPool(
 ): Vocab[] {
   const learned = cards.filter((v) => v.en.trim());
   if (learned.length > 0) {
+    const pool = deduplicate(learned);
+    if (pool.length >= 4) return pool;
     // Complète avec le cours cible si trop peu de mots appris pour 4 choix.
-    if (learned.length >= 4) return learned;
     const extra =
       learnLang === 'wo' && units.length > 0
         ? units.flatMap((u) =>
             u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
           )
         : [];
-    const seen = new Set(learned.map((v) => v.en));
-    const merged = [...learned];
-    for (const v of extra) {
-      if (!seen.has(v.en) && merged.length < 8) {
-        seen.add(v.en);
-        merged.push(v);
-      }
-    }
-    if (merged.length > 0) return merged;
+    return deduplicate([...pool, ...extra]);
   }
   // Wolof sans cartes apprises encore : utiliser tout le vocabulaire du cours wolof
   if (learnLang === 'wo' && units.length > 0) {
-    return units.flatMap((u) =>
-      u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
+    const pool = deduplicate(
+      units.flatMap((u) =>
+        u.lessons.flatMap((l) => l.exercises.filter((e) => e.vocab).map((e) => e.vocab!)),
+      ),
     );
+    if (pool.length > 0) return pool;
   }
   return [
     { en: 'hello', fr: 'bonjour' },
@@ -54,10 +62,26 @@ export function duelPool(
   ];
 }
 
+/** Déduplique un tableau de Vocab par texte normalisé. */
+function deduplicate(vocabs: Vocab[]): Vocab[] {
+  const seen = new Set<string>();
+  const result: Vocab[] = [];
+  for (const v of vocabs) {
+    const key = normalizeText(v.en);
+    if (!seen.has(key)) {
+      seen.add(key);
+      result.push(v);
+    }
+  }
+  return result;
+}
+
 /**
  * Génère une question de duel.
  * - Le libellé suit la langue apprise (« en wolof » / « en anglais »).
  * - 4 choix : 1 bonne réponse + 3 mauvaises tirées du même pool.
+ * - Pas de doublon (comparaison normalisée).
+ * - La bonne réponse est toujours incluse.
  * - Tirage sans remise : `asked` liste les mots déjà posés ; on les exclut.
  *   Quand tout le pool a été posé, on réinitialise le tirage.
  *
@@ -82,9 +106,25 @@ export function generateDuelQuestion(
   const langLabel = learnLang === 'wo' ? 'en wolof' : 'en anglais';
   const question = `Comment dit-on "${correct.fr}" ${langLabel} ?`;
 
-  const otherWords = pool.filter((v) => v.en !== correct.en);
-  const distractors = shuffleArray(otherWords).slice(0, 3).map((v) => v.en);
-  const options = shuffleArray([correct.en, ...distractors]);
+  const correctNormalized = normalizeText(correct.en);
+  const otherDistinct = pool.filter(
+    (v) => v.en !== correct.en && normalizeText(v.en) !== correctNormalized,
+  );
+  const distractors: string[] = [];
+  const seenDistractors = new Set<string>();
+  for (const v of otherDistinct) {
+    const key = normalizeText(v.en);
+    if (!seenDistractors.has(key)) {
+      seenDistractors.add(key);
+      distractors.push(v.en);
+    }
+    if (distractors.length >= 3) break;
+  }
 
-  return { question, correctAnswer: correct.en, options, asked: updatedAsked };
+  const options = shuffleArray([correct.en, ...distractors]);
+  // S'assurer d'avoir exactement 4 options (au pire on répète la bonne réponse,
+  // ce qui ne devrait pas arriver avec un pool >= 4 mots distincts).
+  while (options.length < 4) options.push(correct.en);
+
+  return { question, correctAnswer: correct.en, options: options.slice(0, 4), asked: updatedAsked };
 }
