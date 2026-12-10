@@ -66,3 +66,39 @@ describe('dailyMission — tirage déterministe', () => {
     expect(() => dailyMission('2026-11-26', [])).toThrow();
   });
 });
+
+describe('dailyMission — changement de langue (learnLang)', () => {
+  const today = '2026-12-10';
+
+  it('en anglais : pioche dans le deck anglais (MISSIONS)', () => {
+    const m = dailyMission(today, MISSIONS, 'en');
+    expect(MISSIONS.map((x) => x.id)).toContain(m.id);
+  });
+
+  it('en wolof : pioche dans le deck wolof (MISSIONS_WO)', () => {
+    const m = dailyMission(today, MISSIONS, 'wo');
+    expect(m.id.startsWith('wo-')).toBe(true);
+  });
+
+  it('même date + même langue = même mission', () => {
+    const a = dailyMission(today, MISSIONS, 'wo');
+    const b = dailyMission(today, MISSIONS, 'wo');
+    expect(a.id).toBe(b.id);
+  });
+
+  it('différentes langues peuvent donner des missions différentes', () => {
+    const en = dailyMission(today, MISSIONS, 'en');
+    const wo = dailyMission(today, MISSIONS, 'wo');
+    expect(wo.id.startsWith('wo-')).toBe(true);
+    expect(en.id.startsWith('wo-')).toBe(false);
+  });
+
+  it('le deck wolof est non vide et chaque mission wolof a un id wo-', () => {
+    expect(MISSIONS.length).toBeGreaterThan(0);
+    for (let i = 0; i < 365; i++) {
+      const date = new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10);
+      const m = dailyMission(date, MISSIONS, 'wo');
+      expect(m.id.startsWith('wo-')).toBe(true);
+    }
+  });
+});
