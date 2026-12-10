@@ -1,4 +1,14 @@
 import 'core-js/stable';
+
+// Polyfill crypto.randomUUID (Web Crypto API, absent des WebView anciens).
+if (typeof crypto !== 'undefined' && typeof (crypto as any).randomUUID !== 'function') {
+  (crypto as any).randomUUID = (() => {
+    const r = () => Math.floor(Math.random() * 256);
+    const h = (n: number) => n.toString(16).padStart(2, '0');
+    return `${h(r())}${h(r())}${h(r())}${h(r())}-${h(r())}${h(r())}-4${h(r() & 0x0f | 0x40)}-${h(8 + Math.floor(Math.random() * 4))}${h(r())}-${h(r())}${h(r())}${h(r())}${h(r())}${h(r())}${h(r())}`;
+  }) as any;
+}
+
 import './app.css';
 import { mount } from 'svelte';
 import App from './App.svelte';
