@@ -66,6 +66,23 @@
       : 'Lakk — Apprends l\'anglais';
   });
 
+  // Synchronise la langue d'apprentissage depuis Supabase UNE SEULE FOIS
+  // à la connexion, si le profil local n'a pas encore fait de choix.
+  // Plus jamais d'écrasement en continu après : le profil local fait
+  // autorité, et chaque changement est répercuté sur Supabase depuis Profile.
+  let learnLangSyncedFromSupabase = $state(false);
+  $effect(() => {
+    if (learnLangSyncedFromSupabase || !authUser) return;
+    if (
+      !hasChosenLanguage() &&
+      authUser.learnLang &&
+      authUser.learnLang !== app.profile.learnLang
+    ) {
+      app.setLearnLang(authUser.learnLang);
+    }
+    learnLangSyncedFromSupabase = true;
+  });
+
   // Touche Échap = retour sur tous les écrans secondaires (sauf lesson/express
   // qui gèrent leur propre confirmation avant de quitter une séance en cours).
   $effect(() => {
