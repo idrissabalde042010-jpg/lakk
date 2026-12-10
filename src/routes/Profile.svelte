@@ -4,6 +4,7 @@
   import { dayKey, mastery } from '../lib/engine';
   import Baobab from '../components/Baobab.svelte';
   import RegularityRing from '../components/RegularityRing.svelte';
+  import StreakChain from '../components/StreakChain.svelte';
   import MissionPolaroid from '../components/MissionPolaroid.svelte';
   import ErrorRadar from '../components/ErrorRadar.svelte';
   import { missionHistory } from '../lib/missions';
@@ -466,6 +467,7 @@
     </div>
     <div class="streak-live-row">
       <RegularityRing ring={ring} size={96} />
+      <StreakChain activeDays={p.activeDays} />
       <div class="grow">
         <p class="small muted">
           {#if ring.crown}
