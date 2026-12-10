@@ -3,7 +3,7 @@
   import type { Screen } from '../lib/store.svelte';
   import { pickRecommended, type HubPick } from '../lib/playHub';
   import { weakCards, dayKey } from '../lib/engine';
-  import { dailyMission, loadMissionLog } from '../lib/missions';
+  import { dailyMission, MISSIONS, loadMissionLog } from '../lib/missions';
   import { _ } from 'svelte-i18n';
   import { HUB_CARDS } from '../lib/hubCards';
 
@@ -11,16 +11,15 @@
   const weak = $derived(weakCards(cards));
   const today = $derived(dayKey());
   const missionLog = $derived(loadMissionLog());
+  const learnLang = $derived(app.profile.learnLang);
   const missionDone = $derived(!!missionLog[today]);
-  const mission = $derived(dailyMission(today));
+  const mission = $derived(dailyMission(today, MISSIONS, learnLang));
   const hasCompletedLessons = $derived(
     app.lessons.some((r) => app.isCompleted(r.u, r.l)),
   );
   const recommended: HubPick = $derived(
     pickRecommended({ weak, hasCompletedLessons, missionDone }),
   );
-  const learnLang = $derived(app.profile.learnLang);
-
   const pickLabel = $derived({
     mission: {
       title: $_('playhub.mission'),
@@ -143,19 +142,7 @@
   </header>
 
   <!-- Carte recommandée (grande, en haut) -->
-  {#if learnLang === 'wo' && recommended === 'mission'}
     <section class="card recommended">
-      <div class="rec-head">
-        <span class="badge rec-badge">{$_('playhub.badge_mission')}</span>
-        <span class="emoji" aria-hidden="true">🌤️</span>
-      </div>
-      <h2>{$_('playhub.recommended')}</h2>
-      <h3>Bientôt en wolof</h3>
-      <p class="small muted">
-        La mission du jour est en anglais pour l’instant. Le contenu wolof arrive bientôt.
-      </p>
-    </section>
-  {:else}
     <section class="card recommended">
       <div class="rec-head">
         <span class="badge rec-badge">{pickLabel.badge}</span>
@@ -168,7 +155,6 @@
         {pickLabel.actionLabel}
       </button>
     </section>
-  {/if}
 
   <!-- Grille d'activités -->
   <section class="grid">

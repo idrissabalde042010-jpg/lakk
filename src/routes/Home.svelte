@@ -5,13 +5,13 @@
   import { getSession, onAuthStateChange, type AuthUser } from '../lib/auth';
   import {
     dailyMission,
+    MISSIONS,
     completeMission,
     loadMissionLog,
     getMissionProof,
     saveMissionProof,
     type MissionLog,
-  } from '../lib/missions';
-  import Baobab from '../components/Baobab.svelte';
+  } from '../lib/missions';  import Baobab from '../components/Baobab.svelte';
   import ProgressRing from '../components/ProgressRing.svelte';
   import RegularityRing from '../components/RegularityRing.svelte';
   import PathNode from '../components/PathNode.svelte';
@@ -77,7 +77,7 @@
 
   // Mission du jour : tirage déterministe, preuve audio locale optionnelle.
   const today = dayKey();
-  const mission = dailyMission(today);
+  const mission = dailyMission(today, MISSIONS, p.learnLang);
   let missionLog = $state<MissionLog>(loadMissionLog());
   const missionDone = $derived(!!missionLog[today]);
   let proofUrl = $state<string | null>(getMissionProof(today));
@@ -417,21 +417,6 @@
   </section>
 
   <!-- Mission du jour : un petit transfert dans la vraie vie. -->
-  {#if learningWolof}
-    <section class="card mission-card">
-      <header class="head">
-        <h1>🌤️ Mission du jour</h1>
-        <p class="small muted">Bientôt en wolof</p>
-      </header>
-      <div class="empty card">
-        <div class="empty-badge">⏳</div>
-        <h2>Bientôt en wolof</h2>
-        <p class="small muted">
-          Les missions du jour sont en anglais pour l’instant. Le contenu wolof arrive bientôt.
-        </p>
-      </div>
-    </section>
-  {:else}
     <section class="card mission-card">
       <div class="mission-head">
         <div class="grow">
@@ -478,7 +463,6 @@
         </div>
       {/if}
     </section>
-  {/if}
 
   <!-- Révision espacée : mots à réviser aujourd'hui -->
   {#if dueCount > 0}
