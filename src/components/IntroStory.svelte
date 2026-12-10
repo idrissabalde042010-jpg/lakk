@@ -87,10 +87,20 @@
       radial-gradient(90% 60% at 50% 100%, var(--teal-soft), transparent 65%),
       var(--paper);
     overflow-y: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
   }
   .intro::-webkit-scrollbar {
-    display: none;
+    width: 7px;
+  }
+  .intro::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .intro::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+    border-radius: 999px;
+  }
+  .intro::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
   }
   .glow {
     position: absolute;
