@@ -539,39 +539,39 @@
   <section class="card streak-live">
     <div class="row between">
       <p class="eyebrow">Série vivante</p>
-      <span class="small muted">{ring.activeCount}/{ring.target} jours actifs</span>
+      <span class="chip mango">{ring.activeCount} / {ring.target}</span>
     </div>
     <div class="streak-live-row">
-      <RegularityRing ring={ring} size={96} />
-      <StreakChain activeDays={p.activeDays} />
-      <div class="grow">
-        <p class="small muted">
-          {#if ring.crown}
-            Couronne de régularité ! Ta semaine est complète. 🌿
-          {:else}
-            Encore {crownRemaining} jour{crownRemaining > 1 ? 's' : ''} pour ta couronne.
-          {/if}
-        </p>
-        <p class="small muted">🎟️ Joker mensuel : {jokerAvailable ? 'disponible' : 'utilisé ce mois-ci'}</p>
-        <p class="small muted">⏸ Pause : {paused ? `jusqu’au ${pauseUntil}` : 'aucune'}</p>
-        <div class="streak-actions">
-          {#if paused}
-            <button class="mini-btn" onclick={resumeFromPause}>Reprendre</button>
-          {:else}
-            <button class="mini-btn" onclick={planPause}>Pause 7 jours</button>
-          {/if}
-          {#if streakBroken}
-            <button class="mini-btn rose" onclick={doRepairStreak}>Réparer ma série</button>
-          {:else}
-            {#if p.freezeCount > 0}
-              <button class="mini-btn cyan" onclick={doUseFreeze}>❄️ Geler ma série</button>
-            {/if}
-            {#if jokerAvailable}
-              <button class="mini-btn mango" onclick={doUseJoker}>🎟️ Joker du mois</button>
-            {/if}
-          {/if}
-        </div>
+      <div class="ring-side">
+        <RegularityRing ring={ring} size={80} />
+        <StreakChain activeDays={p.activeDays} />
       </div>
+      <div class="streak-info">
+        {#if ring.crown}
+          <p class="streak-status good">👑 Couronne de régularité ! Ta semaine est complète.</p>
+        {:else}
+          <p class="streak-status">Encore {crownRemaining} jour{crownRemaining > 1 ? 's' : ''} pour ta couronne.</p>
+        {/if}
+        <p class="streak-detail">🎟️ Joker mensuel : {jokerAvailable ? 'disponible' : 'utilisé ce mois-ci'}</p>
+        <p class="streak-detail">⏸ Pause : {paused ? `jusqu’au ${pauseUntil}` : 'aucune'}</p>
+      </div>
+    </div>
+    <div class="streak-actions">
+      {#if paused}
+        <button class="mini-btn" onclick={resumeFromPause}>Reprendre</button>
+      {:else}
+        <button class="mini-btn" onclick={planPause}>Pause 7 jours</button>
+      {/if}
+      {#if streakBroken}
+        <button class="mini-btn rose" onclick={doRepairStreak}>Réparer ma série</button>
+      {:else}
+        {#if p.freezeCount > 0}
+          <button class="mini-btn cyan" onclick={doUseFreeze}>❄️ Geler ma série</button>
+        {/if}
+        {#if jokerAvailable}
+          <button class="mini-btn mango" onclick={doUseJoker}>🎟️ Joker du mois</button>
+        {/if}
+      {/if}
     </div>
   </section>
 
@@ -1203,12 +1203,40 @@
   }
   .streak-live-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .ring-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .streak-info {
+    flex: 1;
+    min-width: 180px;
+  }
+  .streak-status {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .streak-status.good {
+    color: var(--teal);
+  }
+  .streak-detail {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--ink-soft);
   }
   .streak-actions {
-    margin-top: 8px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .fieldbook {
     margin-bottom: 10px;
