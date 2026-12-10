@@ -26,7 +26,7 @@ import {
   addActiveDay,
 } from './engine';
 import { shuffle } from './shuffle';
-import { isTauri, nativeCourse, nativeReview, nativeStats, type NativeStats } from './native';
+import { isTauri, nativeCourse, nativeReview, nativeStats, nativeOpenChest, type NativeStats, type ChestReward } from './native';
 import { DEFAULT_AVATAR, isValidAvatar, sanitizeName } from './profile';
 import { introSeen } from './intro';
 
@@ -452,6 +452,30 @@ class AppState {
       return { ok: true, msg: 'Série réparée pour 50 gemmes.' };
     }
     return { ok: false, msg: 'Pas assez de gemmes.' };
+  }
+
+  /** Tire le coffre surprise (Rust) et applique la récompense au profil. */
+  async openChest(): Promise<ChestReward | null> {
+    const reward = await nativeOpenChest();
+    if (!reward) return null;
+    const p = this.data.profile;
+    const now = Date.now();
+    const today = dayKey(now);
+    switch (reward.type) {
+      case 'gems':
+        p.gems += reward.amount;
+        break;
+      case 'xp':
+        p.xpTotal += reward.amount;
+        p.xpToday += reward.amount;
+        addActiveDay(p, today);
+        break;
+      case 'freeze':
+        p.freezeCount += reward.amount;
+        break;
+    }
+    this.save();
+    return reward;
   }
 
   /** Démarre la leçon de reprise (2 minutes suffisent). */
