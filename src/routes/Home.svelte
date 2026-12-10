@@ -526,8 +526,9 @@
         🎲 Leçon aléatoire
       </button>
     {:else}
-      <button class="btn ghost block" disabled aria-label="Aucune leçon complétée">
-        🎲 Leçon aléatoire
+      <p class="small muted">Aucune leçon complétée pour l'instant.</p>
+      <button class="btn ghost block" onclick={continueLesson} aria-label="Première leçon">
+        🏁 Commencer la première leçon
       </button>
     {/if}
   </section>
