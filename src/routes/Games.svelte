@@ -122,21 +122,7 @@
 
 <div class="games rise">
   {#if !selectedGame && !gameFinished}
-    {#if learnLang === 'wo'}
-      <!-- Mini-jeux pas encore disponibles en wolof -->
-      <header class="head">
-        <h1>🎮 Jeux</h1>
-        <p class="small muted">Mini-jeux de vocabulaire</p>
-      </header>
-      <div class="empty card">
-        <div class="empty-badge">⏳</div>
-        <h2>Bientôt en wolof</h2>
-        <p class="small muted">
-          Les mini-jeux utilisent du contenu en anglais pour l’instant. Le contenu wolof arrive bientôt.
-        </p>
-        <button class="btn block" onclick={() => { selectedGame = null; session = null; }}>Retour au hub</button>
-      </div>
-    {:else}
+    <!-- Sélection du jeu (disponible en wolof et en anglais) -->
       <!-- Sélection du jeu -->
       <header class="head">
         <h1>🎮 Jeux</h1>
@@ -158,7 +144,6 @@
     </div>
 
     <p class="footer-note">Gratuit, sans pub, hors ligne.</p>
-    {/if}
 
   {:else}
     <!-- Jeu en cours -->
