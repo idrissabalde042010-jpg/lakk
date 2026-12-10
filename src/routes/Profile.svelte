@@ -132,6 +132,7 @@
       };
     }),
   );
+  const streakBroken = $derived(app.streakBroken());
   const maxXp = $derived(Math.max(1, ...week.map((w) => w.xp)));
   const emptyWeek = $derived(week.every((w) => w.xp === 0));
 
@@ -284,6 +285,26 @@
   function resumeFromPause(): void {
     app.cancelPause();
     app.notify('Pause annulée. On reprend !');
+  }
+
+  function doUseFreeze(): void {
+    if (app.useFreeze()) {
+      app.notify('Gel utilisé : ta série est protégée aujourd’hui. ❄️');
+    }
+  }
+
+  function doUseJoker(): void {
+    if (app.useJoker()) {
+      app.notify('Joker du mois utilisé : un jour manqué pardonné. 🎟️');
+    }
+  }
+
+  function doRepairStreak(): void {
+    const { ok, msg } = app.repairStreak();
+    app.notify(msg);
+    if (ok) {
+      // Recharge les données affichées
+    }
   }
 
   async function handleAuth(): Promise<void> {
@@ -483,6 +504,16 @@
             <button class="mini-btn" onclick={resumeFromPause}>Reprendre</button>
           {:else}
             <button class="mini-btn" onclick={planPause}>Pause 7 jours</button>
+          {/if}
+          {#if streakBroken}
+            <button class="mini-btn rose" onclick={doRepairStreak}>Réparer ma série</button>
+          {:else}
+            {#if p.freezeCount > 0}
+              <button class="mini-btn cyan" onclick={doUseFreeze}>❄️ Geler ma série</button>
+            {/if}
+            {#if jokerAvailable}
+              <button class="mini-btn mango" onclick={doUseJoker}>🎟️ Joker du mois</button>
+            {/if}
           {/if}
         </div>
       </div>
@@ -1062,6 +1093,21 @@
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
+  }
+  .mini-btn.rose {
+    border-color: var(--rose);
+    background: color-mix(in srgb, var(--rose) 15%, transparent);
+    color: var(--rose);
+  }
+  .mini-btn.cyan {
+    border-color: var(--cyan);
+    background: color-mix(in srgb, var(--cyan) 15%, transparent);
+    color: var(--cyan);
+  }
+  .mini-btn.mango {
+    border-color: var(--mango);
+    background: color-mix(in srgb, var(--mango) 15%, transparent);
+    color: var(--mango);
   }
   .baobab-card {
     display: flex;

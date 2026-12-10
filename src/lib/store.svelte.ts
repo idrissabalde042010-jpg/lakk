@@ -8,6 +8,7 @@ import {
   cancelPause as engineCancelPause,
   dailyGoalPercent,
   dayKey,
+  grantWeeklyFreezes,
   isDue,
   isJokerAvailable,
   isPaused,
@@ -16,9 +17,13 @@ import {
   newProfile,
   registerLesson,
   regularityRing as computeRegularityRing,
+  repairStreak as engineRepairStreak,
   reviewCard,
   startPause as engineStartPause,
   type RegularityRingData,
+  consumeMonthlyJoker as engineConsumeJoker,
+  yesterdayKey,
+  addActiveDay,
 } from './engine';
 import { shuffle } from './shuffle';
 import { isTauri, nativeCourse, nativeReview, nativeStats, type NativeStats } from './native';
@@ -395,6 +400,58 @@ class AppState {
   cancelPause(): void {
     engineCancelPause(this.data.profile);
     this.save();
+  }
+
+  /** Utilise un gel hebdomadaire pour protéger la série aujourd'hui. */
+  useFreeze(): boolean {
+    const p = this.data.profile;
+    if (p.freezeCount <= 0) return false;
+    grantWeeklyFreezes(p, Date.now()); // s'assure que les gels sont à jour
+    if (p.freezeCount <= 0) return false;
+    p.freezeCount -= 1;
+    addActiveDay(p, dayKey());
+    this.save();
+    return true;
+  }
+
+  /** Consomme le joker mensuel pour protéger la série aujourd'hui. */
+  useJoker(): boolean {
+    const p = this.data.profile;
+    if (!engineConsumeJoker(p, Date.now())) return false;
+    addActiveDay(p, dayKey());
+    this.save();
+    return true;
+  }
+
+  /** Répare la série perdue. Gratuit une fois, puis 50 gemmes. */
+  repairStreak(): { ok: boolean; msg: string } {
+    const p = this.data.profile;
+    const today = dayKey();
+    const yesterday = yesterdayKey();
+    const canRepair =
+      p.streakDays === 0 && p.lastActive != null && p.lastActive < yesterday;
+    if (!canRepair) {
+      return { ok: false, msg: 'Rien à réparer pour l\'instant.' };
+    }
+    const freeKey = 'lakk.freeRepairUsed';
+    const freeUsed = localStorage.getItem(freeKey) === 'true';
+    if (!freeUsed) {
+      // Réparation gratuite une fois
+      p.streakDays = 1;
+      p.lastActive = today;
+      p.xpToday = 0;
+      addActiveDay(p, today);
+      localStorage.setItem(freeKey, 'true');
+      this.save();
+      return { ok: true, msg: 'Série réparée (offert une fois).' };
+    }
+    // Sinon : 50 gemmes via le moteur
+    const ok = engineRepairStreak(p, Date.now());
+    if (ok) {
+      this.save();
+      return { ok: true, msg: 'Série réparée pour 50 gemmes.' };
+    }
+    return { ok: false, msg: 'Pas assez de gemmes.' };
   }
 
   /** Démarre la leçon de reprise (2 minutes suffisent). */
