@@ -2,7 +2,6 @@ name: iOS build
 
 # IPA iOS NON SIGNÉ, nommé exactement lakk.ipa (méthode officielle Tauri v2).
 # - workflow_dispatch : artifact de test uniquement, SANS Release.
-# - push sur tag v*   : upload de lakk.ipa dans la Release.
 #
 # Le CLI Tauri v2 (tauri ios init / tauri ios build) est utilisé sur macOS.
 # Si le code signing exige un compte Apple (indisponible ici), le script
@@ -12,9 +11,6 @@ name: iOS build
 # Aucun compte développeur Apple requis.
 
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
 
 permissions:
