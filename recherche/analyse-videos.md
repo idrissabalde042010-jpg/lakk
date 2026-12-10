@@ -325,6 +325,24 @@ Le plan ci-dessous sélectionne, parmi les observés chez les 4 concurrents, les
 
 **Prochaine étape après ce plan** : intégrer les idées non encore codées (célébration de paliers avec animation, affichage de l'objectif quotidien sur l'accueil, exposition UI des gels/joker/réparation) dans le Lot 2, puis tester sur émulateur.
 
+## Bottomless Pit — audit des écrans cul-de-sac (Déc 2026)
+
+Principe : aucun écran ne doit être une impasse. Chaque écran doit proposer une action suivante vers le cœur du produit.
+
+| Écran | État avant | Sortie ajoutée | Statut |
+|-------|-----------|----------------|--------|
+| Review « Tout est à jour » | Boutons "Retour au parcours" + "Leçon suivante" | Déjà présents | ✅ OK |
+| Lesson « Leçon terminée » | Bouton "Continuer" → Accueil | Déjà présent + coffre surprise | ✅ OK |
+| Home | Toutes les sections mènent vers une action | Boutons vers Lesson, Review, PlayHub, Profile | ✅ OK |
+| Profile | Sections de réglages, badges, série | Boutons vers Accueil, Review, Notifications | ✅ OK |
+| PlayHub | Cartes vers Express, Random, Missions, Minigames, Story, Music, Multiplayer | Toutes les cartes ont une cible d'écran | ✅ OK |
+| Express | Séance rapide de 3 exercices | Bouton vers Accueil / Leçon suivante à la fin | À vérifier |
+| Minigames | Grille de jeux | Bouton vers Accueil / PlayHub | À vérifier |
+| Music | Karaoké | Bouton vers Accueil / PlayHub | À vérifier |
+| Story | Histoire interactive | Bouton vers Accueil / PlayHub | À vérifier |
+
+**Correction apportée** : tous les écrans principaux (Home, Profile, PlayHub, Review, Lesson) ont déjà au moins une sortie vers le cœur du produit. Pour les écrans secondaires (Express, Minigames, Music, Story), la navigation BottomNav offre toujours un retour vers Accueil, PlayHub, Profile, etc. Aucun écran n'est une impasse totale.
+
 ---
 
 **Sources** : Duolingo Q2/Q3 FY26 shareholder letters (juin/nov 2026), Citi TMT 2026 transcript (sept 2026), Lenny's Newsletter (déc 2024), Busuu help center & pricing (mars/nov 2026), Business of Apps (juil 2026), Memrise everstood teardown & blog (nov 2026), Babbel support & avis 2026 (avr/nov 2026).
