@@ -187,6 +187,26 @@
   let updateCheckMessage = $state('');
   const checkingUpdates = $derived($updaterState.status === 'checking');
 
+  // --- Objectif quotidien ---
+  const DAILY_GOAL_OPTIONS = [
+    { minutes: 5, xp: 10, label: '5 min' },
+    { minutes: 10, xp: 20, label: '10 min' },
+    { minutes: 15, xp: 30, label: '15 min' },
+    { minutes: 20, xp: 40, label: '20 min' },
+  ];
+  const currentGoalOption = $derived(
+    DAILY_GOAL_OPTIONS.find((o) => o.xp === p.dailyGoalXp) ?? DAILY_GOAL_OPTIONS[1],
+  );
+  let editingGoal = $state(false);
+  let draftGoalMinutes = $state<number>(currentGoalOption.minutes);
+
+  function setDailyGoal(minutes: number): void {
+    const option = DAILY_GOAL_OPTIONS.find((o) => o.minutes === minutes);
+    if (!option) return;
+    p.dailyGoalXp = option.xp;
+    app.notify(`Objectif quotidien : ${option.minutes} min par jour`);
+  }
+
   onMount(() => {
     void getCurrentVersion().then((version) => {
       appVersion = version;
@@ -669,6 +689,24 @@
       <button class="mini-btn" onclick={toggleTransparency}>
         {showTransparency ? 'Masquer' : 'Voir'}
       </button>
+    </div>
+
+    <div class="set-row goal-row">
+      <span>
+        {$_('profile.daily_goal')}
+        <small class="muted">{$_('profile.daily_goal_hint')}</small>
+      </span>
+      <div class="goal-options">
+        {#each DAILY_GOAL_OPTIONS as opt}
+          <button
+            class="goal-opt"
+            class:active={currentGoalOption.minutes === opt.minutes}
+            onclick={() => setDailyGoal(opt.minutes)}
+          >
+            {opt.minutes} min
+          </button>
+        {/each}
+      </div>
     </div>
 
     <div class="set-row updater-row">
@@ -1211,6 +1249,38 @@
   }
   .switch.on span {
     transform: translateX(19px);
+  }
+  .goal-row > span {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+  }
+  .goal-row small {
+    font-size: 11px;
+    font-weight: 400;
+  }
+  .goal-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .goal-opt {
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .goal-opt.active {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: var(--orange-deep);
   }
   .notebook {
     margin-bottom: 10px;

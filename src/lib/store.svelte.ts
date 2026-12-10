@@ -445,6 +445,16 @@ class AppState {
     this.save();
   }
 
+  setDailyGoal(xp: number): void {
+    this.data.profile.dailyGoalXp = xp;
+    this.save();
+  }
+
+  setEngagementCompleted(done: boolean): void {
+    this.data.profile.engagementCompleted = done;
+    this.save();
+  }
+
   reset(): void {
     this.data = defaultState();
     this.save();

@@ -221,6 +221,7 @@
     },
     "settings": "Réglages",
     "daily_goal": "Objectif par jour",
+    "daily_goal_hint": "temps d'apprentissage par jour",
     "dark_mode": "Thème sombre",
     "unlimited_energy": "Énergie illimitée",
     "unlimited_energy_hint": "toujours gratuit",
@@ -384,5 +385,14 @@
     "no": "Non",
     "save": "Enregistrer",
     "close": "Fermer"
+  },
+  "engagement": {
+    "title": "Ton objectif quotidien",
+    "subtitle": "Combien de minutes par jour veux-tu apprendre ?",
+    "commit": "Je m'engage à apprendre {minutes} min par jour"
+  },
+  "badge": {
+    "earned": "Nouveau badge !",
+    "streak": "{days} jours de série"
   }
 }

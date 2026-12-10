@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { app } from './lib/store.svelte';
+import type { StreakBadge } from './lib/engine';
   import { locale, setLocale } from './lib/i18n';
   import Home from './routes/Home.svelte';
   import Lesson from './routes/Lesson.svelte';
@@ -39,6 +40,20 @@
   let authUser = $state<AuthUser | null>(null);
   let authLoading = $state(true);
   const isAuthenticated = $derived(!!authUser);
+
+// Célébration de nouveaux badges de série
+let celebratingBadge = $state<number | null>(null);
+let prevBadges = $state<Record<string, StreakBadge>>({});
+
+$effect(() => {
+  const badges = app.profile.badges;
+  Object.entries(badges).forEach(([days, badge]) => {
+    if (!prevBadges[days]) {
+      celebratingBadge = parseInt(days, 10);
+    }
+  });
+  prevBadges = { ...badges };
+});
 
   // État des écrans d'onboarding (app + langues)
   let showLanguageSelect = $state(false);
@@ -211,9 +226,21 @@
     </div>
   {/if}
 
+  {#if celebratingBadge}
+    <div class="update-banner badge-banner" role="alert">
+      <div class="update-info">
+        <span class="update-icon">🎉</span>
+        <span class="update-text">{$_('badge.earned')} - {$_('badge.streak', { values: { days: celebratingBadge } })}</span>
+      </div>
+      <div class="update-actions">
+        <button class="btn ghost" onclick={() => { celebratingBadge = null; }}>{$_('common.close')}</button>
+      </div>
+    </div>
+  {/if}
+
   {#if authLoading}
     <!-- Authentification en cours, on n'affiche rien encore (évite le flash) -->
-  {:else if !isAuthenticated}
+  {:else if !isAuthenticated || !app.profile.engagementCompleted}
     <Onboarding />
   {:else if showLanguageSelect}
     <LanguageSelect onDone={finishLanguageSelect} />
@@ -290,6 +317,9 @@
   }
   .update-banner.error {
     border-color: var(--rose);
+  }
+  .update-banner.badge-banner {
+    border-color: var(--teal);
   }
   @keyframes slideDown {
     from {

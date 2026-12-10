@@ -285,6 +285,8 @@ export interface Profile {
   lastFreezeGrantWeek: number | null;
   /** Badges de série gagnés (clé = nombre de jours en string, ex: "7", "30") */
   badges: Record<string, StreakBadge>;
+  /** Vrai si l'utilisateur a défini son objectif quotidien à l'inscription. */
+  engagementCompleted: boolean;
 }
 
 export function newProfile(name: string): Profile {
@@ -310,6 +312,7 @@ export function newProfile(name: string): Profile {
     freezeCount: 0,
     lastFreezeGrantWeek: null,
     badges: {},
+    engagementCompleted: false,
   };
 }
 

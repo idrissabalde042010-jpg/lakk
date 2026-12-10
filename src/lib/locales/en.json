@@ -221,6 +221,7 @@
     },
     "settings": "Settings",
     "daily_goal": "Daily goal",
+    "daily_goal_hint": "daily learning time",
     "dark_mode": "Dark mode",
     "unlimited_energy": "Unlimited energy",
     "unlimited_energy_hint": "always free",
@@ -384,5 +385,14 @@
     "no": "No",
     "save": "Save",
     "close": "Close"
+  },
+  "engagement": {
+    "title": "Your daily goal",
+    "subtitle": "How many minutes per day do you want to learn?",
+    "commit": "I commit to learning {minutes} min per day"
+  },
+  "badge": {
+    "earned": "New badge!",
+    "streak": "{days} day streak"
   }
 }
