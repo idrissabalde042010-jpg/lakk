@@ -280,6 +280,13 @@ function mergePersist(local: Persist, remote: Persist): Persist {
     completed: { ...local.completed, ...remote.completed },
     history: { ...local.history },
     errors: [...local.errors, ...remote.errors],
+    miniGameStats: { ...local.miniGameStats, ...remote.miniGameStats },
+    miniGameBadges: [...local.miniGameBadges, ...remote.miniGameBadges],
+    miniGameStreakDays:
+      remote.miniGameStreakDays >= local.miniGameStreakDays
+        ? remote.miniGameStreakDays
+        : local.miniGameStreakDays,
+    miniGameLastPlayed: remote.miniGameLastPlayed ?? local.miniGameLastPlayed,
   };
   // Cartes : garde la plus avancée (stabilité max)
   for (const [key, remoteCard] of Object.entries(remote.cards)) {

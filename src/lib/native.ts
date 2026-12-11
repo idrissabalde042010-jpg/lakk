@@ -78,3 +78,38 @@ export async function nativeReview(card: Card, grade: Grade, now = Date.now()): 
     return null;
   }
 }
+
+/** Tire le coffre surprise côté Rust. Renvoie null hors Tauri ou si aucun coffre. */
+export interface ChestReward {
+  type: 'gems' | 'xp' | 'freeze';
+  amount: number;
+}
+export async function nativeOpenChest(): Promise<ChestReward | null> {
+  if (!isTauri) return null;
+  try {
+    const result = await call<{ reward: { type: string; amount: number } | null }>('open_chest');
+    if (!result?.reward) return null;
+    const type = result.reward.type === 'Gems' ? 'gems'
+      : result.reward.type === 'Xp' ? 'xp'
+      : 'freeze';
+    return { type, amount: result.reward.amount };
+  } catch {
+    return null;
+  }
+}
+
+/** Statistiques personnelles côté Rust (niveau, mots, XP, meilleure série). */
+export interface ProfileStats {
+  level: number;
+  words_learned: number;
+  total_xp: number;
+  best_streak: number;
+}
+export async function nativeProfileStats(xpTotal: number, wordsLearned: number, streakDays: number): Promise<ProfileStats | null> {
+  if (!isTauri) return null;
+  try {
+    return await call<ProfileStats>('profile_stats', { xp_total: xpTotal, words_learned: wordsLearned, streak_days: streakDays });
+  } catch {
+    return null;
+  }
+}

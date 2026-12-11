@@ -29,6 +29,11 @@ keystore.properties
 .DS_Store
 Thumbs.db
 
+# Variables d'environnement — ne jamais committer (contiennent des clés réelles)
+.env
+.env.local
+.env.*.local
+
 # Temp
 *.tmp
 *.temp

@@ -14,6 +14,27 @@ export interface AuthUser {
   learnLang: LearnLangCode | null;
 }
 
+/** Mode test développement uniquement : saute Supabase et utilise un faux utilisateur local.
+ * Ne JAMAIS activer en production :
+ * - `import.meta.env.DEV` est faux en build de production (Vite),
+ * - `VITE_DEV_FAKE_AUTH` n'est défini que dans `.env.local`, qui est gitignorée. */
+export function isDevFakeAuth(): boolean {
+  return (
+    typeof import.meta !== 'undefined' &&
+    import.meta.env.DEV === true &&
+    import.meta.env.VITE_DEV_FAKE_AUTH === '1'
+  );
+}
+
+/** Faux utilisateur local pour le test en développement. */
+export const FAKE_AUTH_USER: AuthUser = {
+  id: 'dev-fake-user',
+  email: 'dev@lakk.local',
+  first_name: 'Idrissa',
+  age: 16,
+  learnLang: 'en',
+};
+
 export interface ProfileUpdates {
   first_name?: string;
   age?: number;
@@ -215,6 +236,7 @@ export async function resetPassword(email: string): Promise<void> {
 /*──────────────────────────────── getSession ──────────────────────────────*/
 
 export async function getSession(): Promise<AuthUser | null> {
+  if (isDevFakeAuth()) return { ...FAKE_AUTH_USER };
   if (!isSupabaseAvailable()) return null;
   const supabase = client();
   const { data } = await supabase.auth.getSession();
@@ -238,6 +260,10 @@ export async function getSession(): Promise<AuthUser | null> {
 /*──────────────────────── onAuthStateChange ───────────────────────────────*/
 
 export function onAuthStateChange(callback: (user: AuthUser | null) => void) {
+  if (isDevFakeAuth()) {
+    callback({ ...FAKE_AUTH_USER });
+    return { data: { subscription: { unsubscribe: () => {} } } };
+  }
   if (!isSupabaseAvailable()) {
     callback(null);
     return { data: { subscription: { unsubscribe: () => {} } } };

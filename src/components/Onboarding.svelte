@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { signUp, signIn, resetPassword, type SignUpResult, type AuthUser } from '../lib/auth';
+  import { signUp, signIn, resetPassword, type SignUpResult, type AuthUser, getSession } from '../lib/auth';
   import { app } from '../lib/store.svelte';
   import { _ } from 'svelte-i18n';
   import { introSeen, markIntroSeen } from '../lib/intro';
   import { parseAge } from '../lib/age';
 
-  let mode = $state<'welcome' | 'register' | 'login' | 'reset'>('welcome');
+  let mode = $state<'welcome' | 'register' | 'login' | 'reset' | 'engagement'>('welcome');
   let loading = $state(false);
   let error = $state<string | null>(null);
   let info = $state<string | null>(null);
@@ -25,6 +25,16 @@
 
   // Reset field
   let resetEmail = $state('');
+
+  // Engagement (objectif quotidien)
+  let engagementMinutes = $state(15);
+  let engagementXp = $state(30);
+  const ENGAGEMENT_OPTIONS = [
+    { minutes: 5, xp: 10 },
+    { minutes: 10, xp: 20 },
+    { minutes: 15, xp: 30 },
+    { minutes: 20, xp: 40 },
+  ];
 
   function setError(msg: string | null): void {
     error = msg;
@@ -64,15 +74,11 @@
     try {
       const result: SignUpResult = await signUp({ email, password, firstName, age });
       if (result.emailConfirmationRequired) {
-        // Confirmation d'email activée côté Supabase : aucun utilisateur connecté.
         setInfo('Compte créé. Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.');
         mode = 'login';
       } else {
-        // Session créée : on demande tout de suite la langue d'apprentissage.
-        // App.svelte affiche l'écran LanguageSelect existant dès que la
-        // session est active.
         app.requestLanguageChoice();
-        mode = 'welcome';
+        mode = 'engagement';
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur lors de la création du compte.');
@@ -92,7 +98,8 @@
     loading = true;
     try {
       await signIn({ email, password });
-      mode = 'welcome';
+      app.requestLanguageChoice();
+      mode = 'engagement';
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erreur lors de la connexion.');
     } finally {
@@ -144,6 +151,19 @@
     mode = 'reset';
     error = null;
     info = null;
+  }
+
+  function setEngagement(minutes: number, xp: number): void {
+    engagementMinutes = minutes;
+    engagementXp = xp;
+  }
+
+  async function handleEngagement(): Promise<void> {
+    app.data.profile.dailyGoalXp = engagementXp;
+    app.setEngagementCompleted(true);
+    await markIntroSeen();
+    mode = 'welcome';
+    app.notify(`Objectif fixé : ${engagementMinutes} min par jour`);
   }
 </script>
 
@@ -263,6 +283,34 @@
       </form>
     </div>
 
+  {:else if mode === 'engagement'}
+    <div class="onboarding-card">
+      <div class="onboarding-header">
+        <button class="back-btn" onclick={goWelcome} aria-label="Retour">←</button>
+        <h1>{$_('engagement.title')}</h1>
+      </div>
+      <p class="small muted" style="text-align:center; margin-bottom: 24px;">
+        {$_('engagement.subtitle')}
+      </p>
+      <div class="goal-options">
+        {#each ENGAGEMENT_OPTIONS as opt}
+          <button
+            class="goal-opt"
+            class:active={engagementMinutes === opt.minutes}
+            onclick={() => setEngagement(opt.minutes, opt.xp)}
+          >
+            {opt.minutes} min
+          </button>
+        {/each}
+      </div>
+      <div class="form-actions">
+        <button class="btn ghost block" type="button" onclick={goWelcome}>Annuler</button>
+        <button class="btn orange block" type="button" onclick={handleEngagement}>
+          {$_('engagement.commit', { values: { minutes: engagementMinutes } })}
+        </button>
+      </div>
+    </div>
+
   {:else if mode === 'reset'}
     <div class="onboarding-card">
       <div class="onboarding-header">
@@ -287,6 +335,7 @@
         </div>
       </form>
     </div>
+
   {/if}
 
 </div>
@@ -320,101 +369,44 @@
     gap: 10px;
     margin-bottom: 24px;
   }
-  .back-btn {
-    background: none;
-    border: 0;
-    font-size: 20px;
-    cursor: pointer;
-    color: var(--muted);
-    padding: 4px;
-    line-height: 1;
+  .onboarding-header img.app-logo {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 0 auto 16px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+    animation: logo-pulse 4s ease-in-out infinite;
   }
-  .back-btn:hover {
-    color: var(--ink);
+  @keyframes logo-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.04); opacity: 0.96; }
+  }  .onboarding-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow-y: auto;
+    max-height: 90vh;
   }
-  h1 {
-    margin: 0;
-    font-size: 22px;
-    color: var(--ink);
-  }
-  .subtitle {
-    margin: 4px 0 0;
-    font-size: 14px;
-    color: var(--muted);
+  .onboarding-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
   }
   .welcome-text {
-    margin: 0 0 20px;
-    font-size: 15px;
-    color: var(--ink-soft);
+    margin-bottom: 24px;
     line-height: 1.5;
+    color: var(--ink-soft);
   }
   .welcome-actions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-  }
-  input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    font-size: 14px;
-    background: var(--paper);
-    color: var(--ink);
-    box-sizing: border-box;
-  }
-  input:focus {
-    outline: none;
-    border-color: var(--orange);
-  }
-  .checkbox-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin: 12px 0;
-    line-height: 1.4;
-  }
-  .checkbox-label input {
-    width: auto;
-    margin-top: 2px;
-  }
-  .privacy-link {
-    color: var(--orange);
-    text-decoration: underline;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    font: inherit;
-  }
-  .privacy-link:hover {
-    color: var(--orange-deep);
-  }
-  .error-msg {
-    color: var(--rose);
-    font-size: 13px;
-    margin: 0 0 12px;
-    background: color-mix(in srgb, var(--rose) 15%, transparent);
-    padding: 8px 12px;
-    border-radius: 8px;
-  }
-  .info-msg {
-    color: var(--teal);
-    font-size: 13px;
-    margin: 0 0 12px;
-    background: color-mix(in srgb, var(--teal) 15%, transparent);
-    padding: 8px 12px;
-    border-radius: 8px;
+    gap: 12px;
+    margin-bottom: 24px;
   }
   .form-actions {
     display: flex;
@@ -422,27 +414,39 @@
     gap: 8px;
     margin-top: 4px;
   }
-  .forgot {
-    margin-top: 12px;
-    text-align: center;
-  }
-  .text-link {
-    background: none;
-    border: 0;
-    color: var(--orange);
+  .form-label {
     font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 15px;
+    outline: none;
+  }
+  .input:focus {
+    border-color: var(--orange);
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 12px;
     cursor: pointer;
+  }
+  .privacy-link {
+    color: var(--orange);
     text-decoration: underline;
-    padding: 0;
-  }
-  .text-link:hover {
-    color: var(--orange-deep);
-  }
-  .small.muted {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
-    line-height: 1.4;
+    font-weight: 500;
   }
   .btn {
     width: 100%;
@@ -486,5 +490,43 @@
   @keyframes logo-pulse {
     0%, 100% { transform: scale(1); opacity: 1; }
     50% { transform: scale(1.04); opacity: 0.96; }
+  }
+  .error-msg {
+    color: var(--rose);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .info-msg {
+    color: var(--teal);
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .subtitle {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .goal-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .goal-opt {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .goal-opt.active {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: var(--orange-deep);
   }
 </style>

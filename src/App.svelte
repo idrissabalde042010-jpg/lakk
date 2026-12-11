@@ -21,6 +21,7 @@
   import { maybeStartTour } from './lib/guidedTour';
   import { introSeen, markIntroSeen } from './lib/intro';
   import { hasChosenLanguage, markLanguageChosen } from './lib/langPref';
+  import { initNotifications } from './lib/notification';
   import { _ } from 'svelte-i18n';
   import {
     updaterState,
@@ -56,6 +57,30 @@
     app.screen; // subscribe to screen changes
     const screen = document.querySelector('.screen');
     if (screen) screen.scrollTo(0, 0);
+  });
+
+  // Titre de l'onglet du navigateur selon la langue apprise
+  $effect(() => {
+    document.title = app.profile.learnLang === 'wo'
+      ? 'Lakk — Apprends le wolof'
+      : 'Lakk — Apprends l\'anglais';
+  });
+
+  // Synchronise la langue d'apprentissage depuis Supabase UNE SEULE FOIS
+  // à la connexion, si le profil local n'a pas encore fait de choix.
+  // Plus jamais d'écrasement en continu après : le profil local fait
+  // autorité, et chaque changement est répercuté sur Supabase depuis Profile.
+  let learnLangSyncedFromSupabase = $state(false);
+  $effect(() => {
+    if (learnLangSyncedFromSupabase || !authUser) return;
+    if (
+      !hasChosenLanguage() &&
+      authUser.learnLang &&
+      authUser.learnLang !== app.profile.learnLang
+    ) {
+      app.setLearnLang(authUser.learnLang);
+    }
+    learnLangSyncedFromSupabase = true;
   });
 
   // Touche Échap = retour sur tous les écrans secondaires (sauf lesson/express
@@ -107,6 +132,9 @@
       authUser = null;
     } finally {
       authLoading = false;
+      // Notifications locales uniquement si l'utilisateur les a activées (opt-in)
+      // dans Profile. Rien ne se passe sinon — aucune permission n'est demandée.
+      void initNotifications();
     }
     const { data } = onAuthStateChange((user) => {
       authUser = user;
@@ -121,15 +149,6 @@
     if (authLoading || !authUser || showLanguageSelect) return;
     if (app.languageChoicePending || (!hasChosenLanguage() && !authUser.learnLang)) {
       showLanguageSelect = true;
-    }
-  });
-
-  // La langue enregistrée dans le compte Supabase suit l'utilisateur d'un
-  // appareil à l'autre.
-  $effect(() => {
-    const lang = authUser?.learnLang;
-    if (lang && app.profile.learnLang !== lang) {
-      app.setLearnLang(lang);
     }
   });
 
@@ -213,7 +232,7 @@
 
   {#if authLoading}
     <!-- Authentification en cours, on n'affiche rien encore (évite le flash) -->
-  {:else if !isAuthenticated}
+  {:else if !isAuthenticated || !app.profile.engagementCompleted}
     <Onboarding />
   {:else if showLanguageSelect}
     <LanguageSelect onDone={finishLanguageSelect} />

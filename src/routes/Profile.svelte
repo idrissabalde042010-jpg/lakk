@@ -4,6 +4,7 @@
   import { dayKey, mastery } from '../lib/engine';
   import Baobab from '../components/Baobab.svelte';
   import RegularityRing from '../components/RegularityRing.svelte';
+  import StreakChain from '../components/StreakChain.svelte';
   import MissionPolaroid from '../components/MissionPolaroid.svelte';
   import ErrorRadar from '../components/ErrorRadar.svelte';
   import { missionHistory } from '../lib/missions';
@@ -131,12 +132,45 @@
       };
     }),
   );
+  const streakBroken = $derived(app.streakBroken());
+  const baobabMood = $derived(
+    streakBroken
+      ? p.streakDays === 0
+        ? 'sad'
+        : 'worried'
+      : p.streakDays > 0
+        ? 'happy'
+        : 'neutral'
+  );
   const maxXp = $derived(Math.max(1, ...week.map((w) => w.xp)));
   const emptyWeek = $derived(week.every((w) => w.xp === 0));
 
   const notebook = $derived(
     [...cards].sort((a, b) => mastery(a).pct - mastery(b).pct).slice(0, 6),
   );
+
+  // Classement local des meilleurs scores par mini-jeu (pas de multijoueur en ligne,
+  // seulement ton propre record sur cet appareil).
+  const gameRanking = $derived(
+    Object.entries(app.data.miniGameStats ?? {})
+      .map(([gameType, stat]) => ({ gameType, bestScore: stat.bestScore, gamesPlayed: stat.gamesPlayed }))
+      .filter((s) => s.gamesPlayed > 0)
+      .sort((a, b) => b.bestScore - a.bestScore || b.gamesPlayed - a.gamesPlayed)
+      .slice(0, 6),
+  );
+
+  const GAME_LABELS: Record<string, { name: string; icon: string }> = {
+    memory: { name: 'Memory', icon: '🧠' },
+    speed_match: { name: 'Rapido', icon: '⚡' },
+    word_builder: { name: 'Word Builder', icon: '🔤' },
+    listening: { name: 'Écoute', icon: '🎧' },
+    sentence_scramble: { name: 'Phrase Mix', icon: '🔀' },
+    spelling_bee: { name: 'Épellation', icon: '🐝' },
+    alphabet_car: { name: 'Alphabet Car', icon: '🚗' },
+    word_race: { name: 'Word Race', icon: '🏁' },
+    sound_hunter: { name: 'Sound Hunter', icon: '🔍' },
+    grammar_guardian: { name: 'Grammar Guardian', icon: '🛡️' },
+  };
 
   const contentSummary = $derived(
     app.stats
@@ -147,6 +181,7 @@
   // --- Compte (Supabase) ---
   let authUser = $state<AuthUser | null>(null);
   let authLoading = $state(true);
+  let profileStats = $state<{ level: number; words_learned: number; total_xp: number; best_streak: number } | null>(null);
   let authError = $state<string | null>(null);
 
   let showAuth = $state(false);
@@ -187,6 +222,26 @@
   let updateCheckMessage = $state('');
   const checkingUpdates = $derived($updaterState.status === 'checking');
 
+  // --- Objectif quotidien ---
+  const DAILY_GOAL_OPTIONS = [
+    { minutes: 5, xp: 10, label: '5 min' },
+    { minutes: 10, xp: 20, label: '10 min' },
+    { minutes: 15, xp: 30, label: '15 min' },
+    { minutes: 20, xp: 40, label: '20 min' },
+  ];
+  const currentGoalOption = $derived(
+    DAILY_GOAL_OPTIONS.find((o) => o.xp === p.dailyGoalXp) ?? DAILY_GOAL_OPTIONS[1],
+  );
+  let editingGoal = $state(false);
+  let draftGoalMinutes = $state<number>(currentGoalOption.minutes);
+
+  function setDailyGoal(minutes: number): void {
+    const option = DAILY_GOAL_OPTIONS.find((o) => o.minutes === minutes);
+    if (!option) return;
+    p.dailyGoalXp = option.xp;
+    app.notify(`Objectif quotidien : ${option.minutes} min par jour`);
+  }
+
   onMount(() => {
     void getCurrentVersion().then((version) => {
       appVersion = version;
@@ -204,6 +259,7 @@
       authUser = null;
     } finally {
       authLoading = false;
+      void app.getProfileStats().then((s) => { if (s) profileStats = s; });
     }
     const { data } = onAuthStateChange((user: AuthUser | null) => {
       authUser = user;
@@ -213,7 +269,6 @@
   onDestroy(() => authSubscription?.unsubscribe());
 
   async function checkUpdates(): Promise<void> {
-    updateCheckMessage = '';
     const result = await checkForUpdates({ silent: false });
     if (result.status === 'available' && result.version) {
       updateCheckMessage = $_( 'updater.available_short', { values: { version: result.version } });
@@ -263,6 +318,26 @@
   function resumeFromPause(): void {
     app.cancelPause();
     app.notify('Pause annulée. On reprend !');
+  }
+
+  function doUseFreeze(): void {
+    if (app.useFreeze()) {
+      app.notify('Gel utilisé : ta série est protégée aujourd’hui. ❄️');
+    }
+  }
+
+  function doUseJoker(): void {
+    if (app.useJoker()) {
+      app.notify('Joker du mois utilisé : un jour manqué pardonné. 🎟️');
+    }
+  }
+
+  function doRepairStreak(): void {
+    const { ok, msg } = app.repairStreak();
+    app.notify(msg);
+    if (ok) {
+      // Recharge les données affichées
+    }
   }
 
   async function handleAuth(): Promise<void> {
@@ -425,7 +500,7 @@
   </section>
 
   <section class="card baobab-card">
-    <Baobab streak={p.streakDays} size={108} />
+    <Baobab streak={p.streakDays} size={108} mood={baobabMood} />
     <div class="grow">
       <p class="eyebrow">Ton baobab</p>
       <p class="big"><strong>{p.streakDays}</strong> jour{p.streakDays > 1 ? 's' : ''}</p>
@@ -438,32 +513,88 @@
     </div>
   </section>
 
+  <!-- Niveau et statistiques personnelles (Piggy Bank) -->
+  {#if profileStats}
+    <section class="card piggy-bank">
+      <div class="row between">
+        <p class="eyebrow">Ton niveau</p>
+        <span class="chip mango">Niveau {profileStats.level}</span>
+      </div>
+      <div class="piggy-stats">
+        <div class="stat">
+          <strong>{profileStats.words_learned}</strong>
+          <span class="small muted">mots appris</span>
+        </div>
+        <div class="stat">
+          <strong>{profileStats.total_xp}</strong>
+          <span class="small muted">graines totales</span>
+        </div>
+        <div class="stat">
+          <strong>{profileStats.best_streak}</strong>
+          <span class="small muted">meilleure série</span>
+        </div>
+      </div>
+    </section>
+  {:else}
+    <section class="card piggy-bank">
+      <div class="row between">
+        <p class="eyebrow">Ton niveau</p>
+        <span class="chip mango">Niveau {Math.floor(p.xpTotal / 500) + 1}</span>
+      </div>
+      <div class="piggy-stats">
+        <div class="stat">
+          <strong>{app.cardCount()}</strong>
+          <span class="small muted">mots appris</span>
+        </div>
+        <div class="stat">
+          <strong>{p.xpTotal}</strong>
+          <span class="small muted">graines totales</span>
+        </div>
+        <div class="stat">
+          <strong>{p.streakDays}</strong>
+          <span class="small muted">série actuelle</span>
+        </div>
+      </div>
+    </section>
+  {/if}
+
   <!-- Série Vivante -->
   <section class="card streak-live">
     <div class="row between">
       <p class="eyebrow">Série vivante</p>
-      <span class="small muted">{ring.activeCount}/{ring.target} jours actifs</span>
+      <span class="chip mango">{ring.activeCount} / {ring.target}</span>
     </div>
     <div class="streak-live-row">
-      <RegularityRing ring={ring} size={96} />
-      <div class="grow">
-        <p class="small muted">
-          {#if ring.crown}
-            Couronne de régularité ! Ta semaine est complète. 🌿
-          {:else}
-            Encore {crownRemaining} jour{crownRemaining > 1 ? 's' : ''} pour ta couronne.
-          {/if}
-        </p>
-        <p class="small muted">🎟️ Joker mensuel : {jokerAvailable ? 'disponible' : 'utilisé ce mois-ci'}</p>
-        <p class="small muted">⏸ Pause : {paused ? `jusqu’au ${pauseUntil}` : 'aucune'}</p>
-        <div class="streak-actions">
-          {#if paused}
-            <button class="mini-btn" onclick={resumeFromPause}>Reprendre</button>
-          {:else}
-            <button class="mini-btn" onclick={planPause}>Pause 7 jours</button>
-          {/if}
-        </div>
+      <div class="ring-side">
+        <RegularityRing ring={ring} size={80} />
+        <StreakChain activeDays={p.activeDays} />
       </div>
+      <div class="streak-info">
+        {#if ring.crown}
+          <p class="streak-status good">👑 Couronne de régularité ! Ta semaine est complète.</p>
+        {:else}
+          <p class="streak-status">Encore {crownRemaining} jour{crownRemaining > 1 ? 's' : ''} pour ta couronne.</p>
+        {/if}
+        <p class="streak-detail">🎟️ Joker mensuel : {jokerAvailable ? 'disponible' : 'utilisé ce mois-ci'}</p>
+        <p class="streak-detail">⏸ Pause : {paused ? `jusqu’au ${pauseUntil}` : 'aucune'}</p>
+      </div>
+    </div>
+    <div class="streak-actions">
+      {#if paused}
+        <button class="mini-btn" onclick={resumeFromPause}>Reprendre</button>
+      {:else}
+        <button class="mini-btn" onclick={planPause}>Pause 7 jours</button>
+      {/if}
+      {#if streakBroken}
+        <button class="mini-btn rose" onclick={doRepairStreak}>Réparer ma série</button>
+      {:else}
+        {#if p.freezeCount > 0}
+          <button class="mini-btn cyan" onclick={doUseFreeze}>❄️ Geler ma série</button>
+        {/if}
+        {#if jokerAvailable}
+          <button class="mini-btn mango" onclick={doUseJoker}>🎟️ Joker du mois</button>
+        {/if}
+      {/if}
     </div>
   </section>
 
@@ -510,6 +641,31 @@
     </div>
     <p class="small muted">Style Streak Society : 7, 30, 50, 100, 365 jours</p>
   </section>
+
+  <!-- Classement local des meilleurs scores par mini-jeu -->
+  {#if gameRanking.length > 0}
+    <section class="card ranking-card">
+      <div class="row between">
+        <p class="eyebrow">Ton classement des jeux</p>
+        <span class="small muted">Ton appareil seulement — pas de multijoueur en ligne</span>
+      </div>
+      <div class="ranking-list">
+        {#each gameRanking as r, i}
+          <div class="ranking-row">
+            <span class="rank-badge">{i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ` ${i + 1}`}</span>
+            <span class="rank-game">{GAME_LABELS[r.gameType]?.icon} {GAME_LABELS[r.gameType]?.name}</span>
+            <span class="rank-score">{r.bestScore}</span>
+            <span class="rank-plays">{r.gamesPlayed} partie{r.gamesPlayed > 1 ? 's' : ''}</span>
+          </div>
+        {/each}
+      </div>
+      {#if gameRanking.length === 0}
+        <p class="small muted ranking-empty">
+          Joue aux mini-jeux pour faire apparaître ton classement ici. 🎮
+        </p>
+      {/if}
+    </section>
+  {/if}
 
   <!-- Empreinte d'erreurs -->
   <ErrorRadar counts={errorCounts} />
@@ -669,6 +825,24 @@
       <button class="mini-btn" onclick={toggleTransparency}>
         {showTransparency ? 'Masquer' : 'Voir'}
       </button>
+    </div>
+
+    <div class="set-row goal-row">
+      <span>
+        {$_('profile.daily_goal')}
+        <small class="muted">{$_('profile.daily_goal_hint')}</small>
+      </span>
+      <div class="goal-options">
+        {#each DAILY_GOAL_OPTIONS as opt}
+          <button
+            class="goal-opt"
+            class:active={currentGoalOption.minutes === opt.minutes}
+            onclick={() => setDailyGoal(opt.minutes)}
+          >
+            {opt.minutes} min
+          </button>
+        {/each}
+      </div>
     </div>
 
     <div class="set-row updater-row">
@@ -1023,23 +1197,94 @@
     font-size: 13px;
     cursor: pointer;
   }
+  .mini-btn.rose {
+    border-color: var(--rose);
+    background: color-mix(in srgb, var(--rose) 15%, transparent);
+    color: var(--rose);
+  }
+  .mini-btn.cyan {
+    border-color: var(--cyan);
+    background: color-mix(in srgb, var(--cyan) 15%, transparent);
+    color: var(--cyan);
+  }
+  .mini-btn.mango {
+    border-color: var(--mango);
+    background: color-mix(in srgb, var(--mango) 15%, transparent);
+    color: var(--mango);
+  }
   .baobab-card {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 10px;
   }
+  .piggy-bank {
+    margin-bottom: 10px;
+  }
+  .piggy-stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .piggy-stats .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .piggy-stats .stat strong {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .piggy-stats .stat .small {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
   .streak-live {
     margin-bottom: 10px;
   }
   .streak-live-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .ring-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .streak-info {
+    flex: 1;
+    min-width: 180px;
+  }
+  .streak-status {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .streak-status.good {
+    color: var(--teal);
+  }
+  .streak-detail {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--ink-soft);
   }
   .streak-actions {
-    margin-top: 8px;
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .fieldbook {
     margin-bottom: 10px;
@@ -1212,6 +1457,38 @@
   .switch.on span {
     transform: translateX(19px);
   }
+  .goal-row > span {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+  }
+  .goal-row small {
+    font-size: 11px;
+    font-weight: 400;
+  }
+  .goal-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .goal-opt {
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .goal-opt.active {
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: var(--orange-deep);
+  }
   .notebook {
     margin-bottom: 10px;
   }
@@ -1295,6 +1572,50 @@
     font-size: 11.5px;
     color: var(--muted);
     margin-top: 16px;
+  }
+
+  /* --- Classement jeux locaux --- */
+  .ranking-card {
+    margin-bottom: 10px;
+  }
+  .ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .rank-badge {
+    font-size: 20px;
+    flex: none;
+  }
+  .rank-game {
+    flex: 1;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rank-score {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--mango-deep);
+    flex: none;
+  }
+  .rank-plays {
+    font-size: 11px;
+    color: var(--muted);
+    flex: none;
+  }
+  .ranking-empty {
+    margin-top: 10px;
   }
 
   /* --- Compte --- */

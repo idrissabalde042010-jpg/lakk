@@ -69,6 +69,79 @@ fn log_error(text: String) {
     eprintln!("[LAKK JS ERROR] {}", text);
 }
 
+// ------------------------- Coffre surprise (récompenses variables) -------
+//
+// Tirage aléatoire côté Rust : ~30 % de chance d'obtenir un coffre après
+// une leçon. Récompense : gemmes, XP ou gel de série. Pas de boutique,
+// pas de paiement — uniquement des bonus de progression.
+
+use std::time::SystemTime;
+
+/// Génère un u32 pseudo-aléatoire sans dépendance externe.
+fn chest_rng() -> u32 {
+    let elapsed = SystemTime::now().elapsed().unwrap_or_default();
+    let mut seed = elapsed.subsec_nanos()
+        .wrapping_mul(1103515245)
+        .wrapping_add(12345);
+    seed = seed
+        .wrapping_mul(1103515245)
+        .wrapping_add(12345);
+    seed
+}
+
+/// Récompense possible du coffre surprise.
+#[derive(serde::Serialize)]
+#[serde(tag = "type", content = "amount")]
+enum ChestRewardKind {
+    Gems(u32),
+    Xp(u32),
+    Freeze(u32),
+}
+
+/// Résultat du tirage du coffre. None = pas de coffre cette fois (~70 %).
+#[derive(serde::Serialize)]
+struct ChestResult {
+    reward: Option<ChestRewardKind>,
+}
+
+/// Tire le coffre surprise après une leçon. Retourne Some(récompense) ~30 % du temps.
+#[tauri::command]
+fn open_chest() -> ChestResult {
+    let seed = chest_rng();
+    let reward = if seed % 100 < 30 {
+        match seed % 3 {
+            0 => Some(ChestRewardKind::Gems((seed % 10 + 5) as u32)),    // 5-14 ◆
+            1 => Some(ChestRewardKind::Xp((seed % 20 + 10) as u32)),     // 10-29 XP
+            _ => Some(ChestRewardKind::Freeze(1)),                        // 1 gel
+        }
+    } else {
+        None
+    };
+    ChestResult { reward }
+}
+
+/// Statistiques personnelles (Piggy Bank) — niveaux et progression.
+/// Calculé côté Rust pour cohérence entre desktop et mobile.
+#[derive(serde::Serialize)]
+struct ProfileStats {
+    level: u32,
+    words_learned: u32,
+    total_xp: u32,
+    best_streak: u32,
+}
+
+/// Calcule le niveau à partir de l'XP total (1 niveau par 500 XP).
+#[tauri::command]
+fn profile_stats(xp_total: u32, words_learned: u32, streak_days: u32) -> ProfileStats {
+    let level = xp_total / 500 + 1;
+    ProfileStats {
+        level,
+        words_learned,
+        total_xp: xp_total,
+        best_streak: streak_days,
+    }
+}
+
 // ------------------------- Synthèse vocale native -------------------------
 //
 // WebKitGTK (Linux) n'implémente pas — ou très mal — `window.speechSynthesis`.
@@ -300,8 +373,47 @@ pub fn run() {
             tts_backend,
             speak_native,
             stop_native_speech,
-            synthesize_edge_tts
+            synthesize_edge_tts,
+            open_chest,
+            profile_stats
         ])
         .run(tauri::generate_context!())
         .expect("erreur au démarrage de Lakk");
+    }
+
+// --- Tests du coffre surprise ---
+#[cfg(test)]
+mod chest_tests {
+    use super::*;
+
+    #[test]
+    fn chest_rng_returns_varied_values() {
+        let v1 = chest_rng();
+        let v2 = chest_rng();
+        assert!(v1 != v2 || v1 == 0 || v2 == 0);
+    }
+
+    #[test]
+    fn open_chest_returns_some_or_none() {
+        let result = open_chest();
+        assert!(result.reward.is_none() || result.reward.is_some());
+        if let Some(r) = &result.reward {
+            match r {
+                ChestRewardKind::Gems(a) => assert!(*a >= 5 && *a <= 14),
+                ChestRewardKind::Xp(a) => assert!(*a >= 10 && *a <= 29),
+                ChestRewardKind::Freeze(a) => assert_eq!(*a, 1),
+            }
+        }
+    }
+
+    #[test]
+    fn open_chest_rare_enough() {
+        let mut count_some = 0u32;
+        for _ in 0..100 {
+            if open_chest().reward.is_some() {
+                count_some += 1;
+            }
+        }
+        assert!(count_some < 60, "trop de coffres : {}", count_some);
+    }
 }

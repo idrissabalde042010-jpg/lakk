@@ -12,6 +12,7 @@
   const cards = $derived(Object.values(app.data.cards));
   const newWords = $derived(newVocab(cards, 6));
   const story = $derived(storyOfTheDay(cards, newWords));
+  const learnLang = $derived(app.profile.learnLang);
 
   let reading = $state(false);
   let sentenceIndex = $state(0);
@@ -99,15 +100,30 @@
   <header class="head">
     <button class="back" onclick={() => app.setScreen(goBack(app.screen))} aria-label="Retour">←</button>
     <div>
-      <p class="eyebrow">Conte du Baobab</p>
-      <h1>{story?.title ?? 'Histoire du jour'}</h1>
-      <p class="small muted">
-        {story?.words.length ?? 0} mots de votre vocabulaire intégrés
-      </p>
+      {#if learnLang === 'wo'}
+        <p class="eyebrow">Conte du Baobab</p>
+        <h1>Bientôt en wolof</h1>
+        <p class="small muted">Le contenu wolof arrive bientôt.</p>
+      {:else}
+        <p class="eyebrow">Conte du Baobab</p>
+        <h1>{story?.title ?? 'Histoire du jour'}</h1>
+        <p class="small muted">
+          {story?.words.length ?? 0} mots de votre vocabulaire intégrés
+        </p>
+      {/if}
     </div>
   </header>
 
-  {#if story && story.text}
+  {#if learnLang === 'wo'}
+    <div class="empty card">
+      <div class="empty-badge">⏳</div>
+      <h2>Bientôt en wolof</h2>
+      <p class="small muted">
+        Les histoires interactives sont en anglais pour l’instant. Le contenu wolof arrive bientôt.
+      </p>
+      <button class="btn block" onclick={() => app.setScreen('games')}>Retour au hub</button>
+    </div>
+  {:else if story && story.text}
     <section class="card story-text">
       <p class="eyebrow">Lisez et écoutez (en anglais) :</p>
       <p class="story-body">

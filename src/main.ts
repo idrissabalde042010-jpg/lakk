@@ -63,7 +63,9 @@ function isTauri(): boolean {
 
 // Hors ligne : le service worker s'enregistre (le build inclut sw.js).
 // Ne pas enregistrer dans Tauri (protocole tauri:// ne supporte pas les SW).
-if (!isTauri() && 'serviceWorker' in navigator) {
+// En développement, on désactive l'enregistrement pour que `pnpm dev`
+// affiche toujours le code actuel sans cache SW. En production, le SW reste actif.
+if (!isTauri() && 'serviceWorker' in navigator && !import.meta.env.DEV) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js')
       .then(reg => console.log('[SW] Registered:', reg.scope))

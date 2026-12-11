@@ -1,20 +1,21 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { app } from '../lib/store.svelte';
-  import { dayKey } from '../lib/engine';
+  import { dayKey, BADGE_GEM_REWARD } from '../lib/engine';
   import { getSession, onAuthStateChange, type AuthUser } from '../lib/auth';
   import {
     dailyMission,
+    MISSIONS,
     completeMission,
     loadMissionLog,
     getMissionProof,
     saveMissionProof,
     type MissionLog,
-  } from '../lib/missions';
-  import Baobab from '../components/Baobab.svelte';
+  } from '../lib/missions';  import Baobab from '../components/Baobab.svelte';
   import ProgressRing from '../components/ProgressRing.svelte';
   import RegularityRing from '../components/RegularityRing.svelte';
   import PathNode from '../components/PathNode.svelte';
+  import { earnedBadges } from '../lib/engine';
   import { speak, warmUpSpeech, isSpeechAvailable } from '../lib/audio';
   import { _ } from 'svelte-i18n';
   import {
@@ -64,10 +65,19 @@
   const pauseUntil = $derived(app.pauseUntil());
   const streakBroken = $derived(app.streakBroken());
   const crownRemaining = $derived(Math.max(0, ring.target - ring.activeCount));
+  const baobabMood = $derived(
+    streakBroken
+      ? p.streakDays === 0
+        ? 'sad'
+        : 'worried'
+      : p.streakDays > 0
+        ? 'happy'
+        : 'neutral'
+  );
 
   // Mission du jour : tirage déterministe, preuve audio locale optionnelle.
   const today = dayKey();
-  const mission = dailyMission(today);
+  const mission = dailyMission(today, MISSIONS, p.learnLang);
   let missionLog = $state<MissionLog>(loadMissionLog());
   const missionDone = $derived(!!missionLog[today]);
   let proofUrl = $state<string | null>(getMissionProof(today));
@@ -80,6 +90,10 @@
   // Texte dynamique selon la langue d'apprentissage
   const readyText = $derived($_( `home.ready_${p.learnLang}` ) || $_('home.ready'));
 
+  // Révision espacée : mots dus aujourd'hui
+  const dueCount = $derived(app.dueCards().length);
+  const learningWolof = $derived(p.learnLang === 'wo');
+
   // État des quêtes quotidiennes
   let dailyQuests = $state<DailyQuests>(generateDailyQuests());
   let activeQuest = $state<QuestTier>('bronze');
@@ -88,6 +102,7 @@
   let challengeOk = $state(false);
   let showTip = $state(false);
   let showChest = $state<ChestReward | null>(null);
+  let celebratedBadges = $state<Record<string, boolean>>({});
 
   // Tiers typés pour l'itération
   const QUEST_TIERS: QuestTier[] = ['bronze', 'silver', 'gold'];
@@ -229,6 +244,12 @@
   const allQuestsDone = $derived(dailyQuests.quests.every((q) => q.completed));
   const chestAvailable = $derived(allQuestsDone && !dailyQuests.chestClaimed);
 
+  // Nouveaux badges gagnés récemment (pas encore célébrés sur l'accueil)
+  const allBadges = $derived(earnedBadges(p));
+  const newlyEarned = $derived(
+    allBadges.filter((b) => !celebratedBadges[b.days.toString()])
+  );
+
   // --- Quêtes quotidiennes ---
   function speakQuest(): void {
     if (currentQuest?.audioText) speak(currentQuest.audioText);
@@ -277,6 +298,12 @@
 
   function closeChest(): void {
     showChest = null;
+  }
+
+  function dismissBadges(): void {
+    for (const b of newlyEarned) {
+      celebratedBadges[b.days.toString()] = true;
+    }
   }
 
   function challengeTypeLabel(type?: string): string {
@@ -347,7 +374,7 @@
   <!-- Série Vivante : la régularité plutôt qu'une chaîne fragile. -->
   <section class="card streak-card">
     <div class="streak-main">
-      <Baobab streak={p.streakDays} size={64} />
+      <Baobab streak={p.streakDays} size={64} mood={baobabMood} />
       <div class="grow">
         <p class="eyebrow">Série vivante</p>
         <p class="big"><strong>{ring.activeCount}</strong><span class="den">/ 7 jours actifs</span></p>
@@ -390,52 +417,97 @@
   </section>
 
   <!-- Mission du jour : un petit transfert dans la vraie vie. -->
-  <section class="card mission-card">
-    <div class="mission-head">
-      <div class="grow">
-        <p class="eyebrow">Mission du jour</p>
-        <p class="mission-title">
-          <span class="mission-icon" aria-hidden="true">{mission.icon}</span>
-          <span>{mission.title}</span>
-        </p>
+    <section class="card mission-card">
+      <div class="mission-head">
+        <div class="grow">
+          <p class="eyebrow">Mission du jour</p>
+          <p class="mission-title">
+            <span class="mission-icon" aria-hidden="true">{mission.icon}</span>
+            <span>{mission.title}</span>
+          </p>
+        </div>
+        <span class="mission-duration">{mission.duration}</span>
       </div>
-      <span class="mission-duration">{mission.duration}</span>
-    </div>
 
-    <p class="small muted">{mission.hint}</p>
+      <p class="small muted">{mission.hint}</p>
 
-    <button
-      class="mission-check"
-      class:done={missionDone}
-      onclick={markMissionDone}
-      disabled={missionDone}
-      aria-pressed={missionDone}
-    >
-      <span class="box" aria-hidden="true">{missionDone ? '✓' : ''}</span>
-      <span>{missionDone ? 'Mission accomplie' : 'J’ai accompli la mission'}</span>
-    </button>
+      <button
+        class="mission-check"
+        class:done={missionDone}
+        onclick={markMissionDone}
+        disabled={missionDone}
+        aria-pressed={missionDone}
+      >
+        <span class="box" aria-hidden="true">{missionDone ? '✓' : ''}</span>
+        <span>{missionDone ? 'Mission accomplie' : 'J’ai accompli la mission'}</span>
+      </button>
 
-    {#if missionDone}
-      <div class="proof-row">
-        {#if proofUrl}
-          <audio class="proof-audio" controls preload="none" src={proofUrl}></audio>
-        {/if}
-        {#if recording}
-          <button class="link recording" onclick={toggleProof}>⏺ Arrêter l’enregistrement</button>
-        {:else}
-          <button class="link" onclick={toggleProof}>
-            {proofUrl ? '🎙️ Refaire la preuve (10 s)' : '🎙️ Ajouter une preuve de vie (10 s)'}
-          </button>
-        {/if}
-        {#if proofUrl && !recording}
-          <span class="small muted">Preuve audio gardée sur cet appareil.</span>
-        {/if}
-        {#if proofError}
-          <p class="small proof-error">{proofError}</p>
-        {/if}
+      {#if missionDone}
+        <div class="proof-row">
+          {#if proofUrl}
+            <audio class="proof-audio" controls preload="none" src={proofUrl}></audio>
+          {/if}
+          {#if recording}
+            <button class="link recording" onclick={toggleProof}>⏺ Arrêter l’enregistrement</button>
+          {:else}
+            <button class="link" onclick={toggleProof}>
+              {proofUrl ? '🎙️ Refaire la preuve (10 s)' : '🎙️ Ajouter une preuve de vie (10 s)'}
+            </button>
+          {/if}
+          {#if proofUrl && !recording}
+            <span class="small muted">Preuve audio gardée sur cet appareil.</span>
+          {/if}
+          {#if proofError}
+            <p class="small proof-error">{proofError}</p>
+          {/if}
+        </div>
+      {/if}
+    </section>
+
+  <!-- Révision espacée : mots à réviser aujourd'hui -->
+  {#if dueCount > 0}
+    <section class="card review-card">
+      <div class="review-row">
+        <div class="grow">
+          <p class="eyebrow">Révision espacée</p>
+          <p class="review-title">{dueCount} mot{dueCount > 1 ? 's' : ''} à réviser aujourd'hui</p>
+          <p class="small muted">Chaque mot revient juste avant que vous ne l'oubliez. 🧠</p>
+        </div>
+        <button class="btn orange block" onclick={() => app.setScreen('review')}>
+          Réviser maintenant
+        </button>
       </div>
-    {/if}
-  </section>
+    </section>
+  {/if}
+
+  <!-- Wolof : mettre en avant le contenu wolof -->
+  {#if learningWolof}
+    <section class="card wolof-card">
+      <div class="wolof-row">
+        <div class="grow">
+          <p class="eyebrow">🌿 Wolof</p>
+          <p class="wolof-title">Vous apprenez le wolof</p>
+          <p class="small muted">10 unités · 30 leçons · 300 exercices — contenu vérifié sur le phrasebook wolof et le Wiktionnaire.</p>
+        </div>
+        <button class="btn ghost block" onclick={() => app.setLearnLang('en')}>
+          Passer à l'anglais
+        </button>
+      </div>
+    </section>
+  {:else}
+    <section class="card wolof-card">
+      <div class="wolof-row">
+        <div class="grow">
+          <p class="eyebrow">🌿 Wolof</p>
+          <p class="wolof-title">Découvrez le wolof</p>
+          <p class="small muted">10 unités · 30 leçons · 300 exercices — contenu vérifié sur le phrasebook wolof et le Wiktionnaire.</p>
+        </div>
+        <button class="btn orange block" onclick={() => app.setLearnLang('wo')}>
+          Essayer le wolof
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <section class="card hero">
     <div class="hero-row">
@@ -454,11 +526,38 @@
         🎲 Leçon aléatoire
       </button>
     {:else}
-      <button class="btn ghost block" disabled aria-label="Aucune leçon complétée">
-        🎲 Leçon aléatoire
+      <p class="small muted">Aucune leçon complétée pour l'instant.</p>
+      <button class="btn ghost block" onclick={continueLesson} aria-label="Première leçon">
+        🏁 Commencer la première leçon
       </button>
     {/if}
   </section>
+
+  <!-- Célébration de nouveaux badges de série -->
+  {#if newlyEarned.length > 0}
+    <section class="card badge-celebrate">
+      <div class="badge-celebrate-row">
+        <div class="badge-celebrate-icon">🎉</div>
+        <div class="grow">
+          <p class="eyebrow">Nouveau succès !</p>
+          <p class="badge-celebrate-title">
+            {#each newlyEarned as badge, i}
+              {badge.days} jour{badge.days > 1 ? 's' : ''}{#if i < newlyEarned.length - 1}, {/if}
+            {/each}
+          </p>
+          <p class="small muted">
+            Série de {newlyEarned[0]?.days} jour{newlyEarned[0]?.days > 1 ? 's' : ''} atteinte !
+            {#if newlyEarned.length > 0}
+              <span> + {newlyEarned.reduce((s, b) => s + (BADGE_GEM_REWARD[b.days] ?? 0), 0)} ◆</span>
+            {/if}
+          </p>
+        </div>
+        <button class="btn ghost block" onclick={dismissBadges}>
+          Fermer
+        </button>
+      </div>
+    </section>
+  {/if}
 
   <!-- Séance Express -->
   <section class="card express-card">
@@ -872,6 +971,81 @@
   }
   .link.recording {
     color: var(--rose);
+  }
+
+  /* Révision espacée */
+  .review-card {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .review-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+  .review-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 2px 0 4px;
+    color: var(--ink);
+  }
+
+  /* Wolof */
+  .wolof-card {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wolof-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--mango-soft);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+  }
+  .wolof-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 2px 0 4px;
+    color: var(--ink);
+  }
+
+  /* Célébration de nouveaux badges */
+  .badge-celebrate {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  .badge-celebrate-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: var(--mango-soft);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+  }
+  .badge-celebrate-icon {
+    font-size: 34px;
+    line-height: 1;
+    flex: none;
+  }
+  .badge-celebrate-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--mango-deep);
   }
 
   /* Séance Express */

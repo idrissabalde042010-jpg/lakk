@@ -20,6 +20,22 @@
   let correct = $state(0);
   let wrong = $state(0);
   let done = $state(false);
+  let chestReward = $state<{ type: string; amount: number } | null>(null);
+  const chestRewardLabel = $derived(chestReward ? (chestReward.type === 'gems'
+    ? `${chestReward.amount} gemmes`
+    : chestReward.type === 'xp'
+      ? `${chestReward.amount} XP`
+      : `${chestReward.amount} gel`) : '');
+  const chestRewardIcon = $derived(chestReward ? (chestReward.type === 'gems'
+    ? '◆'
+    : chestReward.type === 'xp'
+      ? '✨'
+      : '❄️') : '');
+  const chestRewardMessage = $derived(chestReward ? (chestReward.type === 'gems'
+    ? 'Des gemmes pour réparer ta série plus tard.'
+    : chestReward.type === 'xp'
+      ? 'Un coup de pouce pour ton objectif du jour.'
+      : 'Un gel pour protéger ta série.') : '');
   let earnedXp = $state(0);
   let accuracy = $state(0);
   let showHint = $state(false);
@@ -161,6 +177,9 @@
     accuracy = Math.round((correct / Math.max(1, correct + wrong)) * 100);
     app.completeLesson(ctx.u, ctx.l, earnedXp, accuracy);
     done = true;
+    void app.openChest().then((r) => {
+      chestReward = r;
+    });
   }
 
   function choose(i: number): void {
@@ -184,6 +203,16 @@
       return;
     }
     confirmQuit = true;
+  }
+
+  function goHomeFromChest(): void {
+    chestReward = null;
+    const next = app.lessons.find((r) => !app.isCompleted(r.u, r.l) && app.isUnlocked(r.u, r.l));
+    if (next) {
+      app.startLesson(next.u, next.l);
+    } else {
+      app.setScreen('home');
+    }
   }
 
   function confirmQuitYes(): void {
@@ -363,7 +392,21 @@
         <div><strong>{accuracy}%</strong><span>précision</span></div>
         <div><strong>{app.profile.streakDays}</strong><span>jours</span></div>
       </div>
-      <button class="btn block" onclick={() => app.setScreen('home')}>Continuer</button>
+      <button class="btn block" onclick={goHomeFromChest}>Continuer</button>
+    </div>
+  </div>
+{/if}
+
+{#if chestReward}
+  <div class="overlay">
+    <div class="complete rise">
+      <div class="medal">🎁</div>
+      <h2>Coffre surprise !</h2>
+      <p class="muted small">{chestRewardMessage}</p>
+      <div class="stats">
+        <div><strong>{chestRewardIcon}</strong><span>{chestRewardLabel}</span></div>
+      </div>
+      <button class="btn block" onclick={goHomeFromChest}>Super !</button>
     </div>
   </div>
 {/if}

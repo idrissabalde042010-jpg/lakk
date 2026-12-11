@@ -3,7 +3,7 @@
   import type { Screen } from '../lib/store.svelte';
   import { pickRecommended, type HubPick } from '../lib/playHub';
   import { weakCards, dayKey } from '../lib/engine';
-  import { dailyMission, loadMissionLog } from '../lib/missions';
+  import { dailyMission, MISSIONS, loadMissionLog } from '../lib/missions';
   import { _ } from 'svelte-i18n';
   import { HUB_CARDS } from '../lib/hubCards';
 
@@ -11,15 +11,15 @@
   const weak = $derived(weakCards(cards));
   const today = $derived(dayKey());
   const missionLog = $derived(loadMissionLog());
+  const learnLang = $derived(app.profile.learnLang);
   const missionDone = $derived(!!missionLog[today]);
-  const mission = $derived(dailyMission(today));
+  const mission = $derived(dailyMission(today, MISSIONS, learnLang));
   const hasCompletedLessons = $derived(
     app.lessons.some((r) => app.isCompleted(r.u, r.l)),
   );
   const recommended: HubPick = $derived(
     pickRecommended({ weak, hasCompletedLessons, missionDone }),
   );
-
   const pickLabel = $derived({
     mission: {
       title: $_('playhub.mission'),
@@ -57,9 +57,14 @@
 
   function goRandomLesson(): void {
     const completed = app.lessons.filter((r) => app.isCompleted(r.u, r.l));
-    if (completed.length === 0) return;
-    const target = completed[Math.floor(Math.random() * completed.length)];
-    app.startLesson(target.u, target.l);
+    if (completed.length > 0) {
+      const target = completed[Math.floor(Math.random() * completed.length)];
+      app.startLesson(target.u, target.l);
+      return;
+    }
+    // Aucune leçon complétée : lancer la première leçon disponible
+    const next = app.lessons.find((r) => app.isUnlocked(r.u, r.l));
+    if (next) app.startLesson(next.u, next.l);
   }
 
   function goMission(): void {
@@ -144,16 +149,16 @@
   <!-- Carte recommandée (grande, en haut) -->
   <section class="card recommended">
     <div class="rec-head">
-      <span class="badge rec-badge">{pickLabel.badge}</span>
-      <span class="emoji" aria-hidden="true">{pickLabel.emoji}</span>
-    </div>
-    <h2>{$_('playhub.recommended')}</h2>
-    <h3>{pickLabel.title}</h3>
-    <p class="small muted">{pickLabel.desc}</p>
-    <button class="btn orange block" onclick={pickAction}>
-      {pickLabel.actionLabel}
-    </button>
-  </section>
+        <span class="badge rec-badge">{pickLabel.badge}</span>
+        <span class="emoji" aria-hidden="true">{pickLabel.emoji}</span>
+      </div>
+      <h2>{$_('playhub.recommended')}</h2>
+      <h3>{pickLabel.title}</h3>
+      <p class="small muted">{pickLabel.desc}</p>
+      <button class="btn orange block" onclick={pickAction}>
+        {pickLabel.actionLabel}
+      </button>
+    </section>
 
   <!-- Grille d'activités -->
   <section class="grid">

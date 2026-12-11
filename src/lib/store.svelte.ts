@@ -8,6 +8,7 @@ import {
   cancelPause as engineCancelPause,
   dailyGoalPercent,
   dayKey,
+  grantWeeklyFreezes,
   isDue,
   isJokerAvailable,
   isPaused,
@@ -16,28 +17,57 @@ import {
   newProfile,
   registerLesson,
   regularityRing as computeRegularityRing,
+  repairStreak as engineRepairStreak,
   reviewCard,
   startPause as engineStartPause,
   type RegularityRingData,
+  consumeMonthlyJoker as engineConsumeJoker,
+  yesterdayKey,
+  addActiveDay,
+  shiftDayKey,
 } from './engine';
 import { shuffle } from './shuffle';
-import { isTauri, nativeCourse, nativeReview, nativeStats, type NativeStats } from './native';
+import { isTauri, nativeCourse, nativeReview, nativeStats, nativeOpenChest, nativeProfileStats, type NativeStats, type ChestReward, type ProfileStats } from './native';
 import { DEFAULT_AVATAR, isValidAvatar, sanitizeName } from './profile';
 import { introSeen } from './intro';
 
+export interface MiniGameBadge {
+  id: string;
+  earnedAt: number;
+}
+export interface MiniGameStat {
+  gameType: string;
+  bestScore: number;
+  gamesPlayed: number;
+}
 export interface Persist {
   profile: Profile;
   cards: Record<string, Card>;
   completed: Record<string, boolean>;
   history: Record<string, number>; // YYYY-MM-DD -> graines
   errors: ErrorEntry[]; // Journal des erreurs (Carnet de Traces)
+  // Stats des mini-jeux (Piggy Bank / rétention)
+  miniGameStats: Record<string, MiniGameStat>;
+  miniGameBadges: MiniGameBadge[];
+  miniGameStreakDays: number;
+  miniGameLastPlayed: string | null; // YYYY-MM-DD
 }
 
 const KEY = 'lakk.v1';
 const DAY = 86_400_000;
 
 function defaultState(): Persist {
-  return { profile: newProfile('Idrissa'), cards: {}, completed: {}, history: {}, errors: [] };
+  return {
+    profile: newProfile('Idrissa'),
+    cards: {},
+    completed: {},
+    history: {},
+    errors: [],
+    miniGameStats: {},
+    miniGameBadges: [],
+    miniGameStreakDays: 0,
+    miniGameLastPlayed: null,
+  };
 }
 
 function loadState(): Persist {
@@ -76,6 +106,10 @@ function loadState(): Persist {
       completed,
       history: parsed.history ?? {},
       errors: Array.isArray(parsed.errors) ? parsed.errors : [],
+      miniGameStats: parsed.miniGameStats ?? {},
+      miniGameBadges: Array.isArray(parsed.miniGameBadges) ? parsed.miniGameBadges : [],
+      miniGameStreakDays: typeof parsed.miniGameStreakDays === 'number' ? parsed.miniGameStreakDays : 0,
+      miniGameLastPlayed: parsed.miniGameLastPlayed ?? null,
     };
   } catch {
     return defaultState();
@@ -397,6 +431,191 @@ class AppState {
     this.save();
   }
 
+  /** Utilise un gel hebdomadaire pour protéger la série aujourd'hui. */
+  useFreeze(): boolean {
+    const p = this.data.profile;
+    if (p.freezeCount <= 0) return false;
+    grantWeeklyFreezes(p, Date.now()); // s'assure que les gels sont à jour
+    if (p.freezeCount <= 0) return false;
+    p.freezeCount -= 1;
+    addActiveDay(p, dayKey());
+    this.save();
+    return true;
+  }
+
+  /** Consomme le joker mensuel pour protéger la série aujourd'hui. */
+  useJoker(): boolean {
+    const p = this.data.profile;
+    if (!engineConsumeJoker(p, Date.now())) return false;
+    addActiveDay(p, dayKey());
+    this.save();
+    return true;
+  }
+
+  /** Répare la série perdue. Gratuit une fois, puis 50 gemmes. */
+  repairStreak(): { ok: boolean; msg: string } {
+    const p = this.data.profile;
+    const today = dayKey();
+    const yesterday = yesterdayKey();
+    const canRepair =
+      p.streakDays === 0 && p.lastActive != null && p.lastActive < yesterday;
+    if (!canRepair) {
+      return { ok: false, msg: 'Rien à réparer pour l\'instant.' };
+    }
+    const freeKey = 'lakk.freeRepairUsed';
+    const freeUsed = localStorage.getItem(freeKey) === 'true';
+    if (!freeUsed) {
+      // Réparation gratuite une fois
+      p.streakDays = 1;
+      p.lastActive = today;
+      p.xpToday = 0;
+      addActiveDay(p, today);
+      localStorage.setItem(freeKey, 'true');
+      this.save();
+      return { ok: true, msg: 'Série réparée (offert une fois).' };
+    }
+    // Sinon : 50 gemmes via le moteur
+    const ok = engineRepairStreak(p, Date.now());
+    if (ok) {
+      this.save();
+      return { ok: true, msg: 'Série réparée pour 50 gemmes.' };
+    }
+    return { ok: false, msg: 'Pas assez de gemmes.' };
+  }
+
+  /** Tire le coffre surprise (Rust) et applique la récompense au profil. */
+  async openChest(): Promise<ChestReward | null> {
+    const reward = await nativeOpenChest();
+    if (!reward) return null;
+    const p = this.data.profile;
+    const now = Date.now();
+    const today = dayKey(now);
+    switch (reward.type) {
+      case 'gems':
+        p.gems += reward.amount;
+        break;
+      case 'xp':
+        p.xpTotal += reward.amount;
+        p.xpToday += reward.amount;
+        addActiveDay(p, today);
+        break;
+      case 'freeze':
+        p.freezeCount += reward.amount;
+        break;
+    }
+    this.save();
+    return reward;
+  }
+
+  // ------------------------------ Mini-jeux (rétention) ------------------------------
+
+  /** Vérifie si un badge de mini-jeu est déjà déverrouillé. */
+  miniGameBadgeEarned(id: string): boolean {
+    return this.data.miniGameBadges.some((b) => b.id === id);
+  }
+
+  /** Déverrouille un badge de mini-jeu. Retourne true si c'est nouveau. */
+  awardMiniGameBadge(id: string): boolean {
+    if (this.miniGameBadgeEarned(id)) return false;
+    this.data.miniGameBadges.push({ id, earnedAt: Date.now() });
+    this.save();
+    return true;
+  }
+
+  /**
+   * Termine une session de mini-jeu : met à jour les stats, le streak de jours,
+   * déverrouille les badges et retourne une récompense variable (coffre surprise ~30%).
+   * Retourne { newBadge, chestReward, streakDays }.
+   */
+  completeMiniGameSession(gameType: string, score: number, xp: number): {
+    newBadge: MiniGameBadge | null;
+    chestReward: ChestReward | null;
+    streakDays: number;
+  } {
+    const now = Date.now();
+    const today = dayKey(now);
+    const p = this.data.profile;
+
+    // Stats par jeu
+    const stat = this.data.miniGameStats[gameType] ?? {
+      gameType,
+      bestScore: 0,
+      gamesPlayed: 0,
+    };
+    stat.gamesPlayed += 1;
+    if (score > stat.bestScore) stat.bestScore = score;
+    this.data.miniGameStats[gameType] = stat;
+
+    // Streak de jours de jeux
+    if (this.data.miniGameLastPlayed === today) {
+      // déjà joué aujourd'hui : streak inchangé
+    } else if (this.data.miniGameLastPlayed === shiftDayKey(today, -1)) {
+      this.data.miniGameStreakDays += 1;
+    } else {
+      this.data.miniGameStreakDays = 1;
+    }
+    this.data.miniGameLastPlayed = today;
+
+    // Badges
+    let newBadge: MiniGameBadge | null = null;
+    if (stat.gamesPlayed === 1 && this.awardMiniGameBadge('first_game')) {
+      newBadge = { id: 'first_game', earnedAt: now };
+    } else if (stat.gamesPlayed === 5 && this.awardMiniGameBadge('five_games')) {
+      newBadge = { id: 'five_games', earnedAt: now };
+    } else if (score === 100 && this.awardMiniGameBadge('perfect_score')) {
+      newBadge = { id: 'perfect_score', earnedAt: now };
+    } else if (
+      this.data.miniGameStreakDays === 3 &&
+      this.awardMiniGameBadge('streak_3')
+    ) {
+      newBadge = { id: 'streak_3', earnedAt: now };
+    } else if (
+      this.data.miniGameStreakDays === 7 &&
+      this.awardMiniGameBadge('streak_7')
+    ) {
+      newBadge = { id: 'streak_7', earnedAt: now };
+    }
+
+    // Récompense variable (coffre surprise ~30%) via le pont Rust / repli TS
+    let chestReward: ChestReward | null = null;
+    void nativeOpenChest().then((r) => {
+      if (r) {
+        chestReward = r;
+        switch (r.type) {
+          case 'gems':
+            p.gems += r.amount;
+            break;
+          case 'xp':
+            p.xpTotal += r.amount;
+            p.xpToday += r.amount;
+            addActiveDay(p, today);
+            break;
+          case 'freeze':
+            p.freezeCount += r.amount;
+            break;
+        }
+        this.save();
+      }
+    });
+
+    this.save();
+    return { newBadge, chestReward: null, streakDays: this.data.miniGameStreakDays };
+  }
+
+  /** Statistiques personnelles (Piggy Bank) : niveau, mots, XP, meilleure série. */
+  async getProfileStats(): Promise<ProfileStats | null> {
+    const p = this.data.profile;
+    const native = await nativeProfileStats(p.xpTotal, this.cardCount(), p.streakDays);
+    if (native) return native;
+    // Fallback TypeScript hors Tauri
+    return {
+      level: Math.floor(p.xpTotal / 500) + 1,
+      words_learned: this.cardCount(),
+      total_xp: p.xpTotal,
+      best_streak: p.streakDays,
+    };
+  }
+
   /** Démarre la leçon de reprise (2 minutes suffisent). */
   startRecoveryLesson(): void {
     const next =
@@ -442,6 +661,16 @@ class AppState {
 
   toggleEnergy(): void {
     this.data.profile.unlimitedEnergy = !this.data.profile.unlimitedEnergy;
+    this.save();
+  }
+
+  setDailyGoal(xp: number): void {
+    this.data.profile.dailyGoalXp = xp;
+    this.save();
+  }
+
+  setEngagementCompleted(done: boolean): void {
+    this.data.profile.engagementCompleted = done;
     this.save();
   }
 

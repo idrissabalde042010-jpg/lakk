@@ -8,6 +8,7 @@
   let animationFrame: number | null = null;
   let lastTick = 0;
 
+  const learnLang = $derived(app.profile.learnLang);
   const learnedWords = $derived(new Set(Object.values(app.data.cards).map((c) => c.vocab.en.toLowerCase())));
   const speechAvailable = $derived(isSpeechAvailable());
 
@@ -132,16 +133,34 @@
 
 <div class="music rise">
   {#if !selectedSong}
-    <!-- Bibliothèque de chansons -->
-    <header class="head">
-      <button class="hub-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">↩</button>
-      <div>
-        <h1>🎵 Musique</h1>
-        <p class="small muted">Apprends l'anglais en chantant — karaoké interactif</p>
+    {#if learnLang === 'wo'}
+      <!-- Musique pas encore disponible en wolof -->
+      <header class="head">
+        <button class="hub-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">↩</button>
+        <div>
+          <h1>🎵 Musique</h1>
+          <p class="small muted">Karaoké interactif</p>
+        </div>
+      </header>
+      <div class="empty card">
+        <div class="empty-badge">⏳</div>
+        <h2>Bientôt en wolof</h2>
+        <p class="small muted">
+          Les chansons karaoké sont en anglais pour l’instant. Le contenu wolof arrive bientôt.
+        </p>
+        <button class="btn block" onclick={() => app.setScreen('games')}>Retour au hub</button>
       </div>
-    </header>
+    {:else}
+      <!-- Bibliothèque de chansons -->
+      <header class="head">
+        <button class="hub-return" onclick={() => app.setScreen('games')} aria-label="Retour au hub">↩</button>
+        <div>
+          <h1>🎵 Musique</h1>
+          <p class="small muted">Apprends l'anglais en chantant — karaoké interactif</p>
+        </div>
+      </header>
 
-    <div class="songs-list">
+      <div class="songs-list">
       {#each SONGS as song}
         <button class="song-card" onclick={() => selectSong(song)}>
           <div class="song-info">
@@ -162,6 +181,7 @@
     </div>
 
     <p class="footer-note">Chansons domaine public • Gratuit • Hors ligne (TTS)</p>
+    {/if}
 
   {:else}
     <!-- Lecteur Karaoké -->

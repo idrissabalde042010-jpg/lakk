@@ -78,6 +78,16 @@
     shuffleGrades();
   }
 
+  function startNextLesson(): void {
+    const next = app.course.units.flatMap((u, ui) => u.lessons.map((l, li) => ({ui, li}))).find(({ui, li}) => !app.isCompleted(ui, li) && app.isUnlocked(ui, li));
+    if (next) {
+      app.startLesson(next.ui, next.li);
+      app.setScreen('lesson');
+    } else {
+      app.setScreen('home');
+    }
+  }
+
   function reveal(): void {
     revealed = true;
     if (current && speechAvailable) speak(current.vocab.en);
@@ -220,6 +230,7 @@
         les oublies.
       </p>
       <button class="btn block" onclick={() => app.setScreen('home')}>Retour au parcours</button>
+      <button class="btn ghost block" onclick={startNextLesson}>Leçon suivante</button>
     </div>
   {:else}
     <div class="card flip">

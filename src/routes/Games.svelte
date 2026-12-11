@@ -14,6 +14,7 @@
     type GameType,
   } from '../lib/games';
   import { shuffle } from '../lib/shuffle';
+  import type { MiniGameBadge } from '../lib/store.svelte';
 
   let selectedGame = $state<GameType | null>(null);
   let session = $state<GameSession | null>(null);
@@ -23,7 +24,23 @@
   let roundCorrect = $state(false);
   let wordBuilderInput = $state('');
 
+  const learnLang = $derived(app.profile.learnLang);
   const learnedCount = $derived(Object.keys(app.data.cards).length);
+
+  /** Jeux indisponibles en wolof (voix wolof absente ou règles propres à l'anglais). */
+  const WO_UNAVAILABLE_GAMES: GameType[] = [
+    'listening',        // Écoute — synthèse vocale (voix wolof absente)
+    'sentence_scramble', // Phrase Mix — grammaire anglaise
+    'spelling_bee',     // Épellation — règles anglaises + voix
+    'alphabet_car',     // Alphabet Car — alphabet et phonétique anglaises
+    'word_race',        // Word Race — synthèse vocale
+    'sound_hunter',     // Sound Hunter — sons anglaises + voix
+    'grammar_guardian', // Grammar Guardian — grammaire anglaise
+  ];
+
+  // Écran de fin de jeu (célébration, rétention)
+  let gameFinished = $state(false);
+  let gameResult: { newBadge: MiniGameBadge | null; streakDays: number } | null = null;
 
   function startGame(type: GameType): void {
     selectedGame = type;
@@ -63,6 +80,13 @@
   function continueGame(): void {
     if (!session) return;
     if (session.completed) {
+      gameFinished = true;
+      gameResult = app.completeMiniGameSession(
+        session.type,
+        session.score,
+        session.xpEarned,
+      );
+      // chestReward est géré de façon asynchrone dans le store (notification)
       selectedGame = null;
       session = null;
     } else {
@@ -108,8 +132,8 @@
 </script>
 
 <div class="games rise">
-  {#if !selectedGame}
-    <!-- Sélection du jeu -->
+  {#if !selectedGame && !gameFinished}
+    <!-- Sélection du jeu (disponible en wolof et en anglais) -->
     <header class="head">
       <h1>🎮 Jeux</h1>
       <p class="small muted">{learnedCount} mots appris — débloque plus de variété !</p>
@@ -117,12 +141,23 @@
 
     <div class="games-grid">
       {#each ALL_GAMES as type}
-        <button class="game-card" onclick={() => startGame(type)}>
-          <span class="game-icon">{GAME_LABELS[type].icon}</span>
-          <h3>{GAME_LABELS[type].name}</h3>
-          <p class="small muted">{GAME_LABELS[type].desc}</p>
-          <span class="game-tag">{type === 'memory' ? 'Mémoire' : type === 'speed_match' ? 'Vitesse' : type === 'word_builder' ? 'Écriture' : type === 'listening' ? 'Écoute' : type === 'sentence_scramble' ? 'Grammaire' : 'Orthographe'}</span>
-        </button>
+        {#if learnLang === 'wo' && WO_UNAVAILABLE_GAMES.includes(type)}
+          <button class="game-card soon" disabled>
+            <span class="game-icon">⏳</span>
+            <h3>{GAME_LABELS[type].name}</h3>
+            <p class="small muted">Bientôt en wolof</p>
+          </button>
+        {:else}
+          <button class="game-card" onclick={() => startGame(type)}>
+            <span class="game-icon">{GAME_LABELS[type].icon}</span>
+            <h3>{GAME_LABELS[type].name}</h3>
+            <p class="small muted">{GAME_LABELS[type].desc}</p>
+            {#if app.data.miniGameStats[type]?.bestScore}
+              <p class="small muted">Meilleur score : {app.data.miniGameStats[type].bestScore}</p>
+            {/if}
+            <span class="game-tag">{type === 'memory' ? 'Mémoire' : type === 'speed_match' ? 'Vitesse' : type === 'word_builder' ? 'Écriture' : type === 'listening' ? 'Écoute' : type === 'sentence_scramble' ? 'Grammaire' : 'Orthographe'}</span>
+          </button>
+        {/if}
       {/each}
     </div>
 
@@ -253,6 +288,26 @@
       </div>
     {/if}
   {/if}
+
+  <!-- Écran de célébration de fin de jeu (rétention) -->
+  {#if gameFinished && gameResult}
+    <div class="complete rise">
+      <div class="medal">🏆</div>
+      <h2>Jeu terminé !</h2>
+      <p class="small muted">
+        Série de jeux : {gameResult.streakDays} jour{gameResult.streakDays > 1 ? 's' : ''}
+      </p>
+      {#if gameResult.newBadge}
+        <div class="badge-celebrate">
+          <span class="badge-icon">🎖️</span>
+          <span class="badge-text">Nouveau badge : {gameResult.newBadge.id}</span>
+        </div>
+      {/if}
+      <button class="btn block" onclick={() => { gameFinished = false; gameResult = null; }}>
+        Continuer
+      </button>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -319,5 +374,52 @@
   .listen-big svg { width: 22px; height: 22px; }
   .spelling-bee .input { text-align: center; font-size: 22px; letter-spacing: 4px; }
 
+  /* Écran de célébration de fin de jeu */
+  .complete {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+    backdrop-filter: blur(3px);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    z-index: 100;
+  }
+  .complete > * {
+    position: relative;
+    z-index: 1;
+  }
+  .medal {
+    font-size: 44px;
+    line-height: 1;
+    margin-bottom: 8px;
+    animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+  .complete h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: var(--ink);
+  }
+  .complete .small {
+    margin: 0 0 16px;
+    color: var(--ink-soft);
+  }
+  .badge-celebrate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--mango-soft);
+    border: 1px solid color-mix(in srgb, var(--mango) 30%, transparent);
+    color: var(--mango-deep);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .badge-icon { font-size: 20px; }
+
   .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 24px; }
+  .game-card.soon { opacity: 0.55; pointer-events: none; }
+  .game-card.soon:hover { border-color: var(--line); box-shadow: none; }
 </style>

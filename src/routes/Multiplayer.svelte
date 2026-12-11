@@ -6,6 +6,7 @@
   import { sfx, speak } from '../lib/audio';
   import { goBack } from '../lib/navigation';
   import { locale, _ } from 'svelte-i18n';
+  import { generateDuelQuestion as duelGenerateQuestion, duelPool as duelDuelPool } from '../lib/duel';
 
   // Profil du joueur actuel
   // const p = $derived(app.profile);
@@ -39,43 +40,28 @@
   // Profil du joueur actuel
   const p = $derived(app.profile);
 
-  // Générer une question de vocabulaire pour le duel
-  function generateDuelQuestion(): { question: string; correctAnswer: string; options: string[] } {
-    const learnedWords = Object.values(app.data.cards).map(c => c.vocab);
-    if (learnedWords.length === 0) {
-      // Mots par défaut si aucun vocabulaire appris
-      const defaults = [
-        { en: 'hello', fr: 'bonjour' },
-        { en: 'goodbye', fr: 'au revoir' },
-        { en: 'thank you', fr: 'merci' },
-        { en: 'please', fr: 's\'il vous plaît' },
-        { en: 'yes', fr: 'oui' },
-        { en: 'no', fr: 'non' },
-      ];
-      const correct = defaults[Math.floor(Math.random() * defaults.length)];
-      const options = [...new Set([correct.en, ...defaults.filter(d => d.en !== correct.en).slice(0, 2).map(d => d.en)])]
-        .sort(() => Math.random() - 0.5);
-      return {
-        question: `Comment dit-on "${correct.fr}" en anglais ?`,
-        correctAnswer: correct.en,
-        options,
-      };
-    }
+  // Questions déjà posées dans la partie en cours (tirage sans remise).
+  let askedDuels: string[] = $state([]);
 
-    const correct = learnedWords[Math.floor(Math.random() * learnedWords.length)];
-    const otherWords = learnedWords.filter(w => w.en !== correct.en);
-    const distractors = otherWords
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 2)
-      .map(w => w.en);
-    
-    const options = [correct.en, ...distractors].sort(() => Math.random() - 0.5);
-    
-    return {
-      question: `Comment dit-on "${correct.fr}" en anglais ?`,
-      correctAnswer: correct.en,
-      options,
-    };
+  /** Génère une question de duel pour la partie en cours. */
+  function generateDuelQuestion(): {
+    question: string;
+    correctAnswer: string;
+    options: string[];
+  } {
+    const learnLang = app.profile.learnLang;
+    const pool = duelDuelPool(
+      learnLang,
+      Object.values(app.data.cards).map((c) => c.vocab),
+      app.course.units,
+    );
+    const { question, correctAnswer, options, asked } = duelGenerateQuestion(
+      pool,
+      askedDuels,
+      learnLang,
+    );
+    askedDuels = asked;
+    return { question, correctAnswer, options };
   }
 
   const playerName = () => (p && p.name ? p.name : 'Toi');
@@ -204,6 +190,8 @@
 
   // Démarrer un match (joueur vs joueur ou joueur vs bot)
   function startMatch(matchData: MultiplayerMatch, isBot: boolean): void {
+    // Nouveau tirage sans remise pour cette partie
+    askedDuels = [];
     state = 'playing';
     isBotMatch = isBot;
     
@@ -369,6 +357,7 @@
     isBotMatch = false;
     roundNumber = 1;
     roundsPlayed = 0;
+    askedDuels = [];
   }
 
   // Nettoyage au démontage

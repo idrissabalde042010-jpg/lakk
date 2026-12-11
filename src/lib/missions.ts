@@ -60,6 +60,37 @@ export const MISSIONS: readonly Mission[] = [
   { id: 'hello-2-langs', title: 'Dis bonjour dans 2 langues', hint: 'English + une langue que tu aimes.', category: 'culture', duration: '30 s', icon: '🗣️' },
 ];
 
+/** Missions wolof construites depuis content/fr-wo-a1.json (exercices à choix multiples). */
+import woRaw from '../../content/fr-wo-a1.json';
+const woCourse = woRaw as unknown as {
+  units: Array<{
+    lessons: Array<{
+      exercises: Array<{
+        id: string;
+        kind: string;
+        prompt: string;
+        answer: string;
+        vocab?: { en: string; fr: string };
+      }>;
+    }>;
+  }>;
+};
+
+export const MISSIONS_WO: readonly Mission[] = woCourse.units.flatMap((u) =>
+  u.lessons.flatMap((l) =>
+    l.exercises
+      .filter((e) => e.kind === 'multiple_choice' && e.vocab)
+      .map((e) => ({
+        id: `wo-${e.id}`,
+        title: e.prompt,
+        hint: `Trouve la traduction wolof : ${e.vocab!.en}`,
+        category: 'vocabulary' as const,
+        duration: '1 min',
+        icon: '🇸🇳',
+      })),
+  ),
+);
+
 export interface MissionEntry {
   date: string;
   missionId: string;
@@ -83,10 +114,16 @@ function hashString(s: string): number {
   return h >>> 0;
 }
 
-/** Tirage déterministe : la même date donne toujours la même mission. */
-export function dailyMission(date: string, missions: readonly Mission[] = MISSIONS): Mission {
-  if (missions.length === 0) throw new Error('Aucune mission disponible');
-  return missions[hashString(date) % missions.length];
+/** Tirage déterministe : la même date donne toujours la même mission.
+ * Quand learnLang === 'wo', pioche dans le pool wolof (content/fr-wo-a1.json). */
+export function dailyMission(
+  date: string,
+  missions: readonly Mission[] = MISSIONS,
+  learnLang: string = 'en',
+): Mission {
+  const pool = learnLang === 'wo' ? MISSIONS_WO : missions;
+  if (pool.length === 0) throw new Error('Aucune mission disponible');
+  return pool[hashString(date) % pool.length];
 }
 
 export function missionById(id: string): Mission | undefined {

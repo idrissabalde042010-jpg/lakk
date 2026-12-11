@@ -133,7 +133,21 @@
       radial-gradient(120% 80% at 50% 0%, var(--orange-soft), transparent 60%),
       radial-gradient(90% 60% at 50% 100%, var(--teal-soft), transparent 65%),
       var(--paper);
-    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .lang-select::-webkit-scrollbar {
+    width: 7px;
+  }
+  .lang-select::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .lang-select::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+    border-radius: 999px;
+  }
+  .lang-select::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
   }
   .head {
     display: flex;
