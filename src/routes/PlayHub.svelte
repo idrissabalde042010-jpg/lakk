@@ -57,9 +57,14 @@
 
   function goRandomLesson(): void {
     const completed = app.lessons.filter((r) => app.isCompleted(r.u, r.l));
-    if (completed.length === 0) return;
-    const target = completed[Math.floor(Math.random() * completed.length)];
-    app.startLesson(target.u, target.l);
+    if (completed.length > 0) {
+      const target = completed[Math.floor(Math.random() * completed.length)];
+      app.startLesson(target.u, target.l);
+      return;
+    }
+    // Aucune leçon complétée : lancer la première leçon disponible
+    const next = app.lessons.find((r) => app.isUnlocked(r.u, r.l));
+    if (next) app.startLesson(next.u, next.l);
   }
 
   function goMission(): void {
@@ -142,9 +147,8 @@
   </header>
 
   <!-- Carte recommandée (grande, en haut) -->
-    <section class="card recommended">
-    <section class="card recommended">
-      <div class="rec-head">
+  <section class="card recommended">
+    <div class="rec-head">
         <span class="badge rec-badge">{pickLabel.badge}</span>
         <span class="emoji" aria-hidden="true">{pickLabel.emoji}</span>
       </div>
