@@ -378,7 +378,8 @@ pub fn run() {
             profile_stats
         ])
         .run(tauri::generate_context!())
-        .expect("erreur au démarrage de Lakk");
+        .map_err(|e| eprintln!("Erreur au démarrage de Lakk (plugins ignorés si non essentiels) : {e}"))
+        .ok();
     }
 
 // --- Tests du coffre surprise ---

@@ -139,6 +139,21 @@ jobs:
             adb shell screencap -p /sdcard/s90.png && adb pull /sdcard/s90.png screen-90s.png
             adb logcat -d > logcat.txt
 
+            # Vérifier que l'app est encore en vie après 30s
+            echo "Vérification que l'app est encore en vie..."
+            if ! adb shell pidof sn.lakk.app > /dev/null 2>&1; then
+              echo "::error::L'app sn.lakk.app n'est plus en vie (crash ou fermeture prématurée)"
+              adb logcat -d | tail -30
+              exit 1
+            fi
+
+            # Vérifier qu'il n'y a pas de panique Rust dans le logcat
+            if adb logcat -d | grep -qi "panicked"; then
+              echo "::error::Panic Rust détecté dans le logcat"
+              adb logcat -d | grep -i "panicked" | head -5
+              exit 1
+            fi
+
       - name: Uploader les artefacts de test
         if: always()
         uses: actions/upload-artifact@v4
