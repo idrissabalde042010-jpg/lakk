@@ -81,6 +81,7 @@
   let missionLog = $state<MissionLog>(loadMissionLog());
   const missionDone = $derived(!!missionLog[today]);
   let proofUrl = $state<string | null>(getMissionProof(today));
+  let showAnswer = $state(false);
   let recording = $state(false);
   let proofError = $state<string | null>(null);
   let recorder: MediaRecorder | null = null;
@@ -152,6 +153,10 @@
   function markMissionDone(): void {
     missionLog = completeMission(today, mission.id);
     app.notify('Mission du jour accomplie ! 🌿');
+  }
+
+  function toggleAnswer(): void {
+    showAnswer = !showAnswer;
   }
 
   function blobToDataUrl(blob: Blob): Promise<string> {
@@ -430,6 +435,15 @@
       </div>
 
       <p class="small muted">{mission.hint}</p>
+
+      {#if mission.answer}
+        {#if showAnswer}
+          <p class="small muted answer-reveal">{mission.answer}</p>
+          <button class="btn ghost block" onclick={toggleAnswer}>Cacher la réponse</button>
+        {:else}
+          <button class="btn ghost block" onclick={toggleAnswer}>Voir la réponse</button>
+        {/if}
+      {/if}
 
       <button
         class="mission-check"
@@ -968,6 +982,15 @@
   }
   .proof-error {
     color: var(--rose);
+  }
+  .answer-reveal {
+    margin: 4px 0 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--orange-soft);
+    color: var(--orange-deep);
+    font-weight: 600;
+    font-size: 13px;
   }
   .link.recording {
     color: var(--rose);

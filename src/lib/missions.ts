@@ -8,6 +8,7 @@ export interface Mission {
   id: string;
   title: string;
   hint: string;
+  answer?: string; // réponse révélée sur demande (bouton « Voir la réponse »)
   category: MissionCategory;
   duration: string;
   icon: string;
@@ -85,6 +86,7 @@ export const MISSIONS_WO: readonly Mission[] = woCourse.units.flatMap((u) =>
         id: `wo-${e.id}`,
         title: e.prompt,
         hint: 'Trouve la traduction wolof de ce mot.',
+        answer: e.answer,
         category: 'vocabulary' as const,
         duration: '1 min',
         icon: '🇸🇳',

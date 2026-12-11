@@ -14,6 +14,12 @@
   const learnLang = $derived(app.profile.learnLang);
   const missionDone = $derived(!!missionLog[today]);
   const mission = $derived(dailyMission(today, MISSIONS, learnLang));
+  let showAnswer = $state(false);
+
+  function toggleAnswer(): void {
+    showAnswer = !showAnswer;
+  }
+
   const hasCompletedLessons = $derived(
     app.lessons.some((r) => app.isCompleted(r.u, r.l)),
   );
@@ -155,6 +161,14 @@
       <h2>{$_('playhub.recommended')}</h2>
       <h3>{pickLabel.title}</h3>
       <p class="small muted">{pickLabel.desc}</p>
+      {#if recommended === 'mission' && mission?.answer}
+        {#if showAnswer}
+          <p class="small muted answer-reveal">{mission.answer}</p>
+          <button class="btn ghost block" onclick={toggleAnswer}>Cacher la réponse</button>
+        {:else}
+          <button class="btn ghost block" onclick={toggleAnswer}>Voir la réponse</button>
+        {/if}
+      {/if}
       <button class="btn orange block" onclick={pickAction}>
         {pickLabel.actionLabel}
       </button>
@@ -310,5 +324,14 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+  .answer-reveal {
+    margin: 4px 0 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--orange-soft);
+    color: var(--orange-deep);
+    font-weight: 600;
+    font-size: 13px;
   }
 </style>
