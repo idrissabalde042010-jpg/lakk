@@ -60,7 +60,8 @@ export const MISSIONS: readonly Mission[] = [
   { id: 'hello-2-langs', title: 'Dis bonjour dans 2 langues', hint: 'English + une langue que tu aimes.', category: 'culture', duration: '30 s', icon: '🗣️' },
 ];
 
-/** Missions wolof construites depuis content/fr-wo-a1.json (exercices à choix multiples). */
+/** Missions wolof construites depuis content/fr-wo-a1.json (exercices à choix multiples).
+ * ⚠️ Texte wolof à faire relire par un humain avant publication (AGENTS.md Lakk). */
 import woRaw from '../../content/fr-wo-a1.json';
 const woCourse = woRaw as unknown as {
   units: Array<{
@@ -83,7 +84,7 @@ export const MISSIONS_WO: readonly Mission[] = woCourse.units.flatMap((u) =>
       .map((e) => ({
         id: `wo-${e.id}`,
         title: e.prompt,
-        hint: `Trouve la traduction wolof : ${e.vocab!.en}`,
+        hint: 'Trouve la traduction wolof de ce mot.',
         category: 'vocabulary' as const,
         duration: '1 min',
         icon: '🇸🇳',
