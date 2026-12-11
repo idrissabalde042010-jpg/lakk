@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lakk — L'anglais pousse ici.</title>
+    <meta
+      name="description"
+      content="Lakk est une application libre pour apprendre l'anglais depuis le français : 50 leçons, 344 exercices, des mini-jeux et des contes. Gratuite dans sa version actuelle, avec un compte gratuit, et les leçons restent utilisables hors ligne."
+    />
+    <meta name="theme-color" content="#F4F0E4" />
+    <meta property="og:title" content="Lakk — L'anglais pousse ici." />
+    <meta
+      property="og:description"
+      content="Un baobab de poche pour apprendre l'anglais : 50 leçons, 344 exercices, sans abonnement aujourd'hui. Linux, compte gratuit, leçons hors ligne."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/shots/home2.png" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-192.png" sizes="192x192" />
+    <link rel="preload" href="assets/fonts/fredoka-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Lakk",
+        "description": "Application libre pour apprendre l'anglais depuis le français : 50 leçons, 344 exercices, mini-jeux, contes et karaoké. Gratuite dans sa version actuelle, compte gratuit, leçons utilisables hors ligne.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Linux",
+        "inLanguage": "fr",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        "downloadUrl": "https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage",
+        "softwareVersion": "0.1.4",
+        "author": {
+          "@type": "Organization",
+          "name": "Lakk Contributors"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header" id="haut">
+      <div class="wrap header-inner">
+        <a class="brand" href="#haut" aria-label="Lakk, retour en haut">
+          <img class="brand-mark" src="assets/logo-256.png" alt="" width="40" height="40" />
+          <span class="brand-name">Lakk</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Sections du site">
+          <a href="#promesse">Pourquoi</a>
+          <a href="#interieur">À l'intérieur</a>
+          <a href="#moteur">Le moteur</a>
+          <a href="#installer">Installer</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm" href="#installer">Télécharger</a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Ouvrir le menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-panel" id="nav-panel" hidden>
+        <a href="#promesse">Pourquoi Lakk</a>
+        <a href="#interieur">À l'intérieur</a>
+        <a href="#moteur">Le moteur</a>
+        <a href="#installer">Installer</a>
+        <a href="#faq">Questions</a>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              Application libre · <span id="hero-os">Linux</span> · v0.1.4
+            </p>
+
+            <h1>L'anglais <br /><span class="hl">pousse</span> ici.</h1>
+
+            <p class="lede">
+              Lakk est un baobab de poche : des leçons courtes, des mini-jeux et des contes
+              pour apprendre l'anglais depuis le français. La version actuelle est gratuite,
+              et une fois connecté, les leçons tournent même sans réseau.
+            </p>
+
+            <div class="hero-cta">
+              <a
+                class="btn btn--primary"
+                id="hero-download"
+                href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
+              >
+                <span id="hero-download-label">Télécharger pour Linux</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+              </a>
+              <a class="btn btn--ghost" href="#interieur">Voir l'intérieur</a>
+            </div>
+
+            <p class="dl-hint" id="download-hint" hidden></p>
+
+            <ul class="hero-facts">
+              <li>Compte gratuit</li>
+              <li>Licence MIT</li>
+              <li>344 exercices</li>
+            </ul>
+          </div>
+
+          <div class="hero-art">
+            <div class="halo" aria-hidden="true"></div>
+            <span class="sticker sticker--a">Leçons hors ligne</span>
+            <span class="sticker sticker--b">FR → EN</span>
+
+            <figure class="phone phone--hero">
+              <img
+                src="assets/shots/home2.png"
+                alt="Écran d'accueil de Lakk : série de 7 jours, mission du jour et objectif de 20 graines"
+                width="390"
+                height="844"
+                fetchpriority="high"
+              />
+            </figure>
+
+            <div class="float-card" aria-hidden="true">
+              <span class="float-k">Série vivante</span>
+              <strong>7 jours</strong>
+              <span class="float-sub">Encore 7 pour la couronne</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BANDEAU ============ -->
+      <p class="sr-only">
+        Gratuit dans sa version actuelle, compte gratuit, leçons hors ligne, sans publicité
+        aujourd'hui, du français vers l'anglais, fait au Sénégal.
+      </p>
+      <div class="band" aria-hidden="true">
+        <div class="band-track">
+          <span>Gratuit aujourd'hui</span><i>✳</i>
+          <span>Compte gratuit</span><i>✳</i>
+          <span>Leçons hors ligne</span><i>✳</i>
+          <span>Sans pub aujourd'hui</span><i>✳</i>
+          <span>Français → anglais</span><i>✳</i>
+          <span>Fait au Sénégal</span><i>✳</i>
+          <span>Gratuit aujourd'hui</span><i>✳</i>
+          <span>Compte gratuit</span><i>✳</i>
+          <span>Leçons hors ligne</span><i>✳</i>
+          <span>Sans pub aujourd'hui</span><i>✳</i>
+          <span>Français → anglais</span><i>✳</i>
+          <span>Fait au Sénégal</span><i>✳</i>
+        </div>
+      </div>
+
+      <!-- ============ CHIFFRES ============ -->
+      <section class="stats" aria-label="Lakk en chiffres">
+        <div class="wrap stats-grid">
+          <div class="stat reveal">
+            <strong>50</strong>
+            <span>leçons prêtes</span>
+          </div>
+          <div class="stat reveal">
+            <strong>344</strong>
+            <span>exercices corrigés</span>
+          </div>
+          <div class="stat reveal">
+            <strong>12</strong>
+            <span>unités, du salut au travail</span>
+          </div>
+          <div class="stat reveal">
+            <strong>0 €</strong>
+            <span>pour la version actuelle</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROMESSE ============ -->
+      <section class="section" id="promesse">
+        <div class="wrap split">
+          <div class="split-head">
+            <p class="kicker"><span>01</span> La promesse</p>
+            <h2>Apprendre ne devrait pas coûter une fortune.</h2>
+            <blockquote class="quote">
+              « Un baobab ne pousse pas plus vite parce qu'on tire sur ses branches. »
+              <cite>Le carnet de Lakk</cite>
+            </blockquote>
+          </div>
+
+          <div class="stack">
+            <article class="stack-item reveal">
+              <span class="stack-num">01</span>
+              <div>
+                <h3>Gratuit aujourd'hui</h3>
+                <p>
+                  La version actuelle est gratuite, sous licence MIT. Pas de cœurs à
+                  racheter, pas de leçon bloquée derrière un paiement. Si une offre payante
+                  arrive un jour, elle s'ajoutera sans retirer ce qui existe déjà.
+                </p>
+              </div>
+            </article>
+            <article class="stack-item reveal">
+              <span class="stack-num">02</span>
+              <div>
+                <h3>Les leçons restent avec toi</h3>
+                <p>
+                  Une fois connecté, les leçons, les exercices et l'audio vivent dans
+                  l'application. Dans le bus ou pendant une coupure, tu continues. Le compte
+                  et la synchronisation, eux, ont besoin du réseau.
+                </p>
+              </div>
+            </article>
+            <article class="stack-item reveal">
+              <span class="stack-num">03</span>
+              <div>
+                <h3>Ta progression t'appartient</h3>
+                <p>
+                  Elle est stockée sur ton appareil. La synchronisation existe, elle est
+                  optionnelle, et personne ne la coche à ta place.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INTERIEUR ============ -->
+      <section class="section section--night" id="interieur">
+        <div class="wrap">
+          <div class="night-head">
+            <div>
+              <p class="kicker kicker--light"><span>02</span> À l'intérieur</p>
+              <h2>Cinq écrans, une seule forêt.</h2>
+              <p class="night-lede">
+                Pas de maquette, pas de rendu marketing. Voici les vrais écrans de
+                l'application, capturés sur un téléphone.
+              </p>
+            </div>
+            <div class="rail-nav">
+              <button type="button" class="rail-btn" data-rail="prev" aria-label="Écrans précédents">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail="next" aria-label="Écrans suivants">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail" id="rail" role="region" tabindex="0" aria-label="Captures d'écran de l'application">
+            <figure class="rail-card">
+              <div class="phone phone--rail">
+                <img src="assets/shots/parcours.png" alt="Parcours de Lakk : unités et leçons débloquées une à une" width="390" height="844" loading="lazy" />
+              </div>
+              <figcaption>
+                <h3>Le parcours</h3>
+                <p>Une route claire, unité par unité. La leçon suivante s'ouvre quand la précédente est semée.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rail-card">
+              <div class="phone phone--rail">
+                <img src="assets/shots/lesson.png" alt="Exercice de leçon : choisir la traduction de bonjour parmi quatre propositions" width="390" height="844" loading="lazy" />
+              </div>
+              <figcaption>
+                <h3>La leçon</h3>
+                <p>Sept exercices, trois minutes. Écouter, choisir, écrire, se tromper, recommencer.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rail-card">
+              <div class="phone phone--rail">
+                <img src="assets/shots/games.png" alt="Hub de jeu : mission du jour, séance express, mini-jeux, conte du baobab" width="390" height="844" loading="lazy" />
+              </div>
+              <figcaption>
+                <h3>Le hub</h3>
+                <p>Mission du jour, séance express, mini-jeux, conte, musique, multijoueur. Choisis ton humeur.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rail-card">
+              <div class="phone phone--rail">
+                <img src="assets/shots/music.png" alt="Écran Musique : chansons du domaine public en karaoké" width="390" height="844" loading="lazy" />
+              </div>
+              <figcaption>
+                <h3>La musique</h3>
+                <p>Quatre chansons du domaine public en karaoké. Les paroles défilent, tu chantes juste.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="rail-card">
+              <div class="phone phone--rail">
+                <img src="assets/shots/review.png" alt="Écran de révision : cartes à revoir selon la répétition espacée" width="390" height="844" loading="lazy" />
+              </div>
+              <figcaption>
+                <h3>La révision</h3>
+                <p>Le moteur FSRS te ressort le mot juste au moment où tu allais l'oublier. Rien de plus, rien de moins.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="rail-hint">Glisse horizontalement pour voir les cinq écrans.</p>
+        </div>
+      </section>
+
+      <!-- ============ MOTEUR ============ -->
+      <section class="section" id="moteur">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker"><span>03</span> Le moteur</p>
+            <h2>Petit par la taille.<br />Solide par les racines.</h2>
+            <p class="section-lede">
+              Un cœur écrit en Rust, une interface Svelte, et un contenu qui tient dans la
+              poche. Un logiciel pensé pour durer.
+            </p>
+          </div>
+
+          <div class="grid-6">
+            <article class="cell reveal">
+              <span class="cell-num">01</span>
+              <h3>Rust au cœur</h3>
+              <p>Le moteur <code>lakk-core</code> gère les leçons, le SRS et la gamification. Rapide, économe, partagé entre le bureau et le web.</p>
+            </article>
+            <article class="cell reveal">
+              <span class="cell-num">02</span>
+              <h3>Répétition espacée FSRS</h3>
+              <p>Chaque mot revient au moment où tu es sur le point de l'oublier. Une méthode issue de la recherche sur la mémoire, sans les notifications culpabilisantes.</p>
+            </article>
+            <article class="cell reveal">
+              <span class="cell-num">03</span>
+              <h3>Du concret, pas du décor</h3>
+              <p>Se présenter, prendre le bus, commander à manger, parler du travail. L'anglais qui sert vraiment à Rufisque, Dakar ou ailleurs.</p>
+            </article>
+            <article class="cell reveal">
+              <span class="cell-num">04</span>
+              <h3>Contes et karaoké</h3>
+              <p>Le Conte du Baobab et des chansons libres de droits pour réviser sans avoir l'impression de réviser.</p>
+            </article>
+            <article class="cell reveal">
+              <span class="cell-num">05</span>
+              <h3>Un adversaire en face</h3>
+              <p>Le mode multijoueur t'oppose à un bot ou à un ami. La pression sociale, mais version douce.</p>
+            </article>
+            <article class="cell reveal">
+              <span class="cell-num">06</span>
+              <h3>Deux portes d'entrée</h3>
+              <p>Version web en PWA avec cache-first, shell natif Tauri pour le bureau. La même app, deux façons de l'ouvrir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INSTALLER ============ -->
+      <section class="section section--install" id="installer">
+        <div class="wrap install-grid">
+          <div class="install-copy">
+            <p class="kicker"><span>04</span> Installer</p>
+            <h2>Trente secondes.<br />Un compte gratuit.</h2>
+            <p class="section-lede">
+              Télécharge, rends le fichier exécutable, lance. Crée ton compte gratuit et la
+              première leçon s'ouvre avant que le thé refroidisse.
+            </p>
+
+            <div class="dl-list">
+              <a class="dl" id="smart-download" href="https://github.com/idrissabalde042010-jpg/lakk/releases" hidden>
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+                </span>
+                <span class="dl-body">
+                  <strong id="smart-download-title">Télécharger</strong>
+                  <span id="smart-download-sub">Dernière version</span>
+                </span>
+                <span class="dl-go" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                class="dl"
+                data-os="linux"
+                id="linux-appimage"
+                href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
+              >
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+                </span>
+                <span class="dl-body">
+                  <strong>AppImage</strong>
+                  <span>Toutes les distributions Linux · 88 Mo</span>
+                </span>
+                <span class="dl-go" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                class="dl"
+                data-os="linux"
+                id="linux-deb"
+                href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.deb"
+              >
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+                </span>
+                <span class="dl-body">
+                  <strong>Paquet .deb</strong>
+                  <span>Ubuntu, Debian et dérivés · 9,6 Mo</span>
+                </span>
+                <span class="dl-go" aria-hidden="true">↗</span>
+              </a>
+
+              <a class="dl dl--quiet" href="https://github.com/idrissabalde042010-jpg/lakk/releases">
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.7 2.8 5.7 3.1 5.7 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.3 9.5c0 4.6 2.7 5.7 5.5 6-.4.4-.5 1-.5 1.8V21" /></svg>
+                </span>
+                <span class="dl-body">
+                  <strong>Toutes les versions</strong>
+                  <span>Code source, notes de version, archives</span>
+                </span>
+                <span class="dl-go" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="terminal-wrap" id="linux-terminal">
+            <div class="terminal">
+              <div class="term-bar">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="term-tabs" role="tablist" aria-label="Méthode d'installation">
+                  <button type="button" role="tab" id="tab-appimage" aria-controls="panel-appimage" aria-selected="true">AppImage</button>
+                  <button type="button" role="tab" id="tab-deb" aria-controls="panel-deb" aria-selected="false" tabindex="-1">.deb</button>
+                  <button type="button" role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Source</button>
+                </div>
+                <button type="button" class="copy-btn" data-copy>Copier</button>
+              </div>
+
+              <div class="term-body">
+                <pre class="panel" id="panel-appimage" role="tabpanel" aria-labelledby="tab-appimage"><code><span class="c"># Depuis le dossier de téléchargement</span>
+<span class="p">$</span> cd ~/Téléchargements
+<span class="p">$</span> chmod +x Lakk_0.1.4_amd64.AppImage
+<span class="p">$</span> ./Lakk_0.1.4_amd64.AppImage</code></pre>
+
+                <pre class="panel" id="panel-deb" role="tabpanel" aria-labelledby="tab-deb" hidden><code><span class="c"># Debian, Ubuntu, Mint…</span>
+<span class="p">$</span> cd ~/Téléchargements
+<span class="p">$</span> sudo apt install ./Lakk_0.1.4_amd64.deb
+<span class="p">$</span> lakk</code></pre>
+
+                <pre class="panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden><code><span class="c"># Rust, Node et pnpm requis</span>
+<span class="p">$</span> git clone https://github.com/idrissabalde042010-jpg/lakk.git
+<span class="p">$</span> cd lakk
+<span class="p">$</span> pnpm install
+<span class="p">$</span> pnpm tauri build</code></pre>
+              </div>
+
+              <div class="term-foot">
+                <span class="term-pulse" aria-hidden="true"></span>
+                Lakk 0.1.4 &nbsp;·&nbsp; Linux x86_64 &nbsp;·&nbsp; 88 Mo
+              </div>
+            </div>
+
+            <ul class="install-notes">
+              <li><span aria-hidden="true">✓</span> Compte gratuit, hébergé chez Supabase (Europe)</li>
+              <li><span aria-hidden="true">✓</span> Leçons utilisables hors ligne après connexion</li>
+              <li><span aria-hidden="true">✓</span> Android, iOS, Windows et macOS : en préparation</li>
+              <li><span aria-hidden="true">✓</span> Mise à jour intégrée dans l'application</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="faq">
+        <div class="wrap faq-wrap">
+          <div class="faq-head">
+            <p class="kicker"><span>05</span> Questions</p>
+            <h2>Ce qu'on nous demande souvent.</h2>
+            <div class="faq-aside">
+              <p class="faq-aside-k">Une autre question ?</p>
+              <a href="https://github.com/idrissabalde042010-jpg/lakk/issues">
+                Ouvre une discussion sur GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <p>Les retours en français et en anglais sont les bienvenus.</p>
+            </div>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary><span>C'est gratuit ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                La version actuelle, oui. Le code est publié sous licence MIT et
+                l'application n'a ni publicité ni monnaie interne. Une offre payante peut
+                arriver plus tard, mais elle ne retirera rien à ce qui est déjà gratuit.
+              </p>
+            </details>
+
+            <details>
+              <summary><span>Pourquoi un compte ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                Un compte gratuit est demandé à la première ouverture : e-mail et mot de
+                passe. Il sert à synchroniser ta progression entre appareils. Tes leçons
+                restent aussi stockées localement sur la machine.
+              </p>
+            </details>
+
+            <details>
+              <summary><span>Ça marche sans internet ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                Après la première connexion, oui pour les leçons : le contenu et l'audio de
+                synthèse sont embarqués, et l'app ignore les erreurs réseau. La création de
+                compte et la synchronisation, elles, demandent internet.
+              </p>
+            </details>
+
+            <details>
+              <summary><span>Sur quels appareils ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                Aujourd'hui Linux, en AppImage et en .deb. Les cibles Tauri pour Windows,
+                macOS, Android et iOS sont dans le dépôt et les binaires arrivent au fur et à
+                mesure. Le dépôt contient aussi une version web (PWA).
+              </p>
+            </details>
+
+            <details>
+              <summary><span>Et mes données ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                Progression, prénom et réglages restent locaux. Le compte, lui, est stocké
+                chez Supabase, hébergé en Irlande. Si la synchronisation est active, la
+                progression y est aussi envoyée. Pas de revente de données, pas de pistage publicitaire.
+              </p>
+            </details>
+
+            <details>
+              <summary><span>Je peux aider ?</span><i aria-hidden="true"></i></summary>
+              <p>
+                Oui : signale un bug, propose une traduction, ajoute des exercices ou corrige
+                une phrase sur GitHub. Le contenu est un simple fichier JSON, donc les
+                contributions ne demandent pas de savoir coder.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FINAL ============ -->
+      <section class="final">
+        <div class="wrap final-inner">
+          <img class="final-mark" src="assets/logo-256.png" alt="" width="96" height="96" loading="lazy" />
+          <h2>Ton baobab t'attend.</h2>
+          <p>Un fichier, un compte gratuit, et la première leçon est déjà derrière toi.</p>
+          <div class="final-cta">
+            <a
+              class="btn btn--primary btn--lg"
+              id="final-download"
+              href="https://github.com/idrissabalde042010-jpg/lakk/releases/download/v0.1.4/Lakk_0.1.4_amd64.AppImage"
+            >
+              <span id="final-download-label">Télécharger Lakk</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" /></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/idrissabalde042010-jpg/lakk">Voir le code</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-top">
+        <a class="footer-brand" href="#haut">
+          <img src="assets/logo-256.png" alt="" width="48" height="48" loading="lazy" />
+          <span>Lakk</span>
+        </a>
+        <nav class="footer-links" aria-label="Liens du pied de page">
+          <a href="https://github.com/idrissabalde042010-jpg/lakk">GitHub</a>
+          <a href="https://github.com/idrissabalde042010-jpg/lakk/releases">Versions</a>
+          <a href="https://github.com/idrissabalde042010-jpg/lakk/blob/main/LICENSE">Licence MIT</a>
+          <a href="#installer">Installer</a>
+        </nav>
+      </div>
+
+      <div class="footer-word" aria-hidden="true">LAKK</div>
+
+      <div class="wrap footer-bottom">
+        <p>Fait à Rufisque, avec du wax, un baobab et du Rust.</p>
+        <p>© 2026 Lakk · Apprends l'anglais depuis le français.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
