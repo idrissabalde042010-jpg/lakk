@@ -460,7 +460,17 @@ export function grantWeeklyFreezes(p: Profile, now: number): boolean {
   return true;
 }
 
+/** Récompense (gemmes) attribuée pour chaque jalon de série. */
+export const BADGE_GEM_REWARD: Record<number, number> = {
+  7: 10,
+  30: 30,
+  50: 50,
+  100: 100,
+  365: 365,
+};
+
 /** Vérifie et attribue les nouveaux badges de série atteints.
+ * Chaque nouveau badge récompense des gemmes (10 à 365 selon le jalon).
  * Retourne la liste des jours des badges nouvellement gagnés. */
 export function checkStreakBadges(p: Profile, now: number): number[] {
   const newBadges: number[] = [];
@@ -469,6 +479,7 @@ export function checkStreakBadges(p: Profile, now: number): number[] {
       const key = milestone.toString();
       if (!p.badges[key]) {
         p.badges[key] = { days: milestone, earnedAt: now };
+        p.gems += BADGE_GEM_REWARD[milestone] ?? 0;
         newBadges.push(milestone);
       }
     }

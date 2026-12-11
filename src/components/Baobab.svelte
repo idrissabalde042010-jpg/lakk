@@ -39,12 +39,22 @@
   class:mood-worried={faceMood === 'worried'}
   class:mood-sad={faceMood === 'sad'}
 >
+  <!-- Halo doux derrière le baobab (couleur selon humeur) -->
+  <circle cx="60" cy="60" r="50" fill="var(--leaf)" opacity="0.06" class="halo" />
+  <circle cx="60" cy="60" r="34" fill="var(--mango)" opacity="0.08" class="halo" />
+
+  <!-- tronc et branches avec dégradé doux -->
+  <defs>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--trunk)" />
+      <stop offset="100%" stop-color="var(--mango)" />
+    </linearGradient>
+  </defs>
   <ellipse cx="60" cy="108" rx="30" ry="5" fill="var(--line)" />
-  <!-- tronc et branches -->
   <path
     d="M59 107 C57 92 55 80 57 66 C50 62 44 60 38 53 M60 66 C67 62 73 59 81 52"
     fill="none"
-    stroke="var(--trunk)"
+    stroke="url(#trunkGrad)"
     stroke-width="7"
     stroke-linecap="round"
     stroke-linejoin="round"
@@ -134,5 +144,13 @@
   @keyframes blink {
     0%, 100% { r: 2.5; }
     50% { r: 0.5; }
+  }
+  /* Halo doux */
+  .halo {
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { r: 50; opacity: 0.06; }
+    50% { r: 56; opacity: 0.10; }
   }
 </style>

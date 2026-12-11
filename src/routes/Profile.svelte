@@ -149,6 +149,29 @@
     [...cards].sort((a, b) => mastery(a).pct - mastery(b).pct).slice(0, 6),
   );
 
+  // Classement local des meilleurs scores par mini-jeu (pas de multijoueur en ligne,
+  // seulement ton propre record sur cet appareil).
+  const gameRanking = $derived(
+    Object.entries(app.data.miniGameStats ?? {})
+      .map(([gameType, stat]) => ({ gameType, bestScore: stat.bestScore, gamesPlayed: stat.gamesPlayed }))
+      .filter((s) => s.gamesPlayed > 0)
+      .sort((a, b) => b.bestScore - a.bestScore || b.gamesPlayed - a.gamesPlayed)
+      .slice(0, 6),
+  );
+
+  const GAME_LABELS: Record<string, { name: string; icon: string }> = {
+    memory: { name: 'Memory', icon: '🧠' },
+    speed_match: { name: 'Rapido', icon: '⚡' },
+    word_builder: { name: 'Word Builder', icon: '🔤' },
+    listening: { name: 'Écoute', icon: '🎧' },
+    sentence_scramble: { name: 'Phrase Mix', icon: '🔀' },
+    spelling_bee: { name: 'Épellation', icon: '🐝' },
+    alphabet_car: { name: 'Alphabet Car', icon: '🚗' },
+    word_race: { name: 'Word Race', icon: '🏁' },
+    sound_hunter: { name: 'Sound Hunter', icon: '🔍' },
+    grammar_guardian: { name: 'Grammar Guardian', icon: '🛡️' },
+  };
+
   const contentSummary = $derived(
     app.stats
       ? `${app.stats.lessons} leçons · ${app.stats.exercises} exercices · ${app.stats.words} mots`
@@ -618,6 +641,31 @@
     </div>
     <p class="small muted">Style Streak Society : 7, 30, 50, 100, 365 jours</p>
   </section>
+
+  <!-- Classement local des meilleurs scores par mini-jeu -->
+  {#if gameRanking.length > 0}
+    <section class="card ranking-card">
+      <div class="row between">
+        <p class="eyebrow">Ton classement des jeux</p>
+        <span class="small muted">Ton appareil seulement — pas de multijoueur en ligne</span>
+      </div>
+      <div class="ranking-list">
+        {#each gameRanking as r, i}
+          <div class="ranking-row">
+            <span class="rank-badge">{i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ` ${i + 1}`}</span>
+            <span class="rank-game">{GAME_LABELS[r.gameType]?.icon} {GAME_LABELS[r.gameType]?.name}</span>
+            <span class="rank-score">{r.bestScore}</span>
+            <span class="rank-plays">{r.gamesPlayed} partie{r.gamesPlayed > 1 ? 's' : ''}</span>
+          </div>
+        {/each}
+      </div>
+      {#if gameRanking.length === 0}
+        <p class="small muted ranking-empty">
+          Joue aux mini-jeux pour faire apparaître ton classement ici. 🎮
+        </p>
+      {/if}
+    </section>
+  {/if}
 
   <!-- Empreinte d'erreurs -->
   <ErrorRadar counts={errorCounts} />
@@ -1524,6 +1572,50 @@
     font-size: 11.5px;
     color: var(--muted);
     margin-top: 16px;
+  }
+
+  /* --- Classement jeux locaux --- */
+  .ranking-card {
+    margin-bottom: 10px;
+  }
+  .ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .rank-badge {
+    font-size: 20px;
+    flex: none;
+  }
+  .rank-game {
+    flex: 1;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rank-score {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--mango-deep);
+    flex: none;
+  }
+  .rank-plays {
+    font-size: 11px;
+    color: var(--muted);
+    flex: none;
+  }
+  .ranking-empty {
+    margin-top: 10px;
   }
 
   /* --- Compte --- */

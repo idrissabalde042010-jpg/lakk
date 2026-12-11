@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { app } from '../lib/store.svelte';
-  import { dayKey } from '../lib/engine';
+  import { dayKey, BADGE_GEM_REWARD } from '../lib/engine';
   import { getSession, onAuthStateChange, type AuthUser } from '../lib/auth';
   import {
     dailyMission,
@@ -547,6 +547,9 @@
           </p>
           <p class="small muted">
             Série de {newlyEarned[0]?.days} jour{newlyEarned[0]?.days > 1 ? 's' : ''} atteinte !
+            {#if newlyEarned.length > 0}
+              <span> + {newlyEarned.reduce((s, b) => s + (BADGE_GEM_REWARD[b.days] ?? 0), 0)} ◆</span>
+            {/if}
           </p>
         </div>
         <button class="btn ghost block" onclick={dismissBadges}>
