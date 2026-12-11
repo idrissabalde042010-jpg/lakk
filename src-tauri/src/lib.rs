@@ -378,7 +378,7 @@ pub fn run() {
             profile_stats
         ])
         .run(tauri::generate_context!())
-        .map_err(|e| eprintln!("Erreur au démarrage de Lakk (plugins ignorés si non essentiels) : {e}"))
+        .map_err(|e| eprintln!("Erreur fatale au démarrage de Lakk : {e}"))
         .ok();
     }
 

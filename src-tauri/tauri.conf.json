@@ -59,7 +59,6 @@
     },
     "deep-link": {
       "schemes": ["lakk"]
-    },
-    "notification": true
+    }
   }
 }
